@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Julien Vuattoux · Monteur et étalonneur vidéo</title>
+<meta name="description" content="Julien Vuattoux, monteur et étalonneur vidéo à Montpellier. Automobile et événementiel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, quiet: a video editor's reel page
+   IDEA a contact sheet of rushes: the work is the page, nothing in front of it
+   PICTURE the masonry of looping clips itself, edge to edge
+   COLOUR paper white / near black, ink, one grey, no accent
+   TYPE Host Grotesk only, small sizes like Oktav
+   LAYOUT slim name bar, then 4/3/2 columns of clips; phone = 2 columns */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#8a8a8a,#8c8c8c);--tile:light-dark(#f1f1f1,#1a1a1a);--veil:light-dark(rgba(255,255,255,.96),rgba(8,8,8,.96))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.wrap{padding-left:max(2.4vw,16px,env(safe-area-inset-left,0px));padding-right:max(2.4vw,16px,env(safe-area-inset-right,0px))}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-block:18px 14px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.name{font-size:16px;font-weight:500;letter-spacing:-.01em}
+.role{color:var(--mute)}
+nav{display:flex;gap:20px}
+nav a:hover{color:var(--mute)}
+.intro{padding-block:28px 34px;max-width:720px}
+.intro h1{margin:0;font-weight:400;font-size:clamp(24px,3.2vw,40px);line-height:1.1;letter-spacing:-.02em}
+.intro h1 span{color:var(--mute)}
+.grid{columns:4;column-gap:12px}
+@media(max-width:1100px){.grid{columns:3}}
+@media(max-width:700px){.grid{columns:2;column-gap:8px}.role{display:none}}
+.card{break-inside:avoid;margin:0 0 12px;display:block}
+@media(max-width:700px){.card{margin-bottom:8px}}
+.frame{position:relative;background:var(--tile);overflow:hidden;border-radius:4px}
+.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+.cap{display:flex;justify-content:space-between;gap:10px;padding:7px 1px 0;font-size:12px}
+.cap b{font-weight:500}
+.cap span{color:var(--mute);white-space:nowrap}
+@media(max-width:700px){.cap{font-size:11px}}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:48px calc(env(safe-area-inset-bottom,0px) + 28px);color:var(--mute)}
+footer b{color:var(--ink);font-weight:500}
+@media(prefers-reduced-motion:reduce){.frame video{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <a class="name" href="#top">Julien Vuattoux</a>
+  <span class="role">Montage et étalonnage, Montpellier</span>
+  <nav><a href="#travaux">Travaux</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main class="wrap" id="top">
+  <section class="intro">
+    <h1>Monteur et étalonneur vidéo. <span>Automobile et événementiel.</span></h1>
+  </section>
+  <section class="grid" id="travaux" aria-label="Travaux"></section>
+</main>
+
+<footer class="wrap" id="contact">
+  <span><b>Disponible en freelance.</b></span>
+  <span>Montpellier, 2026</span>
+</footer>
+
+<script>
+{
+  // ▼ La seule partie à modifier pour ajouter / retirer une vidéo
+  // tag : "Automobile" ou "Événementiel" (les clips musique sont mis de côté, décommente pour les remettre)
+  const VIDEOS = [
+    {f:"porsche911-julien-vuattoux", t:"Porsche 911", c:"Automobile", w:720, h:1292},
+    {f:"jlr-sv", t:"Range Rover SV", c:"Automobile", w:720, h:1280},
+    {f:"sapace-invaderz-reel", t:"Space Invaderz", c:"Événementiel", w:720, h:1280},
+    {f:"volvo-le-logo", t:"Volvo, le logo", c:"Automobile", w:720, h:1280},
+    {f:"shenseea-baccha23-reel", t:"Shenseea, Baccha Festival", c:"Événementiel", w:720, h:1280},
+    {f:"p7", t:"P7+", c:"Automobile", w:720, h:1280},
+    {f:"cdb23-ampil-ampoule", t:"Ampil, ampoule", c:"Événementiel", w:720, h:1106},
+    {f:"trophy", t:"Trophy", c:"Automobile", w:720, h:1280},
+    {f:"outlander-elec-v2", t:"Outlander électrique", c:"Automobile", w:720, h:1280},
+    {f:"exkalidur-reels", t:"Exkalidur", c:"Événementiel", w:720, h:1280},
+    {f:"fordia", t:"Ford IA", c:"Automobile", w:720, h:1288},
+    {f:"f450gs", t:"F 450 GS", c:"Automobile", w:720, h:1280},
+    {f:"72h-v1", t:"Les 72H de l'occasion", c:"Automobile", w:720, h:1280}
+    // {f:"ticane-cuff", t:"Ti Cane Cuff", c:"Clip", w:720, h:1280},
+    // {f:"ticane-cuff-wide", t:"Ti Cane Cuff, wide", c:"Clip", w:1280, h:720},
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+  const grid = document.getElementById("travaux");
+  grid.innerHTML = VIDEOS.map((v,i) => `
+    <div class="card">
+      <div class="frame" style="aspect-ratio:${v.w}/${v.h}">
+        <video muted loop playsinline preload="none" poster="media/${esc(v.f)}.jpg" data-src="media/${esc(v.f)}.mp4"></video>
+      </div>
+      <div class="cap"><b>${esc(v.t)}</b><span>${esc(v.c)}</span></div>
+    </div>`).join("");
+
+  // lecture seulement quand la vidéo est à l'écran (économise batterie et data)
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      const vid = e.target;
+      if (e.isIntersecting) {
+        if (!vid.src) vid.src = vid.dataset.src;
+        const p = vid.play(); if (p) p.catch(() => {});
+      } else vid.pause();
+    });
+  }, {rootMargin: "200px 0px"});
+  grid.querySelectorAll("video").forEach(v => io.observe(v));
+
+}
+</script>
+</body>
+</html>
