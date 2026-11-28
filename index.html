@@ -131,14 +131,11 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
 .hero-head,.hero-intro{position:relative;z-index:2}
 .hero-name{margin:0;font-family:"Newsreader",Georgia,serif;font-optical-sizing:auto;font-weight:400;font-size:clamp(50px,6.4vw,100px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
 .hero-name span{white-space:nowrap}
-.hero-cv{position:relative;flex:none;width:100%;height:min(76vw,56vh)}
+.hero-cv{position:relative;flex:none;width:100%;height:min(76vw,50vh)}
 .hero-cv canvas{position:absolute;inset:0;width:100%;height:100%}
 .world{position:absolute;left:50%;top:50%;isolation:isolate}
 .world .t{position:absolute;left:0;top:0;overflow:hidden;border-radius:3px;background:#1a1a1a;will-change:transform}
 .world .t img{display:block;width:100%;height:100%;object-fit:cover}
-.world .t i{position:absolute;inset:0;opacity:0}
-.world .t.r i{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.05))}
-.world .t.l i{background:linear-gradient(270deg,rgba(0,0,0,.5),rgba(0,0,0,.05))}
 .hero-intro{margin:0;padding:0 16px;max-width:min(46ch,100%);text-wrap:balance;font-size:clamp(15px,1.25vw,18px);line-height:1.45;color:var(--body)}
 .hero-intro span{display:block;color:var(--mute)}
 .hero-down{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;z-index:11;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);margin-left:-22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);border:.5px solid light-dark(rgba(0,0,0,.14),rgba(255,255,255,.18));background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
@@ -335,9 +332,9 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
   label();
 
   // intro plein écran, d'après la vidéo de référence (tout se joue en moins d'une seconde) :
-  // la bande noire apparaît, une première vignette pousse au centre, puis les suivantes sortent du centre
-  // de plus en plus vite et repoussent les autres vers les bords ; le couloir s'ouvre alors en 3D,
-  // avec une petite bande à plat au fond et des panneaux en escalier qui défilent vers les deux bords.
+  // la bande noire s'ouvre en même temps que les vignettes sortent du centre et repoussent les autres,
+  // puis le couloir s'ouvre en 3D : une petite bande à plat au fond (bords fondus dans le fond de page)
+  // et des panneaux qui s'inclinent progressivement en grandissant vers les deux bords.
   (() => {
     const hero = document.getElementById("hero"), box = hero.querySelector(".hero-cv"), world = box.querySelector(".world");
     const cv = box.querySelector("canvas"), ctx = cv.getContext("2d");
@@ -345,30 +342,61 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const lerp = (a, b, t) => a + (b - a) * t;
     const io3 = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const ss3 = t => t * t * (3 - 2 * t);
     const ss5 = t => t * t * t * (t * (t * 6 - 15) + 10);
-    const T = {band: .04, run: .1, runLen: .95, exp: .58, expLen: .45, text: .8};
+    const T = {run: 0, runLen: .95, exp: .5, expLen: .5, text: .75};
     const STEADY = 1 / 1.6;   // ensuite, une tuile avance d'un cran toutes les 1,6 s
+    // ordre de passage : événementiel et automobile en alternance, une seule suite pour les deux côtés
+    // (deux vignettes voisines ou face à face ne peuvent pas être la même vidéo)
+    const ev = VIDEOS.filter(v => v.c === "Événementiel"), au = VIDEOS.filter(v => v.c !== "Événementiel"), ORDER = [];
+    for (let i = 0; i < Math.max(ev.length, au.length); i++) { if (ev[i]) ORDER.push(ev[i]); if (au[i]) ORDER.push(au[i]); }
+    const L = ORDER.length;
     // vignettes allégées (media/mini) : l'intro démarre dès qu'elles sont là, au plus tard après 0,9 s
     let ready = false;
-    Promise.all(VIDEOS.map(v => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = `media/mini/${v.f}.jpg`; }))).then(() => { ready = true; });
+    Promise.all(ORDER.map(v => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = `media/mini/${v.f}.jpg`; }))).then(() => { ready = true; });
     setTimeout(() => { ready = true; }, 900);
-    // repères [écart au centre, hauteur à l'écran, rotation, opacité] en unités U (largeur de référence)
-    const K0 = [[0,.02,0,0],[.045,.064,0,1],[.11,.068,0,1],[.175,.08,0,1],[.24,.096,0,1],[.30,.118,0,1],[.355,.14,0,.6],[.42,.16,0,0],[.48,.18,0,0],[.54,.2,0,0],[.6,.22,0,0]];
-    const K1 = [[0,.03,0,0],[.05,.085,0,1],[.115,.088,0,1],[.18,.092,6,1],[.232,.22,72,1],[.283,.34,75,1],[.337,.47,77,1],[.40,.62,78,1],[.56,.84,79,1],[.75,1.04,80,1],[.95,1.25,80,1]];
-    const M = K1.length - 1, H0 = .5;   // M tuiles par côté, hauteur réelle d'une tuile = H0 * U
+    // une fois l'intro jouée, les vignettes passent en pleine qualité (préchargées et décodées avant l'échange : pas de flash)
+    const hi = new Set(); let hiAsked = false;
+    const askHi = () => { if (hiAsked) return; hiAsked = true; ORDER.forEach(v => { const im = new Image(); im.src = `media/${v.f}.jpg`; (im.decode ? im.decode() : Promise.resolve()).then(() => hi.add(v.f), () => {}); }); };
+    // repères le long du couloir [écart au centre, hauteur à l'écran, rotation, taille] en unités U ;
+    // la courbe qui passe par ces repères est lisse : la vignette s'incline peu à peu, sans à-coup
+    const K0 = [[0,.02,0,0],[.045,.064,0,1],[.11,.068,0,1],[.175,.08,0,1],[.24,.096,0,1],[.30,.118,0,1],[.355,.14,0,.5],[.42,.16,0,0],[.49,.18,0,0],[.56,.2,0,0]];
+    const K1 = [[0,.04,0,0],[.045,.085,0,1],[.12,.09,0,1],[.185,.1,12,1],[.24,.15,42,1],[.30,.25,63,1],[.365,.39,72,1],[.44,.56,76,1],[.54,.76,78,1],[.85,1.15,80,1]];
+    const M = K1.length - 1, H0 = .5;   // M tuiles par côté (2M ≤ nombre de vidéos + 1 : pas de doublon visible), hauteur réelle = H0 * U
+    const spline = ys => {   // courbe monotone (Fritsch-Carlson) passant par ys[0..n] aux positions 0..n
+      const n = ys.length - 1, d = [], m = [];
+      for (let i = 0; i < n; i++) d.push(ys[i + 1] - ys[i]);
+      m[0] = d[0]; m[n] = d[n - 1];
+      for (let i = 1; i < n; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+      for (let i = 0; i < n; i++) {
+        if (d[i] === 0) { m[i] = m[i + 1] = 0; continue; }
+        const a = m[i] / d[i], b = m[i + 1] / d[i], h = a * a + b * b;
+        if (h > 9) { const r = 3 / Math.sqrt(h); m[i] = r * a * d[i]; m[i + 1] = r * b * d[i]; }
+      }
+      return q => {
+        const i = Math.min(n - 1, Math.max(0, Math.floor(q))), f = q - i, f2 = f * f, f3 = f2 * f;
+        return (2 * f3 - 3 * f2 + 1) * ys[i] + (f3 - 2 * f2 + f) * m[i] + (3 * f2 - 2 * f3) * ys[i + 1] + (f3 - f2) * m[i + 1];
+      };
+    };
     let W = 0, H = 0, U = 0, P = 0, dpr = 1;
     const tiles = [];
     const size = () => {
-      W = box.clientWidth; H = box.clientHeight; U = Math.min(W, H / .76); P = 1.2 * U;
+      W = box.clientWidth; H = box.clientHeight; U = .86 * Math.min(W, H / .76); P = 1.2 * U;
       dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      tiles.forEach(o => { o.vid = -1; });   // la taille réelle des tuiles dépend de U
+      tiles.forEach(o => { o.sized = false; });   // la taille réelle des tuiles dépend de U
       if (still && U) requestAnimationFrame(() => draw(99, 9.9));   // sans animation : on redessine l'état final
     };
     for (const sd of [1, -1]) for (let j = 0; j < M; j++) {
-      const el = document.createElement("div"); el.className = "t " + (sd > 0 ? "r" : "l");
-      el.innerHTML = '<img alt="" decoding="async"><i></i>'; world.appendChild(el);
-      tiles.push({sd, j, el, img: el.firstChild, sh: el.lastChild, vid: -1});
+      const el = document.createElement("div"); el.className = "t";
+      el.innerHTML = '<img alt="" decoding="async">'; world.appendChild(el);
+      tiles.push({sd, j, el, img: el.firstChild, vid: -1, lap: 0, sized: false});
     }
+    // à chaque sortie du centre, la tuile prend la vidéo suivante qu'aucune autre tuile n'affiche (jamais de doublon à l'écran)
+    let next = 0;
+    const pick = o => {
+      for (let k = 0; k < L; k++) { const v = (next + k) % L; if (!tiles.some(t => t !== o && t.vid === v)) { next = v + 1; return v; } }
+      return next++ % L;
+    };
     size();
     if (window.ResizeObserver) new ResizeObserver(size).observe(box); else addEventListener("resize", size);
     let t0 = null, last = 0, drift = 0, seen = true, shown = false;
@@ -379,58 +407,62 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
     const draw = (t, phase) => {
       if (!U) size();
       if (!U) return;
-      const e = io3(clamp((t - T.exp) / T.expLen));
-      const ea = clamp(e * 2.5), keys = K0.map((k, i) => k.map((v, n) => lerp(v, K1[i][n], n === 3 ? ea : e)));
-      const Sx = lerp(1, Math.max(1, W / U), e);   // écran large : les panneaux s'écartent jusqu'aux bords
-      // bande noire : en nœud papillon au début, puis simple bandeau au fond du couloir
-      const k = clamp((t - T.band) / .14), kk0 = 1 - Math.pow(1 - k, 3);
-      const hw = lerp(.36, .215, e) * U * lerp(.9, 1, kk0), hMid = lerp(.072, .112, e) * U, hEnd = lerp(.15, .112, e) * U, pw = 2.2;
+      const e = io3(clamp((t - T.exp) / T.expLen)), ea = clamp(e * 2.5);
+      const col = n => K0.map((k, i) => lerp(k[n], K1[i][n], n === 3 ? ea : e));
+      const SX = spline(col(0)), SH = spline(col(1)), SR = spline(col(2)), SA = spline(col(3));
+      // écran large : les panneaux s'écartent juste assez pour sortir par les bords
+      const Sx = lerp(1, Math.max(1, (W / 2 / U * 1.4 + .25) / .85), e);
+      const spread = sx => sx * (1 + (Sx - 1) * ss3(clamp((sx - .15) / .6)));
       const cx = W / 2, cy = H / 2;
+
+      // bande noire : s'ouvre avec les vignettes (nœud papillon), puis devient le bandeau du fond, bords fondus
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      if (k > 0) {
-        ctx.globalAlpha = kk0;
+      const front = phase - 1;
+      if (front > 0) {
+        const hw = lerp(Math.min(.36, SX(Math.min(front, M)) + .04), .2, e) * U;
+        const hMid = lerp(.072, .108, e) * U, hEnd = lerp(.15, .108, e) * U;
+        const E = x => hMid + (hEnd - hMid) * Math.pow(Math.min(1, Math.abs(x) / (.36 * U)), 2.2);
+        const fs = lerp(.08, .3, e);   // part de chaque extrémité qui se fond dans le fond de page
+        const gr = ctx.createLinearGradient(cx - hw, 0, cx + hw, 0);
+        gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(fs, "#000"); gr.addColorStop(1 - fs, "#000"); gr.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.globalAlpha = clamp(front * 4);
         ctx.beginPath();
-        for (let i = 0; i <= 40; i++) { const a = -1 + i / 20; ctx[i ? "lineTo" : "moveTo"](cx + a * hw, cy - (hMid + (hEnd - hMid) * Math.pow(Math.abs(a), pw)) / 2); }
-        for (let i = 40; i >= 0; i--) { const a = -1 + i / 20; ctx.lineTo(cx + a * hw, cy + (hMid + (hEnd - hMid) * Math.pow(Math.abs(a), pw)) / 2); }
-        ctx.closePath(); ctx.fillStyle = ctx.strokeStyle = "#000"; ctx.lineJoin = "round"; ctx.lineWidth = 6; ctx.fill(); ctx.stroke();
+        for (let i = 0; i <= 40; i++) { const x = (i / 20 - 1) * hw; ctx[i ? "lineTo" : "moveTo"](cx + x, cy - E(x) / 2); }
+        for (let i = 40; i >= 0; i--) { const x = (i / 20 - 1) * hw; ctx.lineTo(cx + x, cy + E(x) / 2); }
+        ctx.closePath(); ctx.fillStyle = ctx.strokeStyle = gr; ctx.lineJoin = "round"; ctx.lineWidth = 6; ctx.fill(); ctx.stroke();
         ctx.globalAlpha = 1;
       }
+
+      const wx = lerp(1.5, 1, e);   // dans la bande du début, vignettes plus larges qui se touchent
       for (const o of tiles) {
-        const raw = o.j + phase, lap = Math.floor(raw / M), q = raw - lap * M, i = Math.floor(q), f = q - i;
-        const vid = (((o.j + lap * M) * 7 + (o.sd < 0 ? 9 : 0)) % VIDEOS.length + VIDEOS.length) % VIDEOS.length;
-        if (vid !== o.vid) {
-          o.vid = vid; const v = VIDEOS[vid], asp = v.w > v.h ? .95 : .62;
-          if (o.img.getAttribute("src") !== `media/mini/${v.f}.jpg`) o.img.src = `media/mini/${v.f}.jpg`;
+        const raw = o.j + phase, lap = Math.floor(raw / M), q = raw - lap * M;
+        if (lap !== o.lap) { o.lap = lap; o.vid = lap < 1 ? -1 : pick(o); o.sized = false; }
+        if (!o.sized && o.vid >= 0) {
+          o.sized = true; const v = ORDER[o.vid], asp = v.w > v.h ? .95 : .62;
           const tw = H0 * U * asp, th = H0 * U;
           o.el.style.width = tw + "px"; o.el.style.height = th + "px"; o.el.style.marginLeft = -tw / 2 + "px"; o.el.style.marginTop = -th / 2 + "px";
         }
-        const A = keys[i], B = keys[Math.min(M, i + 1)];
-        let sx = lerp(A[0], B[0], f); if (sx > .2) sx = .2 + (sx - .2) * Sx;
-        const h = lerp(A[1], B[1], f), rot = lerp(A[2], B[2], f);
+        if (o.vid >= 0) { const f = ORDER[o.vid].f, want = hi.has(f) ? `media/${f}.jpg` : `media/mini/${f}.jpg`; if (o.img.getAttribute("src") !== want) o.img.src = want; }
         // une tuile n'existe qu'une fois sortie du centre (le couloir démarre vide) ; elle grandit au lieu d'apparaître en fondu
-        const sc = lap < 1 ? 0 : lerp(A[3], B[3], f);
+        const sc = lap < 1 ? 0 : clamp(SA(q));
         if (sc < .002) { o.el.style.visibility = "hidden"; continue; }
+        const sx = spread(SX(q)), h = SH(q), rot = SR(q);
         const kz = Math.max(.02, h / H0), z = P * (1 - 1 / kz), x = o.sd * sx * U / kz;
         // la perspective est dans chaque transform (origine = centre du couloir) : rendu identique partout, y compris au rechargement sur iPhone
-        const wx = lerp(1.5, 1, e);   // dans la bande du début, vignettes plus larges qui se touchent
         o.el.style.transform = `perspective(${P.toFixed(1)}px) translate3d(${x.toFixed(2)}px,0,${z.toFixed(2)}px) rotateY(${(-o.sd * rot).toFixed(2)}deg) scale(${(sc * wx).toFixed(3)},${sc.toFixed(3)})`;
         o.el.style.zIndex = Math.round(z + 60 * U);
         o.el.style.visibility = "visible";
-        o.sh.style.opacity = (rot / 80).toFixed(3);
       }
     };
     const phaseAt = t => .999 + 8.5 * ss5(clamp((t - T.run) / T.runLen)) + drift;
 
-    if (still) {
-      show();
-      draw(99, 9.9);
-      return;
-    }
+    if (still) { show(); askHi(); draw(99, 9.9); return; }
     const frame = now => {
       if (t0 === null) { if (!ready) { requestAnimationFrame(frame); return; } t0 = last = now; }
       const t = (now - t0) / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
       drift += dt * STEADY * clamp((t - T.exp) / .8);
       if (t > T.text) show();
+      if (t > 1.6) askHi();
       if (seen || t < T.exp + T.expLen) draw(t, phaseAt(t));
       requestAnimationFrame(frame);
     };
