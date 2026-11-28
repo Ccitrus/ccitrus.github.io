@@ -7,7 +7,7 @@
 <meta name="description" content="Julien Vuattoux, vidéaste à Montpellier : cadrage, montage et étalonnage. Automobile et événementiel.">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Mrs+Saint+Delafield&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion, quiet: a video editor's reel page
    IDEA a contact sheet of rushes: the work is the page, nothing in front of it
@@ -128,11 +128,18 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
 /* intro plein écran : couloir de vignettes */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3.2vh,40px);padding:calc(env(safe-area-inset-top,0px) + 24px) 0 calc(env(safe-area-inset-bottom,0px) + 92px);text-align:center;overflow:hidden}
 .hero-head{padding:0 16px}
-.hero-name{margin:0;font-family:"Mrs Saint Delafield",cursive;font-weight:400;font-size:clamp(58px,7.4vw,112px);line-height:1;letter-spacing:0}
-.hero-role{margin:4px 0 0;color:var(--mute);font-size:14px}
-.hero-cv{display:block;flex:none;width:100%;height:clamp(200px,min(46vh,66vw),480px)}
-.hero-intro{margin:0;padding:0 16px;max-width:min(32ch,100%);font-size:clamp(21px,2.1vw,28px);line-height:1.18;letter-spacing:-.015em}
-.hero-intro span{color:var(--mute)}
+.hero-head,.hero-intro{position:relative;z-index:2}
+.hero-name{margin:0;font-family:"Newsreader",Georgia,serif;font-optical-sizing:auto;font-weight:400;font-size:clamp(48px,6.6vw,104px);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
+.hero-cv{position:relative;flex:none;width:100%;height:min(76vw,56vh);perspective-origin:50% 50%}
+.hero-cv canvas{position:absolute;inset:0;width:100%;height:100%}
+.world{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.world .t{position:absolute;left:0;top:0;overflow:hidden;border-radius:3px;background:#1a1a1a;backface-visibility:hidden;will-change:transform,opacity}
+.world .t img{display:block;width:100%;height:100%;object-fit:cover}
+.world .t i{position:absolute;inset:0;opacity:0}
+.world .t.r i{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.05))}
+.world .t.l i{background:linear-gradient(270deg,rgba(0,0,0,.5),rgba(0,0,0,.05))}
+.hero-intro{margin:0;padding:0 16px;max-width:min(34ch,100%);font-size:clamp(15px,1.25vw,18px);line-height:1.45;color:var(--body)}
+.hero-intro span{display:block;color:var(--mute)}
 .hero-down{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;z-index:11;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);margin-left:-22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);border:.5px solid light-dark(rgba(0,0,0,.14),rgba(255,255,255,.18));background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .hero-down:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .hero-down svg{width:18px;height:18px;animation:bob 1.8s ease-in-out infinite}
@@ -167,10 +174,9 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
 <header class="hero" id="hero">
   <div class="hero-head h-in">
     <h1 class="hero-name">Julien Vuattoux</h1>
-    <p class="hero-role">Cadrage, montage, étalonnage. Montpellier</p>
   </div>
-  <canvas class="hero-cv" aria-hidden="true"></canvas>
-  <p class="hero-intro h-in">Vidéaste, du tournage à l'étalonnage. <span>Automobile et événementiel.</span></p>
+  <div class="hero-cv" aria-hidden="true"><canvas></canvas><div class="world"></div></div>
+  <p class="hero-intro h-in">Vidéaste, du tournage à l'étalonnage.<br>Automobile et événementiel.<span>Cadrage, montage, étalonnage. Montpellier</span></p>
   <button class="hero-down h-in" type="button" aria-label="Voir les projets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
 </header>
 
@@ -327,99 +333,97 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
   }));
   label();
 
-  // intro plein écran : une bande noire, les vignettes y poussent une à une depuis le centre,
-  // puis le couloir s'ouvre et défile vers les deux bords (recyclées seulement une fois sorties de l'écran)
+  // intro plein écran, d'après la vidéo de référence :
+  // une bande noire apparaît, les vignettes y poussent une à une depuis le centre,
+  // puis le couloir s'ouvre : une petite bande à plat au fond, et sur chaque côté des panneaux
+  // en vraie 3D qui grandissent par paliers (effet escalier) en défilant vers les deux bords.
   (() => {
-    const hero = document.getElementById("hero"), cv = hero.querySelector("canvas"), ctx = cv.getContext("2d");
+    const hero = document.getElementById("hero"), box = hero.querySelector(".hero-cv"), world = box.querySelector(".world");
+    const cv = box.querySelector("canvas"), ctx = cv.getContext("2d");
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const pics = VIDEOS.map(v => { const im = new Image(); im.decoding = "async"; im.src = `media/${v.f}.jpg`; return im; });
-    const L = pics.length;
-    let W = 0, H = 0, dpr = 1;
-    const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
-    size(); addEventListener("resize", size);
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const lerp = (a, b, t) => a + (b - a) * t;
     const io3 = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     const back = t => { const c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
-    const T = {band: .2, fill: .85, fillEnd: 2.6, exp: 2.75, expEnd: 3.75, text: 3.35};
-    const g = u => .62 * u + .38 * Math.pow(Math.max(0, u), 2.4); // position depuis le centre : presque régulière, accélère un peu vers les bords
-    const nOf = () => W < 700 ? 12 : 18;
+    const T = {band: .1, fill: .45, fillEnd: 1.55, exp: 1.65, expEnd: 2.7, text: 2.25};
+    VIDEOS.forEach(v => { new Image().src = `media/${v.f}.jpg`; });   // précharge les vignettes
+    // repères [écart au centre, hauteur à l'écran, rotation, opacité] en unités U (largeur de référence)
+    const K0 = [[0,.02,0,0],[.045,.062,0,1],[.11,.066,0,1],[.175,.078,0,1],[.24,.094,0,1],[.30,.116,0,1],[.36,.14,0,0],[.42,.16,0,0],[.48,.18,0,0],[.54,.2,0,0],[.6,.22,0,0]];
+    const K1 = [[0,.03,0,0],[.05,.085,0,1],[.115,.088,0,1],[.18,.092,6,1],[.232,.22,72,1],[.283,.34,75,1],[.337,.47,77,1],[.40,.62,78,1],[.56,.84,79,1],[.75,1.04,80,1],[.95,1.25,80,1]];
+    const M = K1.length - 1, H0 = .5;   // M tuiles par côté, hauteur réelle d'une tuile = H0 * U
+    let W = 0, H = 0, U = 0, P = 0, dpr = 1;
+    const size = () => {
+      W = box.clientWidth; H = box.clientHeight; U = Math.min(W, H / .76); P = 1.2 * U;
+      box.style.perspective = P + "px";
+      dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    };
+    size(); addEventListener("resize", size);
+    const tiles = [];
+    for (const sd of [1, -1]) for (let j = 0; j < M; j++) {
+      const el = document.createElement("div"); el.className = "t " + (sd > 0 ? "r" : "l");
+      el.innerHTML = '<img alt="" decoding="async"><i></i>'; world.appendChild(el);
+      tiles.push({sd, j, el, img: el.firstChild, sh: el.lastChild, vid: -1, asp: 1});
+    }
     let t0 = null, last = 0, phase = 0, seen = true, shown = false;
     new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(hero);
     document.querySelector(".hero-down").addEventListener("click", () => document.querySelector(".page").scrollIntoView({behavior: still ? "auto" : "smooth"}));
     const show = () => { if (!shown) { shown = true; hero.classList.add("on"); } };
 
     const draw = t => {
-      const cx = W / 2, cy = H / 2, n = nOf();
-      const e = io3(clamp((t - T.exp) / (T.expEnd - T.exp)));           // ouverture du couloir
-      const k = back(clamp((t - T.band) / .55));                          // apparition de la bande
-      const halfS = Math.min(W * .37, 270) * lerp(.2, 1, clamp(k, 0, 1.2));
-      const half = lerp(halfS, W / 2, e);
-      const hEnd = lerp(Math.min(W * .37, 270) * .4, H, e);
-      const hMin = lerp(Math.min(W * .37, 270) * .19, Math.max(16, H * .085), e);
-      const pw = lerp(2.2, 3.4, e), pad = lerp(4, 3, e);
-      const E = a => hMin + (hEnd - hMin) * Math.pow(Math.min(a, 1.6), pw);
-      const aMax = lerp(1, 1.6, e), Z = lerp(1 / g(.34), 1, e); // au début on ne voit que le milieu du couloir, puis on recule
+      const e = io3(clamp((t - T.exp) / (T.expEnd - T.exp)));
+      const ea = clamp(e * 2.5), keys = K0.map((k, i) => k.map((v, n) => lerp(v, K1[i][n], n === 3 ? ea : e)));
+      const Sx = lerp(1, Math.max(1, W / U), e);   // écran large : les panneaux s'écartent jusqu'aux bords
+      // bande noire : en nœud papillon au début, puis simple bandeau au fond du couloir
+      const k = clamp(back(clamp((t - T.band) / .4)), 0, 1.1);
+      const hw = lerp(.36, .215, e) * U * lerp(.25, 1, k), hMid = lerp(.07, .112, e) * U, hEnd = lerp(.145, .112, e) * U, pw = 2.2;
+      const cx = W / 2, cy = H / 2;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      if (t < T.band) return;
-      ctx.globalAlpha = clamp((t - T.band) / .25);
-
-      // bande noire (concave), qui s'efface vers les bords une fois ouverte
-      const band = () => {
+      if (t >= T.band) {
+        ctx.globalAlpha = clamp((t - T.band) / .2);
         ctx.beginPath();
-        for (let i = 0; i <= 48; i++) { const a = -aMax + 2 * aMax * i / 48; ctx[i ? "lineTo" : "moveTo"](cx + a * half, cy - E(Math.abs(a)) / 2 - pad); }
-        for (let i = 48; i >= 0; i--) { const a = -aMax + 2 * aMax * i / 48; ctx.lineTo(cx + a * half, cy + E(Math.abs(a)) / 2 + pad); }
-        ctx.closePath();
-      };
-      const gr = ctx.createLinearGradient(cx - aMax * half, 0, cx + aMax * half, 0);
-      const st = a => clamp((a / aMax + 1) / 2), col = al => `rgba(0,0,0,${al})`;
-      gr.addColorStop(0, col(1 - e)); gr.addColorStop(st(-.46), col(1 - e)); gr.addColorStop(st(-.26), col(1));
-      gr.addColorStop(st(.26), col(1)); gr.addColorStop(st(.46), col(1 - e)); gr.addColorStop(1, col(1 - e));
-      band(); ctx.fillStyle = gr; ctx.strokeStyle = gr; ctx.lineJoin = "round"; ctx.lineWidth = 8 * (1 - e); ctx.fill(); if (e < 1) ctx.stroke();
-      ctx.save(); band(); ctx.clip();
-
-      // vignettes : sur chaque côté, n+1 tuiles qui partent du point de fuite et sortent par le bord
-      const R = t < T.fill ? -1 : lerp(0, 1.25, clamp((t - T.fill) / (T.fillEnd - T.fill)));
-      const cyc = (n + 1) / n;
-      for (const sd of [1, -1]) {
-        for (let j = 0; j <= n; j++) {
-          const raw = j / n + phase, lap = Math.floor(raw / cyc), uo = raw - lap * cyc, ui = uo - 1 / n;
-          let ai = g(Math.max(0, ui)) * Z, ao = g(uo) * Z;
-          if (ao <= 0) continue;
-          let s = 1;
-          if (t < T.fillEnd + .4) { s = clamp((R - (ai + ao) / 2) / .14); if (s <= 0) continue; s = back(s); }
-          let hi = Math.max(2, E(ai) - 2 * pad), ho = Math.max(2, E(ao) - 2 * pad);
-          let xi = cx + sd * ai * half, xo = cx + sd * ao * half;
-          const gap = Math.min(1.2, Math.abs(xo - xi) / 4); xi += sd * gap; xo -= sd * gap;
-          if (s !== 1) { const m = (xi + xo) / 2; xi = m + (xi - m) * s; xo = m + (xo - m) * s; hi *= s; ho *= s; }
-          if (Math.abs(xo - xi) < .5) continue;
-          ctx.save();
-          ctx.beginPath(); ctx.moveTo(xi, cy - hi / 2); ctx.lineTo(xo, cy - ho / 2); ctx.lineTo(xo, cy + ho / 2); ctx.lineTo(xi, cy + hi / 2); ctx.closePath(); ctx.clip();
-          const im = pics[(((j + lap * (n + 1)) * 7 + (sd < 0 ? 9 : 0)) % L + L) % L];
-          const bx = Math.min(xi, xo), bw = Math.abs(xo - xi), by = cy - ho / 2;
-          if (im.complete && im.naturalWidth) {
-            const r = Math.max(bw / im.naturalWidth, ho / im.naturalHeight), sw = bw / r, sh = ho / r;
-            ctx.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, bx, by, bw, ho);
-          } else { ctx.fillStyle = "#222"; ctx.fillRect(bx, by, bw, ho); }
-          const sh = ctx.createLinearGradient(xi, 0, xo, 0); sh.addColorStop(0, "rgba(0,0,0,.38)"); sh.addColorStop(1, "rgba(0,0,0,0)");
-          ctx.fillStyle = sh; ctx.fillRect(bx, by, bw, ho);
-          ctx.restore();
-        }
+        for (let i = 0; i <= 40; i++) { const a = -1 + i / 20; ctx[i ? "lineTo" : "moveTo"](cx + a * hw, cy - (hMid + (hEnd - hMid) * Math.pow(Math.abs(a), pw)) / 2); }
+        for (let i = 40; i >= 0; i--) { const a = -1 + i / 20; ctx.lineTo(cx + a * hw, cy + (hMid + (hEnd - hMid) * Math.pow(Math.abs(a), pw)) / 2); }
+        ctx.closePath(); ctx.fillStyle = ctx.strokeStyle = "#000"; ctx.lineJoin = "round"; ctx.lineWidth = 6; ctx.fill(); ctx.stroke();
+        ctx.globalAlpha = 1;
       }
-      ctx.restore(); ctx.globalAlpha = 1;
+      const R = t < T.fill ? -1 : lerp(0, .42, clamp((t - T.fill) / (T.fillEnd - T.fill)));
+      for (const o of tiles) {
+        const raw = o.j + phase, lap = Math.floor(raw / M), q = raw - lap * M, i = Math.floor(q), f = q - i;
+        const A = keys[i], B = keys[Math.min(M, i + 1)];
+        let sx = lerp(A[0], B[0], f); if (sx > .2) sx = .2 + (sx - .2) * Sx;
+        const h = lerp(A[1], B[1], f), rot = lerp(A[2], B[2], f);
+        let al = lerp(A[3], B[3], f);
+        const vid = (((o.j + lap * M) * 7 + (o.sd < 0 ? 9 : 0)) % VIDEOS.length + VIDEOS.length) % VIDEOS.length;
+        if (vid !== o.vid) {
+          o.vid = vid; const v = VIDEOS[vid]; o.asp = v.w > v.h ? .95 : .62;
+          o.img.src = `media/${v.f}.jpg`;
+          const tw = H0 * U * o.asp, th = H0 * U;
+          o.el.style.width = tw + "px"; o.el.style.height = th + "px"; o.el.style.marginLeft = -tw / 2 + "px"; o.el.style.marginTop = -th / 2 + "px";
+        }
+        let sc = 1;
+        if (t < T.fillEnd + .3) { sc = clamp((R - sx) / .05); al *= sc > 0 ? 1 : 0; sc = Math.max(.001, back(sc)); }
+        if (t < T.fill) al = 0;
+        sc *= al; al = al > .002 ? 1 : 0;   // les vignettes grandissent au lieu d'apparaître en fondu (pas d'effet fantôme)
+        const kk = Math.max(.02, h / H0), z = P * (1 - 1 / kk), x = o.sd * sx * U / kk;
+        o.el.style.transform = `translate3d(${x.toFixed(2)}px,0,${z.toFixed(2)}px) rotateY(${(-o.sd * rot).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        o.el.style.opacity = al.toFixed(3);
+        o.sh.style.opacity = (rot / 80).toFixed(3);
+      }
     };
+    // la taille réelle des tuiles dépend de U : on la recalcule au redimensionnement
+    addEventListener("resize", () => tiles.forEach(o => { o.vid = -1; }));
 
     if (still) {
-      phase = .35; show();
+      phase = .4; show();
       const once = () => draw(99);
-      pics.forEach(im => im.addEventListener("load", once)); addEventListener("resize", once); once();
+      addEventListener("resize", once); once();
       return;
     }
     const frame = now => {
       if (t0 === null) { t0 = last = now; }
       const t = (now - t0) / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
-      const flow = lerp(.22, 1, io3(clamp((t - T.exp) / (T.expEnd - T.exp))));
-      phase += dt * flow / (nOf() * 1.2);   // une tuile toutes les 1,2 s environ
+      const flow = lerp(.35, 1, io3(clamp((t - T.exp) / (T.expEnd - T.exp))));
+      phase += dt * flow / 1.6;   // une tuile avance d'un cran toutes les 1,6 s
       if (t > T.text) show();
       if (seen || t < T.expEnd) draw(t);
       requestAnimationFrame(frame);
