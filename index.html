@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Julien Vuattoux · Monteur et étalonneur vidéo</title>
-<meta name="description" content="Julien Vuattoux, monteur et étalonneur vidéo à Montpellier. Automobile et événementiel.">
+<title>Julien Vuattoux · Vidéaste, cadrage, montage, étalonnage</title>
+<meta name="description" content="Julien Vuattoux, vidéaste à Montpellier : cadrage, montage et étalonnage. Automobile et événementiel.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -14,14 +14,14 @@
    COLOUR paper white / near black, ink, one grey, no accent
    TYPE Host Grotesk only, small sizes like Oktav
    LAYOUT Oktav-like: sticky left column (name, filters, contact), masonry on the right (3/2 cols); phone = stacked, filter chips, 2 cols */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#8a8a8a,#8c8c8c);--tile:light-dark(#f1f1f1,#1a1a1a);--veil:light-dark(rgba(255,255,255,.96),rgba(8,8,8,.96))}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#8a8a8a,#8c8c8c);--tile:light-dark(#f1f1f1,#1a1a1a);--veil:light-dark(rgba(255,255,255,.96),rgba(8,8,8,.96));--body:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e6e6e6,#222)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 .page{display:grid;grid-template-columns:260px 1fr;gap:0 40px;padding:0 max(2.4vw,16px,env(safe-area-inset-right,0px)) 0 max(2.4vw,16px,env(safe-area-inset-left,0px))}
-aside{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-inset-bottom,0px) + 24px)}
+aside{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;border-right:1px solid var(--line);padding-right:28px;padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-inset-bottom,0px) + 24px)}
 .name{font-size:16px;font-weight:500;letter-spacing:-.01em}
 .role{color:var(--mute);margin:2px 0 0}
 .intro{margin:36px 0 0;font-size:22px;line-height:1.15;letter-spacing:-.015em}
@@ -30,6 +30,8 @@ aside{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-directi
 .filters button{all:unset;cursor:pointer;display:flex;justify-content:space-between;width:100%;padding:6px 0;color:var(--mute);border-bottom:1px solid transparent}
 .filters button sup{font-size:11px;vertical-align:baseline}
 .filters button:hover{color:var(--ink)}
+.filters .sub button{padding-left:18px;position:relative}
+.filters .sub button::before{content:"";position:absolute;left:4px;top:50%;width:7px;height:1px;background:currentColor;opacity:.6}
 .filters button[aria-pressed=true]{color:var(--ink);font-weight:500}
 .filters button:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
 .contact{margin-top:auto;display:flex;flex-direction:column;gap:4px}
@@ -49,23 +51,27 @@ aside{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-directi
 .side-link:hover,.side-link[aria-pressed=true]{color:var(--ink)}
 .side-link[aria-pressed=true]{font-weight:500}
 .side-link:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
-.info{max-width:620px;padding-top:4px}
-.info h2{margin:0 0 18px;font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.15;letter-spacing:-.02em}
-.info h3{margin:32px 0 8px;font-size:12px;font-weight:500;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
-.info p{margin:0 0 12px;font-size:15px;line-height:1.55}
-.info ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.7}
-.info a{text-decoration:underline;text-underline-offset:3px}
+.info{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:start;max-width:1040px;padding-top:4px}
+.info img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:4px;display:block;background:var(--tile)}
+.info h2{margin:0 0 20px;font-weight:500;font-size:clamp(24px,2.6vw,32px);line-height:1.12;letter-spacing:-.02em;color:var(--ink)}
+.info h3{margin:34px 0 8px;font-size:13px;font-weight:500;color:var(--ink)}
+.info p{margin:0 0 12px;font-size:15px;line-height:1.6;color:var(--body)}
+.info ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.75;color:var(--body)}
+.info a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.info{grid-template-columns:1fr;gap:28px}.info img{max-width:340px}}
 @media(max-width:760px){.banner{height:150px}.banner div{left:16px;bottom:14px}.side-link{margin-top:0;padding:7px 12px;border:1px solid color-mix(in srgb,var(--mute) 40%,transparent);border-radius:99px}.side-link[aria-pressed=true]{border-color:var(--ink)}.sidenav{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}.sidenav .filters{margin-top:0}}
 main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-inset-bottom,0px) + 40px)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:12px;grid-auto-rows:4px;grid-auto-flow:row dense;--gap:12px}
 @media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){
   .page{display:block}
-  aside{position:static;height:auto;padding-bottom:8px}
+  aside{position:static;height:auto;padding-bottom:20px;padding-right:0;border-right:0;border-bottom:1px solid var(--line)}
   .intro{margin-top:24px;font-size:20px}
   .filters{flex-direction:row;flex-wrap:wrap;gap:6px;margin-top:24px}
   .filters button{width:auto;padding:7px 12px;border:1px solid color-mix(in srgb,var(--mute) 40%,transparent);border-radius:99px;gap:6px}
   .filters button[aria-pressed=true]{border-color:var(--ink)}
+  .filters .sub button{padding-left:12px}
+  .filters .sub button::before{display:none}
   .contact{margin-top:0;padding-top:40px}
   .grid{column-gap:8px}
   main{padding-top:16px}
@@ -87,8 +93,8 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
 <div class="page">
 <aside>
   <a class="name" href="#">Julien Vuattoux</a>
-  <p class="role">Montage et étalonnage, Montpellier</p>
-  <p class="intro">Monteur et étalonneur vidéo. <span>Automobile et événementiel.</span></p>
+  <p class="role">Cadrage, montage, étalonnage. Montpellier</p>
+  <p class="intro">Vidéaste, du tournage à l'étalonnage. <span>Automobile et événementiel.</span></p>
   <nav class="sidenav">
     <ul class="filters" id="filters" aria-label="Filtrer les vidéos"></ul>
     <button class="side-link" id="infoBtn" type="button" aria-pressed="false">Info</button>
@@ -105,17 +111,20 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
   </div>
   <section class="grid" id="travaux" aria-label="Travaux"></section>
   <section class="info" id="info" hidden aria-label="Info">
-    <h2>Julien Vuattoux, monteur et étalonneur vidéo à Montpellier.</h2>
-    <p>Je monte et j'étalonne des vidéos depuis 2022. Aujourd'hui chargé de production vidéo chez Groupe GRIM, un réseau de concessions multimarques, je réalise pubs, lancements de modèles et contenus pour les réseaux sociaux.</p>
-    <p>À côté, je monte des aftermovies et des reels pour des festivals et des événements.</p>
-    <h3>Services</h3>
-    <ul><li>Montage : pubs, reels, aftermovies</li><li>Étalonnage</li><li>Motion design (titres, habillage)</li></ul>
-    <h3>Outils</h3>
-    <ul><li>Premiere Pro, After Effects, DaVinci Resolve</li><li>Tournage : Sony A7 III</li></ul>
-    <h3>Ils m'ont fait confiance</h3>
-    <ul><li>Groupe GRIM</li><li>Baccha Festival</li><li>Carnaval de Bordeaux</li></ul>
-    <h3>Contact</h3>
-    <ul><li><a href="mailto:julienvuat@gmail.com">julienvuat@gmail.com</a></li></ul>
+    <img src="media/julien.jpg" alt="Julien Vuattoux" width="900" height="1350" loading="lazy">
+    <div>
+      <h2>Julien Vuattoux, vidéaste à Montpellier.</h2>
+      <p>Je tourne, monte et étalonne des vidéos depuis 2022. Aujourd'hui chargé de production vidéo chez Groupe GRIM, un réseau de concessions multimarques, je réalise pubs, lancements de modèles et contenus pour les réseaux sociaux, du cadrage à l'export final.</p>
+      <p>À côté, je filme et monte des aftermovies et des reels pour des festivals et des événements.</p>
+      <h3>Services</h3>
+      <ul><li>Cadrage et tournage</li><li>Montage : pubs, reels, aftermovies</li><li>Étalonnage</li><li>Motion design : titres, habillage</li></ul>
+      <h3>Outils</h3>
+      <ul><li>Sony A7 III, DJI Mic</li><li>Premiere Pro, After Effects, DaVinci Resolve</li></ul>
+      <h3>Ils m'ont fait confiance</h3>
+      <ul><li>Groupe GRIM</li><li>Baccha Festival</li><li>Carnaval de Bordeaux</li></ul>
+      <h3>Contact</h3>
+      <ul><li><a href="mailto:julienvuat@gmail.com">julienvuat@gmail.com</a></li></ul>
+    </div>
   </section>
   <div class="contact mob">
     <b>Disponible en freelance</b>
@@ -186,7 +195,7 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
   // filtres à gauche : Tout / Automobile / Événementiel
   const cats = ["Tout", ...new Set(VIDEOS.map(v => v.c))];
   const fl = document.getElementById("filters");
-  fl.innerHTML = cats.map(c => `<li><button type="button" data-c="${esc(c)}" aria-pressed="${c==="Tout"}">${esc(c)}<sup>${c==="Tout"?VIDEOS.length:VIDEOS.filter(v=>v.c===c).length}</sup></button></li>`).join("");
+  fl.innerHTML = cats.map(c => `<li${c==="Tout"?"":" class=\"sub\""}><button type="button" data-c="${esc(c)}" aria-pressed="${c==="Tout"}">${esc(c)}</button></li>`).join("");
   // mini bannière par catégorie (vidéo horizontale + fondu sombre)
   const BANNERS = {
     "Automobile": {f:"beziers", p:"Pubs pour concessions, lancements de modèles et contenus réseaux sociaux."},
