@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Julien Vuattoux · Vidéaste, cadrage, montage, étalonnage</title>
-<meta name="description" content="Julien Vuattoux, vidéaste à Montpellier : cadrage, montage et étalonnage. Automobile et événementiel.">
+<title>Julien Vuattoux · Vidéaste événementiel à Montpellier</title>
+<meta name="description" content="Julien Vuattoux, réalisateur vidéo à Montpellier : aftermovies, teasers et reels pour festivals et événements, pubs automobiles. Du tournage à l'étalonnage.">
 <script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Mrs+Saint+Delafield&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
@@ -129,16 +129,17 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3.2vh,40px);padding:calc(env(safe-area-inset-top,0px) + 24px) 0 calc(env(safe-area-inset-bottom,0px) + 92px);text-align:center;overflow:hidden}
 .hero-head{padding:0 16px}
 .hero-head,.hero-intro{position:relative;z-index:2}
-.hero-name{margin:0;font-family:"Newsreader",Georgia,serif;font-optical-sizing:auto;font-weight:400;font-size:clamp(48px,6.6vw,104px);line-height:.98;letter-spacing:-.035em;text-wrap:balance}
-.hero-cv{position:relative;flex:none;width:100%;height:min(76vw,56vh);perspective-origin:50% 50%}
+.hero-name{margin:0;font-family:"Newsreader",Georgia,serif;font-optical-sizing:auto;font-weight:400;font-size:clamp(50px,6.4vw,100px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.hero-name span{white-space:nowrap}
+.hero-cv{position:relative;flex:none;width:100%;height:min(76vw,56vh)}
 .hero-cv canvas{position:absolute;inset:0;width:100%;height:100%}
-.world{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
-.world .t{position:absolute;left:0;top:0;overflow:hidden;border-radius:3px;background:#1a1a1a;backface-visibility:hidden;will-change:transform,opacity}
+.world{position:absolute;left:50%;top:50%;isolation:isolate}
+.world .t{position:absolute;left:0;top:0;overflow:hidden;border-radius:3px;background:#1a1a1a;will-change:transform}
 .world .t img{display:block;width:100%;height:100%;object-fit:cover}
 .world .t i{position:absolute;inset:0;opacity:0}
 .world .t.r i{background:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.05))}
 .world .t.l i{background:linear-gradient(270deg,rgba(0,0,0,.5),rgba(0,0,0,.05))}
-.hero-intro{margin:0;padding:0 16px;max-width:min(34ch,100%);font-size:clamp(15px,1.25vw,18px);line-height:1.45;color:var(--body)}
+.hero-intro{margin:0;padding:0 16px;max-width:min(46ch,100%);text-wrap:balance;font-size:clamp(15px,1.25vw,18px);line-height:1.45;color:var(--body)}
 .hero-intro span{display:block;color:var(--mute)}
 .hero-down{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;z-index:11;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);margin-left:-22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);border:.5px solid light-dark(rgba(0,0,0,.14),rgba(255,255,255,.18));background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .hero-down:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -173,10 +174,10 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
 
 <header class="hero" id="hero">
   <div class="hero-head h-in">
-    <h1 class="hero-name">Julien Vuattoux</h1>
+    <h1 class="hero-name"><span>Aftermovies.</span> <span>Teasers.</span> <span>Reels.</span></h1>
   </div>
   <div class="hero-cv" aria-hidden="true"><canvas></canvas><div class="world"></div></div>
-  <p class="hero-intro h-in">Vidéaste, du tournage à l'étalonnage.<br>Automobile et événementiel.<span>Cadrage, montage, étalonnage. Montpellier</span></p>
+  <p class="hero-intro h-in">Julien Vuattoux, réalisateur vidéo à Montpellier.<span>Événementiel et automobile, du tournage à l'étalonnage.</span></p>
   <button class="hero-down h-in" type="button" aria-label="Voir les projets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
 </header>
 
@@ -184,7 +185,7 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
 <aside>
   <a class="name" href="#">Julien Vuattoux</a>
   <p class="role">Cadrage, montage, étalonnage. Montpellier</p>
-  <p class="intro">Vidéaste, du tournage à l'étalonnage. <span>Automobile et événementiel.</span></p>
+  <p class="intro">Réalisateur vidéo à Montpellier. <span>Événementiel et automobile, du tournage à l'étalonnage.</span></p>
   <nav class="sidenav">
     <ul class="filters" id="filters" aria-label="Filtrer les vidéos"></ul>
     <button class="side-link" id="infoBtn" type="button" aria-pressed="false">Info</button>
@@ -199,7 +200,7 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
   <section class="info" id="info" hidden aria-label="Info">
     <img src="media/julien.jpg" alt="Julien Vuattoux" width="900" height="1350" loading="lazy">
     <div>
-      <h2>Julien Vuattoux, vidéaste à Montpellier.</h2>
+      <h2>Julien Vuattoux, réalisateur vidéo à Montpellier.</h2>
       <p>Je tourne, monte et étalonne des vidéos depuis 2022. Aujourd'hui chargé de production vidéo chez Groupe GRIM, un réseau de concessions multimarques, je réalise pubs, lancements de modèles et contenus pour les réseaux sociaux, du cadrage à l'export final.</p>
       <p>À côté, je filme et monte des aftermovies et des reels pour des festivals et des événements.</p>
       <h3>Services</h3>
@@ -333,10 +334,10 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
   }));
   label();
 
-  // intro plein écran, d'après la vidéo de référence :
-  // une bande noire apparaît, les vignettes y poussent une à une depuis le centre,
-  // puis le couloir s'ouvre : une petite bande à plat au fond, et sur chaque côté des panneaux
-  // en vraie 3D qui grandissent par paliers (effet escalier) en défilant vers les deux bords.
+  // intro plein écran, d'après la vidéo de référence (tout se joue en moins d'une seconde) :
+  // la bande noire apparaît, une première vignette pousse au centre, puis les suivantes sortent du centre
+  // de plus en plus vite et repoussent les autres vers les bords ; le couloir s'ouvre alors en 3D,
+  // avec une petite bande à plat au fond et des panneaux en escalier qui défilent vers les deux bords.
   (() => {
     const hero = document.getElementById("hero"), box = hero.querySelector(".hero-cv"), world = box.querySelector(".world");
     const cv = box.querySelector("canvas"), ctx = cv.getContext("2d");
@@ -344,88 +345,93 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const lerp = (a, b, t) => a + (b - a) * t;
     const io3 = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    const back = t => { const c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
-    const T = {band: .1, fill: .45, fillEnd: 1.55, exp: 1.65, expEnd: 2.7, text: 2.25};
-    VIDEOS.forEach(v => { new Image().src = `media/${v.f}.jpg`; });   // précharge les vignettes
+    const ss5 = t => t * t * t * (t * (t * 6 - 15) + 10);
+    const T = {band: .04, run: .1, runLen: .95, exp: .58, expLen: .45, text: .8};
+    const STEADY = 1 / 1.6;   // ensuite, une tuile avance d'un cran toutes les 1,6 s
+    // vignettes allégées (media/mini) : l'intro démarre dès qu'elles sont là, au plus tard après 0,9 s
+    let ready = false;
+    Promise.all(VIDEOS.map(v => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = `media/mini/${v.f}.jpg`; }))).then(() => { ready = true; });
+    setTimeout(() => { ready = true; }, 900);
     // repères [écart au centre, hauteur à l'écran, rotation, opacité] en unités U (largeur de référence)
-    const K0 = [[0,.02,0,0],[.045,.062,0,1],[.11,.066,0,1],[.175,.078,0,1],[.24,.094,0,1],[.30,.116,0,1],[.36,.14,0,0],[.42,.16,0,0],[.48,.18,0,0],[.54,.2,0,0],[.6,.22,0,0]];
+    const K0 = [[0,.02,0,0],[.045,.064,0,1],[.11,.068,0,1],[.175,.08,0,1],[.24,.096,0,1],[.30,.118,0,1],[.355,.14,0,.6],[.42,.16,0,0],[.48,.18,0,0],[.54,.2,0,0],[.6,.22,0,0]];
     const K1 = [[0,.03,0,0],[.05,.085,0,1],[.115,.088,0,1],[.18,.092,6,1],[.232,.22,72,1],[.283,.34,75,1],[.337,.47,77,1],[.40,.62,78,1],[.56,.84,79,1],[.75,1.04,80,1],[.95,1.25,80,1]];
     const M = K1.length - 1, H0 = .5;   // M tuiles par côté, hauteur réelle d'une tuile = H0 * U
     let W = 0, H = 0, U = 0, P = 0, dpr = 1;
+    const tiles = [];
     const size = () => {
       W = box.clientWidth; H = box.clientHeight; U = Math.min(W, H / .76); P = 1.2 * U;
-      box.style.perspective = P + "px";
       dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      tiles.forEach(o => { o.vid = -1; });   // la taille réelle des tuiles dépend de U
+      if (still && U) requestAnimationFrame(() => draw(99, 9.9));   // sans animation : on redessine l'état final
     };
-    size(); addEventListener("resize", size);
-    const tiles = [];
     for (const sd of [1, -1]) for (let j = 0; j < M; j++) {
       const el = document.createElement("div"); el.className = "t " + (sd > 0 ? "r" : "l");
       el.innerHTML = '<img alt="" decoding="async"><i></i>'; world.appendChild(el);
-      tiles.push({sd, j, el, img: el.firstChild, sh: el.lastChild, vid: -1, asp: 1});
+      tiles.push({sd, j, el, img: el.firstChild, sh: el.lastChild, vid: -1});
     }
-    let t0 = null, last = 0, phase = 0, seen = true, shown = false;
+    size();
+    if (window.ResizeObserver) new ResizeObserver(size).observe(box); else addEventListener("resize", size);
+    let t0 = null, last = 0, drift = 0, seen = true, shown = false;
     new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(hero);
     document.querySelector(".hero-down").addEventListener("click", () => document.querySelector(".page").scrollIntoView({behavior: still ? "auto" : "smooth"}));
     const show = () => { if (!shown) { shown = true; hero.classList.add("on"); } };
 
-    const draw = t => {
-      const e = io3(clamp((t - T.exp) / (T.expEnd - T.exp)));
+    const draw = (t, phase) => {
+      if (!U) size();
+      if (!U) return;
+      const e = io3(clamp((t - T.exp) / T.expLen));
       const ea = clamp(e * 2.5), keys = K0.map((k, i) => k.map((v, n) => lerp(v, K1[i][n], n === 3 ? ea : e)));
       const Sx = lerp(1, Math.max(1, W / U), e);   // écran large : les panneaux s'écartent jusqu'aux bords
       // bande noire : en nœud papillon au début, puis simple bandeau au fond du couloir
-      const k = clamp(back(clamp((t - T.band) / .4)), 0, 1.1);
-      const hw = lerp(.36, .215, e) * U * lerp(.25, 1, k), hMid = lerp(.07, .112, e) * U, hEnd = lerp(.145, .112, e) * U, pw = 2.2;
+      const k = clamp((t - T.band) / .14), kk0 = 1 - Math.pow(1 - k, 3);
+      const hw = lerp(.36, .215, e) * U * lerp(.9, 1, kk0), hMid = lerp(.072, .112, e) * U, hEnd = lerp(.15, .112, e) * U, pw = 2.2;
       const cx = W / 2, cy = H / 2;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      if (t >= T.band) {
-        ctx.globalAlpha = clamp((t - T.band) / .2);
+      if (k > 0) {
+        ctx.globalAlpha = kk0;
         ctx.beginPath();
         for (let i = 0; i <= 40; i++) { const a = -1 + i / 20; ctx[i ? "lineTo" : "moveTo"](cx + a * hw, cy - (hMid + (hEnd - hMid) * Math.pow(Math.abs(a), pw)) / 2); }
         for (let i = 40; i >= 0; i--) { const a = -1 + i / 20; ctx.lineTo(cx + a * hw, cy + (hMid + (hEnd - hMid) * Math.pow(Math.abs(a), pw)) / 2); }
         ctx.closePath(); ctx.fillStyle = ctx.strokeStyle = "#000"; ctx.lineJoin = "round"; ctx.lineWidth = 6; ctx.fill(); ctx.stroke();
         ctx.globalAlpha = 1;
       }
-      const R = t < T.fill ? -1 : lerp(0, .42, clamp((t - T.fill) / (T.fillEnd - T.fill)));
       for (const o of tiles) {
         const raw = o.j + phase, lap = Math.floor(raw / M), q = raw - lap * M, i = Math.floor(q), f = q - i;
+        const vid = (((o.j + lap * M) * 7 + (o.sd < 0 ? 9 : 0)) % VIDEOS.length + VIDEOS.length) % VIDEOS.length;
+        if (vid !== o.vid) {
+          o.vid = vid; const v = VIDEOS[vid], asp = v.w > v.h ? .95 : .62;
+          if (o.img.getAttribute("src") !== `media/mini/${v.f}.jpg`) o.img.src = `media/mini/${v.f}.jpg`;
+          const tw = H0 * U * asp, th = H0 * U;
+          o.el.style.width = tw + "px"; o.el.style.height = th + "px"; o.el.style.marginLeft = -tw / 2 + "px"; o.el.style.marginTop = -th / 2 + "px";
+        }
         const A = keys[i], B = keys[Math.min(M, i + 1)];
         let sx = lerp(A[0], B[0], f); if (sx > .2) sx = .2 + (sx - .2) * Sx;
         const h = lerp(A[1], B[1], f), rot = lerp(A[2], B[2], f);
-        let al = lerp(A[3], B[3], f);
-        const vid = (((o.j + lap * M) * 7 + (o.sd < 0 ? 9 : 0)) % VIDEOS.length + VIDEOS.length) % VIDEOS.length;
-        if (vid !== o.vid) {
-          o.vid = vid; const v = VIDEOS[vid]; o.asp = v.w > v.h ? .95 : .62;
-          o.img.src = `media/${v.f}.jpg`;
-          const tw = H0 * U * o.asp, th = H0 * U;
-          o.el.style.width = tw + "px"; o.el.style.height = th + "px"; o.el.style.marginLeft = -tw / 2 + "px"; o.el.style.marginTop = -th / 2 + "px";
-        }
-        let sc = 1;
-        if (t < T.fillEnd + .3) { sc = clamp((R - sx) / .05); al *= sc > 0 ? 1 : 0; sc = Math.max(.001, back(sc)); }
-        if (t < T.fill) al = 0;
-        sc *= al; al = al > .002 ? 1 : 0;   // les vignettes grandissent au lieu d'apparaître en fondu (pas d'effet fantôme)
-        const kk = Math.max(.02, h / H0), z = P * (1 - 1 / kk), x = o.sd * sx * U / kk;
-        o.el.style.transform = `translate3d(${x.toFixed(2)}px,0,${z.toFixed(2)}px) rotateY(${(-o.sd * rot).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-        o.el.style.opacity = al.toFixed(3);
+        // une tuile n'existe qu'une fois sortie du centre (le couloir démarre vide) ; elle grandit au lieu d'apparaître en fondu
+        const sc = lap < 1 ? 0 : lerp(A[3], B[3], f);
+        if (sc < .002) { o.el.style.visibility = "hidden"; continue; }
+        const kz = Math.max(.02, h / H0), z = P * (1 - 1 / kz), x = o.sd * sx * U / kz;
+        // la perspective est dans chaque transform (origine = centre du couloir) : rendu identique partout, y compris au rechargement sur iPhone
+        const wx = lerp(1.5, 1, e);   // dans la bande du début, vignettes plus larges qui se touchent
+        o.el.style.transform = `perspective(${P.toFixed(1)}px) translate3d(${x.toFixed(2)}px,0,${z.toFixed(2)}px) rotateY(${(-o.sd * rot).toFixed(2)}deg) scale(${(sc * wx).toFixed(3)},${sc.toFixed(3)})`;
+        o.el.style.zIndex = Math.round(z + 60 * U);
+        o.el.style.visibility = "visible";
         o.sh.style.opacity = (rot / 80).toFixed(3);
       }
     };
-    // la taille réelle des tuiles dépend de U : on la recalcule au redimensionnement
-    addEventListener("resize", () => tiles.forEach(o => { o.vid = -1; }));
+    const phaseAt = t => .999 + 8.5 * ss5(clamp((t - T.run) / T.runLen)) + drift;
 
     if (still) {
-      phase = .4; show();
-      const once = () => draw(99);
-      addEventListener("resize", once); once();
+      show();
+      draw(99, 9.9);
       return;
     }
     const frame = now => {
-      if (t0 === null) { t0 = last = now; }
+      if (t0 === null) { if (!ready) { requestAnimationFrame(frame); return; } t0 = last = now; }
       const t = (now - t0) / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
-      const flow = lerp(.35, 1, io3(clamp((t - T.exp) / (T.expEnd - T.exp))));
-      phase += dt * flow / 1.6;   // une tuile avance d'un cran toutes les 1,6 s
+      drift += dt * STEADY * clamp((t - T.exp) / .8);
       if (t > T.text) show();
-      if (seen || t < T.expEnd) draw(t);
+      if (seen || t < T.exp + T.expLen) draw(t, phaseAt(t));
       requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
