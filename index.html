@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Julien Vuattoux · Vidéaste, cadrage, montage, étalonnage</title>
 <meta name="description" content="Julien Vuattoux, vidéaste à Montpellier : cadrage, montage et étalonnage. Automobile et événementiel.">
-<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
@@ -125,15 +125,24 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
   .glass i:nth-child(4){background:linear-gradient(to top,color-mix(in srgb,var(--bg) 55%,transparent),transparent 60%),linear-gradient(90deg,rgba(255,0,80,.045),transparent 30%,transparent 70%,rgba(0,140,255,.045))}
 }
 @media(max-width:760px) and (prefers-reduced-transparency:reduce){.glass{display:none}.sidenav{background:var(--bg)}}
-.tunnel{position:relative;height:300px;margin:0 0 56px;overflow:hidden;clip-path:inset(0 round 10px)}
-.tunnel .track{position:absolute;inset:0}
-.tunnel img{position:absolute;top:50%;left:0;object-fit:cover;border-radius:3px;will-change:transform,height;backface-visibility:hidden}
-.tunnel.intro-anim{animation:tunnelOpen 1.6s .25s cubic-bezier(.7,0,.2,1) both}
-@keyframes tunnelOpen{0%{clip-path:inset(40% 30% round 18px)}35%{clip-path:inset(38% 22% round 18px)}100%{clip-path:inset(0 round 10px)}}
-.intro.intro-anim{animation:introUp 1s 1.2s cubic-bezier(.2,.7,.2,1) both}
-@keyframes introUp{from{opacity:0;transform:translateY(18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-@media(max-width:760px){.tunnel{height:62vw;margin:22px calc(-1*max(2.4vw,16px)) 0;clip-path:inset(0)}@keyframes tunnelOpen{0%{clip-path:inset(40% 26% round 18px)}35%{clip-path:inset(38% 18% round 18px)}100%{clip-path:inset(0)}}}
-@media(prefers-reduced-motion:reduce){.tunnel.intro-anim,.intro.intro-anim{animation:none}}
+/* intro plein écran : couloir de vignettes */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(14px,3.2vh,40px);padding:calc(env(safe-area-inset-top,0px) + 24px) 0 calc(env(safe-area-inset-bottom,0px) + 92px);text-align:center;overflow:hidden}
+.hero-head{padding:0 16px}
+.hero-name{margin:0;font-family:"Mrs Saint Delafield",cursive;font-weight:400;font-size:clamp(58px,7.4vw,112px);line-height:1;letter-spacing:0}
+.hero-role{margin:4px 0 0;color:var(--mute);font-size:14px}
+.hero-cv{display:block;flex:none;width:100%;height:clamp(200px,min(46vh,66vw),480px)}
+.hero-intro{margin:0;padding:0 16px;max-width:min(32ch,100%);font-size:clamp(21px,2.1vw,28px);line-height:1.18;letter-spacing:-.015em}
+.hero-intro span{color:var(--mute)}
+.hero-down{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;z-index:11;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 26px);margin-left:-22px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--ink);border:.5px solid light-dark(rgba(0,0,0,.14),rgba(255,255,255,.18));background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.06));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hero-down:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.hero-down svg{width:18px;height:18px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.js .h-in{opacity:0;transform:translateY(16px);filter:blur(6px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .9s ease}
+.js .hero.on .h-in{opacity:1;transform:none;filter:none}
+.hero.on .hero-intro{transition-delay:.18s}
+.hero.on .hero-down{transition-delay:.7s}
+@media(max-width:760px){aside > .name,aside > .intro{display:none}.sidenav{margin-top:0}}
+@media(prefers-reduced-motion:reduce){.js .h-in{transition:none}.hero-down svg{animation:none}}
 .card.wide{grid-column:span 2}
 .sec{scroll-margin-top:24px}
 .sec + .sec{margin-top:96px}
@@ -154,6 +163,16 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
 </style>
 </head>
 <body>
+
+<header class="hero" id="hero">
+  <div class="hero-head h-in">
+    <h1 class="hero-name">Julien Vuattoux</h1>
+    <p class="hero-role">Cadrage, montage, étalonnage. Montpellier</p>
+  </div>
+  <canvas class="hero-cv" aria-hidden="true"></canvas>
+  <p class="hero-intro h-in">Vidéaste, du tournage à l'étalonnage. <span>Automobile et événementiel.</span></p>
+  <button class="hero-down h-in" type="button" aria-label="Voir les projets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+</header>
 
 <div class="page">
 <aside>
@@ -286,7 +305,7 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
     document.getElementById(b.dataset.id).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
     setTimeout(() => lock = false, 900);
   });
-  infoBtn.addEventListener("click", () => { wrap.hidden = true; info.hidden = false; mark("info"); scrollTo({top:0}); });
+  infoBtn.addEventListener("click", () => { wrap.hidden = true; info.hidden = false; mark("info"); document.querySelector(".page").scrollIntoView(); });
   const spy = () => {
     if (lock || wrap.hidden) return;
     let id = SECTIONS[0].id;
@@ -308,37 +327,105 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
   }));
   label();
 
-  // intro : couloir de vignettes qui défile, petites au centre, grandes sur les bords
-  const tunnel = document.createElement("div");
-  tunnel.className = "tunnel intro-anim"; tunnel.setAttribute("aria-hidden", "true");
-  tunnel.innerHTML = '<div class="track">' + [...VIDEOS, ...VIDEOS].map(v => `<img src="media/${esc(v.f)}.jpg" alt="" decoding="async">`).join("") + "</div>";
-  const imgs = [...tunnel.querySelectorAll("img")];
-  const mobile = matchMedia("(max-width:760px)");
-  const place = () => {
-    if (mobile.matches) document.querySelector(".intro").after(tunnel);
-    else document.querySelector("main").prepend(tunnel);
-  };
-  place(); mobile.addEventListener && mobile.addEventListener("change", place);
-  document.querySelector(".intro").classList.add("intro-anim");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let off = 0, last = performance.now();
-  const frame = now => {
-    const W = tunnel.clientWidth, H = tunnel.clientHeight, half = W / 2;
-    const tw = Math.max(40, W / (mobile.matches ? 6 : 8)), step = tw * 0.5, total = step * imgs.length;
-    if (!still) off = (off + (now - last) * 0.03) % total;
-    last = now;
-    imgs.forEach((im, i) => {
-      let x = (i * step - off) % total; if (x < -step) x += total;
-      const cx = x + tw / 2, d = Math.min(1, Math.abs(cx - half) / half);
-      const h = H * (0.13 + 0.87 * Math.pow(d, 1.6)), w = tw * (0.55 + 0.75 * Math.pow(d, 1.4));
-      const rot = (cx < half ? 1 : -1) * 62 * Math.pow(d, 0.9);
-      im.style.width = w + "px"; im.style.height = h + "px";
-      im.style.transform = `translate(${x - (w - tw) / 2}px,-50%) perspective(${W}px) rotateY(${rot}deg)`;
-      im.style.zIndex = Math.round(d * 100);
-    });
-    if (!still) requestAnimationFrame(frame);
-  };
-  requestAnimationFrame(frame);
+  // intro plein écran : une bande noire, les vignettes y poussent une à une depuis le centre,
+  // puis le couloir s'ouvre et défile vers les deux bords (recyclées seulement une fois sorties de l'écran)
+  (() => {
+    const hero = document.getElementById("hero"), cv = hero.querySelector("canvas"), ctx = cv.getContext("2d");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const pics = VIDEOS.map(v => { const im = new Image(); im.decoding = "async"; im.src = `media/${v.f}.jpg`; return im; });
+    const L = pics.length;
+    let W = 0, H = 0, dpr = 1;
+    const size = () => { dpr = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); };
+    size(); addEventListener("resize", size);
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const io3 = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const back = t => { const c = 1.7; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+    const T = {band: .2, fill: .85, fillEnd: 2.6, exp: 2.75, expEnd: 3.75, text: 3.35};
+    const g = u => .62 * u + .38 * Math.pow(Math.max(0, u), 2.4); // position depuis le centre : presque régulière, accélère un peu vers les bords
+    const nOf = () => W < 700 ? 12 : 18;
+    let t0 = null, last = 0, phase = 0, seen = true, shown = false;
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(hero);
+    document.querySelector(".hero-down").addEventListener("click", () => document.querySelector(".page").scrollIntoView({behavior: still ? "auto" : "smooth"}));
+    const show = () => { if (!shown) { shown = true; hero.classList.add("on"); } };
+
+    const draw = t => {
+      const cx = W / 2, cy = H / 2, n = nOf();
+      const e = io3(clamp((t - T.exp) / (T.expEnd - T.exp)));           // ouverture du couloir
+      const k = back(clamp((t - T.band) / .55));                          // apparition de la bande
+      const halfS = Math.min(W * .37, 270) * lerp(.2, 1, clamp(k, 0, 1.2));
+      const half = lerp(halfS, W / 2, e);
+      const hEnd = lerp(Math.min(W * .37, 270) * .4, H, e);
+      const hMin = lerp(Math.min(W * .37, 270) * .19, Math.max(16, H * .085), e);
+      const pw = lerp(2.2, 3.4, e), pad = lerp(4, 3, e);
+      const E = a => hMin + (hEnd - hMin) * Math.pow(Math.min(a, 1.6), pw);
+      const aMax = lerp(1, 1.6, e), Z = lerp(1 / g(.34), 1, e); // au début on ne voit que le milieu du couloir, puis on recule
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      if (t < T.band) return;
+      ctx.globalAlpha = clamp((t - T.band) / .25);
+
+      // bande noire (concave), qui s'efface vers les bords une fois ouverte
+      const band = () => {
+        ctx.beginPath();
+        for (let i = 0; i <= 48; i++) { const a = -aMax + 2 * aMax * i / 48; ctx[i ? "lineTo" : "moveTo"](cx + a * half, cy - E(Math.abs(a)) / 2 - pad); }
+        for (let i = 48; i >= 0; i--) { const a = -aMax + 2 * aMax * i / 48; ctx.lineTo(cx + a * half, cy + E(Math.abs(a)) / 2 + pad); }
+        ctx.closePath();
+      };
+      const gr = ctx.createLinearGradient(cx - aMax * half, 0, cx + aMax * half, 0);
+      const st = a => clamp((a / aMax + 1) / 2), col = al => `rgba(0,0,0,${al})`;
+      gr.addColorStop(0, col(1 - e)); gr.addColorStop(st(-.46), col(1 - e)); gr.addColorStop(st(-.26), col(1));
+      gr.addColorStop(st(.26), col(1)); gr.addColorStop(st(.46), col(1 - e)); gr.addColorStop(1, col(1 - e));
+      band(); ctx.fillStyle = gr; ctx.strokeStyle = gr; ctx.lineJoin = "round"; ctx.lineWidth = 8 * (1 - e); ctx.fill(); if (e < 1) ctx.stroke();
+      ctx.save(); band(); ctx.clip();
+
+      // vignettes : sur chaque côté, n+1 tuiles qui partent du point de fuite et sortent par le bord
+      const R = t < T.fill ? -1 : lerp(0, 1.25, clamp((t - T.fill) / (T.fillEnd - T.fill)));
+      const cyc = (n + 1) / n;
+      for (const sd of [1, -1]) {
+        for (let j = 0; j <= n; j++) {
+          const raw = j / n + phase, lap = Math.floor(raw / cyc), uo = raw - lap * cyc, ui = uo - 1 / n;
+          let ai = g(Math.max(0, ui)) * Z, ao = g(uo) * Z;
+          if (ao <= 0) continue;
+          let s = 1;
+          if (t < T.fillEnd + .4) { s = clamp((R - (ai + ao) / 2) / .14); if (s <= 0) continue; s = back(s); }
+          let hi = Math.max(2, E(ai) - 2 * pad), ho = Math.max(2, E(ao) - 2 * pad);
+          let xi = cx + sd * ai * half, xo = cx + sd * ao * half;
+          const gap = Math.min(1.2, Math.abs(xo - xi) / 4); xi += sd * gap; xo -= sd * gap;
+          if (s !== 1) { const m = (xi + xo) / 2; xi = m + (xi - m) * s; xo = m + (xo - m) * s; hi *= s; ho *= s; }
+          if (Math.abs(xo - xi) < .5) continue;
+          ctx.save();
+          ctx.beginPath(); ctx.moveTo(xi, cy - hi / 2); ctx.lineTo(xo, cy - ho / 2); ctx.lineTo(xo, cy + ho / 2); ctx.lineTo(xi, cy + hi / 2); ctx.closePath(); ctx.clip();
+          const im = pics[(((j + lap * (n + 1)) * 7 + (sd < 0 ? 9 : 0)) % L + L) % L];
+          const bx = Math.min(xi, xo), bw = Math.abs(xo - xi), by = cy - ho / 2;
+          if (im.complete && im.naturalWidth) {
+            const r = Math.max(bw / im.naturalWidth, ho / im.naturalHeight), sw = bw / r, sh = ho / r;
+            ctx.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, bx, by, bw, ho);
+          } else { ctx.fillStyle = "#222"; ctx.fillRect(bx, by, bw, ho); }
+          const sh = ctx.createLinearGradient(xi, 0, xo, 0); sh.addColorStop(0, "rgba(0,0,0,.38)"); sh.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = sh; ctx.fillRect(bx, by, bw, ho);
+          ctx.restore();
+        }
+      }
+      ctx.restore(); ctx.globalAlpha = 1;
+    };
+
+    if (still) {
+      phase = .35; show();
+      const once = () => draw(99);
+      pics.forEach(im => im.addEventListener("load", once)); addEventListener("resize", once); once();
+      return;
+    }
+    const frame = now => {
+      if (t0 === null) { t0 = last = now; }
+      const t = (now - t0) / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
+      const flow = lerp(.22, 1, io3(clamp((t - T.exp) / (T.expEnd - T.exp))));
+      phase += dt * flow / (nOf() * 1.2);   // une tuile toutes les 1,2 s environ
+      if (t > T.text) show();
+      if (seen || t < T.expEnd) draw(t);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  })();
 
   // apparitions animées (titres de section, appel à l'action)
   const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); }), {threshold: .35});
