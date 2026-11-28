@@ -43,7 +43,17 @@ aside{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-directi
 .theme-btn:hover{color:var(--ink)}
 .theme-btn:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
 .contact.mob{display:none}
-@media(max-width:760px){.contact.desk{display:none}.contact.mob{display:flex}}
+.foot{margin-top:72px;padding-top:28px;border-top:1px solid var(--line)}
+.foot-cta{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.foot-cta span{display:block;margin-top:8px;font-size:15px;font-weight:400;letter-spacing:0;color:var(--body)}
+.foot-btn{display:inline-block;margin-top:20px;padding:12px 18px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:500}
+.foot-btn:hover{opacity:.85}
+.foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:48px;font-size:13px;color:var(--mute)}
+.foot-links{display:flex;gap:20px;align-items:center}
+.foot-links a:hover{color:var(--ink)}
+.foot .theme-btn{margin-top:0}
+aside .theme-btn{display:none}
+.glass{display:none}
 .banner{position:relative;height:200px;border-radius:4px;overflow:hidden;margin-bottom:20px;background:#111;color:#fff}
 .banner[hidden],.info[hidden],.grid[hidden]{display:none}
 .banner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -63,24 +73,43 @@ aside{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-directi
 .info ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.75;color:var(--body)}
 .info a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.info{grid-template-columns:1fr;gap:28px}.info img{max-width:340px}}
-@media(max-width:760px){.banner{height:150px}.banner div{left:16px;bottom:14px}.side-link{margin-top:0;padding:7px 12px;border:1px solid color-mix(in srgb,var(--mute) 40%,transparent);border-radius:99px}.side-link[aria-pressed=true]{border-color:var(--ink)}.sidenav{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}.sidenav .filters{margin-top:0}}
 main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-inset-bottom,0px) + 40px)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);column-gap:18px;grid-auto-rows:4px;grid-auto-flow:row dense;--gap:12px}
 @media(max-width:1250px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){
   .page{display:block}
-  aside{position:static;height:auto;padding-bottom:20px;padding-right:0;border-right:0;border-bottom:1px solid var(--line)}
-  .intro{margin-top:24px;font-size:20px}
-  .filters{flex-direction:row;flex-wrap:wrap;gap:6px;margin-top:24px}
-  .filters button{width:auto;padding:7px 12px;border:1px solid color-mix(in srgb,var(--mute) 40%,transparent);border-radius:99px;gap:6px}
-  .filters button[aria-pressed=true]{border-color:var(--ink)}
-  .filters .sub button{padding-left:12px}
+  aside{display:contents}
+  aside > .name{display:block;padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+  .intro{margin-top:18px;font-size:22px;line-height:1.15}
+  .contact.desk{display:none}
+  /* barre de filtres collante, effet verre */
+  .sidenav{position:sticky;top:0;z-index:10;display:flex;gap:4px;margin:20px calc(-1*max(2.4vw,16px)) 0;padding:calc(env(safe-area-inset-top,0px) + 10px) max(2.4vw,16px) 10px;background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .sidenav::-webkit-scrollbar{display:none}
+  .filters{display:contents}
+  .filters li{display:contents}
+  .filters button,.side-link{flex:0 0 auto;width:auto;margin:0;padding:8px 13px;border:1px solid var(--line);border-radius:6px;color:var(--mute);font-size:14px;font-weight:400}
+  .filters button[aria-pressed=true],.side-link[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:500}
+  .filters .sub button{padding-left:13px}
   .filters .sub button::before{display:none}
-  .contact{margin-top:0;padding-top:40px}
-  .grid{column-gap:8px}
-  main{padding-top:16px}
+  .side-link{margin-left:auto}
+  main{padding-top:16px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 90px)}
+  .grid{column-gap:10px}
+  .cap{flex-direction:column;gap:0;padding-top:6px;line-height:1.25}
+  .cap span{font-size:10.5px}
+  .frame{border-radius:8px}
+  .foot{margin-top:48px}
+  .foot-btn{display:block;text-align:center}
+  .foot-row{flex-direction:column;align-items:flex-start;margin-top:36px}
+  /* fondu verre + léger flou chromatique en bas de l'écran */
+  .glass{display:block;position:fixed;left:0;right:0;bottom:0;height:120px;z-index:9;pointer-events:none}
+  .glass i{position:absolute;inset:0}
+  .glass i:nth-child(1){-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);mask:linear-gradient(to top,#000 0%,#000 30%,transparent 100%);-webkit-mask:linear-gradient(to top,#000 0%,#000 30%,transparent 100%)}
+  .glass i:nth-child(2){-webkit-backdrop-filter:blur(6px) saturate(1.5);backdrop-filter:blur(6px) saturate(1.5);mask:linear-gradient(to top,#000 0%,#000 25%,transparent 70%);-webkit-mask:linear-gradient(to top,#000 0%,#000 25%,transparent 70%)}
+  .glass i:nth-child(3){-webkit-backdrop-filter:blur(14px) saturate(1.8) hue-rotate(-12deg);backdrop-filter:blur(14px) saturate(1.8) hue-rotate(-12deg);mask:linear-gradient(to top,#000 0%,transparent 45%);-webkit-mask:linear-gradient(to top,#000 0%,transparent 45%)}
+  .glass i:nth-child(4){background:linear-gradient(to top,color-mix(in srgb,var(--bg) 55%,transparent),transparent 60%),linear-gradient(90deg,rgba(255,0,80,.045),transparent 30%,transparent 70%,rgba(0,140,255,.045))}
 }
+@media(max-width:760px) and (prefers-reduced-transparency:reduce){.glass{display:none}.sidenav{background:var(--bg)}}
 .card.wide{grid-column:span 2}
 .card{display:block;align-self:start}
 .card[hidden]{display:none}
@@ -132,13 +161,17 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
       <ul><li><a href="mailto:julienvuat@gmail.com">julienvuat@gmail.com</a></li></ul>
     </div>
   </section>
-  <div class="contact mob">
-    <b>Disponible en freelance</b>
-    <a href="mailto:julienvuat@gmail.com">julienvuat@gmail.com</a>
-    <button class="theme-btn" type="button"></button>
-  </div>
+  <footer class="foot">
+    <p class="foot-cta">Un projet vidéo en tête ?<span>Pub, contenu réseaux, aftermovie : parlons-en.</span></p>
+    <a class="foot-btn" href="mailto:julienvuat@gmail.com">Écrire un mail</a>
+    <div class="foot-row">
+      <span>© 2026 Julien Vuattoux · Montpellier</span>
+      <span class="foot-links"><button class="theme-btn" type="button"></button><a href="#">Haut de page ↑</a></span>
+    </div>
+  </footer>
 </main>
 </div>
+<div class="glass" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 <script>
 {
