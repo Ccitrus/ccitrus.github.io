@@ -37,7 +37,6 @@ a{color:inherit;text-decoration:none}
 .hero-name{margin:0;font-size:clamp(50px,6.4vw,100px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
 .hero-name span{white-space:nowrap}
 .hero-cv{position:relative;flex:none;width:100%;height:min(76vw,50vh)}
-.hero-cv canvas{position:absolute;inset:0;width:100%;height:100%}
 .world{position:absolute;left:50%;top:50%;isolation:isolate}
 .world .t{position:absolute;left:0;top:0;overflow:hidden;border-radius:3px;background:#1a1a1a;will-change:transform}
 .world .t img{display:block;width:100%;height:100%;object-fit:cover}
@@ -143,7 +142,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   <div class="hero-head h-in">
     <h1 class="hero-name serif"><span>Aftermovies.</span> <span>Teasers.</span> <span>Reels.</span></h1>
   </div>
-  <div class="hero-cv" aria-hidden="true"><canvas></canvas><div class="world"></div></div>
+  <div class="hero-cv" aria-hidden="true"><div class="world"></div></div>
   <p class="hero-intro h-in">Julien Vuattoux, réalisateur vidéo à Montpellier. Je filme et monte les aftermovies, teasers et reels de vos festivals et événements, du tournage à l'étalonnage.</p>
   <a class="pill h-in" href="#videos">
     <span class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
@@ -295,20 +294,19 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   label();
 
   // intro plein écran, d'après la vidéo de référence (tout se joue en moins d'une seconde) :
-  // la bande noire s'ouvre d'abord, les vignettes sortent du centre et repoussent les autres,
+  // les vignettes sortent du centre et repoussent les autres (sans bande noire, retirée à la demande de Julien),
   // puis le couloir s'ouvre en 3D (léger flou de mouvement et courbure pendant l'ouverture) :
-  // une petite bande à plat au fond, bords fondus, et des panneaux qui s'inclinent peu à peu vers les deux bords.
+  // une petite rangée à plat au fond et des panneaux qui s'inclinent peu à peu vers les deux bords.
   // En continu, les vignettes sortent du centre déjà en pleine taille, comme glissées de derrière la ligne du milieu.
   (() => {
     const hero = document.getElementById("accueil"), box = hero.querySelector(".hero-cv"), world = box.querySelector(".world");
-    const cv = box.querySelector("canvas"), ctx = cv.getContext("2d");
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const lerp = (a, b, t) => a + (b - a) * t;
     const io3 = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
     const out3 = t => 1 - Math.pow(1 - t, 3);
     const ss3 = t => t * t * (3 - 2 * t);
     const ss5 = t => t * t * t * (t * (t * 6 - 15) + 10);
-    const T = {band: .32, run: .14, runLen: .95, exp: .55, expLen: .5, text: .8};
+    const T = {run: .02, runLen: .95, exp: .45, expLen: .5, text: .7};
     const STEADY = 1 / 1.6;   // ensuite, une tuile avance d'un cran toutes les 1,6 s
     // chaque vidéo événementielle donne deux images (début et fin de la boucle) : 18 vignettes différentes
     const ORDER = [...EVENT.map(v => ({k: v.f, w: v.w, h: v.h})), ...EVENT.map(v => ({k: v.f + "-b", w: v.w, h: v.h}))];
@@ -340,11 +338,10 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
         return (2 * f3 - 3 * f2 + 1) * ys[i] + (f3 - 2 * f2 + f) * m[i] + (3 * f2 - 2 * f3) * ys[i + 1] + (f3 - f2) * m[i + 1];
       };
     };
-    let W = 0, H = 0, U = 0, P = 0, dpr = 1;
+    let W = 0, H = 0, U = 0, P = 0;
     const tiles = [];
     const size = () => {
       W = box.clientWidth; H = box.clientHeight; U = .86 * Math.min(W, H / .76); P = 1.2 * U;
-      dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       tiles.forEach(o => { o.sized = false; });   // la taille réelle des tuiles dépend de U
       if (still && U) requestAnimationFrame(() => draw(99, 9.9));   // sans animation : on redessine l'état final
     };
@@ -375,24 +372,6 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
       // écran large : les panneaux s'écartent juste assez pour sortir par les bords
       const Sx = lerp(1, Math.max(1, (W / 2 / U * 1.4 + .25) / .85), e);
       const spread = sx => sx * (1 + (Sx - 1) * ss3(clamp((sx - .15) / .6)));
-      const cx = W / 2, cy = H / 2;
-
-      // bande noire : s'ouvre en premier (nœud papillon), puis devient le bandeau du fond, bords fondus
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      if (t > 0) {
-        const hw = lerp(lerp(.05, .36, out3(clamp(t / T.band))), .2, e) * U;
-        const hMid = lerp(.072, .108, e) * U, hEnd = lerp(.15, .108, e) * U;
-        const E = x => hMid + (hEnd - hMid) * Math.pow(Math.min(1, Math.abs(x) / (.36 * U)), 2.2);
-        const fs = lerp(.08, .3, e);   // part de chaque extrémité qui se fond dans le fond de page
-        const gr = ctx.createLinearGradient(cx - hw, 0, cx + hw, 0);
-        gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(fs, "#000"); gr.addColorStop(1 - fs, "#000"); gr.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.globalAlpha = clamp(t / .1);
-        ctx.beginPath();
-        for (let i = 0; i <= 40; i++) { const x = (i / 20 - 1) * hw; ctx[i ? "lineTo" : "moveTo"](cx + x, cy - E(x) / 2); }
-        for (let i = 40; i >= 0; i--) { const x = (i / 20 - 1) * hw; ctx.lineTo(cx + x, cy + E(x) / 2); }
-        ctx.closePath(); ctx.fillStyle = ctx.strokeStyle = gr; ctx.lineJoin = "round"; ctx.lineWidth = 6; ctx.fill(); ctx.stroke();
-        ctx.globalAlpha = 1;
-      }
 
       const wx = lerp(1.5, 1, e);   // dans la bande du début, vignettes plus larges qui se touchent
       for (const o of tiles) {
