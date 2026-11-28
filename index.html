@@ -7,7 +7,7 @@
 <meta name="description" content="Julien Vuattoux, vidéaste à Montpellier : cadrage, montage et étalonnage. Automobile et événementiel.">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion, quiet: a video editor's reel page
    IDEA a contact sheet of rushes: the work is the page, nothing in front of it
@@ -15,15 +15,15 @@
    COLOUR paper white / near black, ink, one grey, no accent
    TYPE Host Grotesk only, small sizes like Oktav
    LAYOUT Oktav-like: sticky left column (name, filters, contact), masonry on the right (3/2 cols); phone = stacked, filter chips, 2 cols */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#8a8a8a,#8c8c8c);--tile:light-dark(#f1f1f1,#1a1a1a);--veil:light-dark(rgba(255,255,255,.96),rgba(8,8,8,.96));--body:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e6e6e6,#222)}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#8a8a8a,#8c8c8c);--tile:light-dark(#f1f1f1,#1a1a1a);--veil:light-dark(rgba(255,255,255,.96),rgba(8,8,8,.96));--body:light-dark(#5c5c5c,#a8a8a8);--line:light-dark(#e6e6e6,#222)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 .page{display:grid;grid-template-columns:230px 1fr;gap:0 48px;max-width:1320px;margin:0 auto;padding:0 max(2.4vw,16px,env(safe-area-inset-right,0px)) 0 max(2.4vw,16px,env(safe-area-inset-left,0px))}
-aside{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;border-right:1px solid var(--line);padding-right:28px;padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-inset-bottom,0px) + 24px)}
-.name{font-size:16px;font-weight:500;letter-spacing:-.01em}
+aside{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;box-shadow:14px 0 32px -22px light-dark(rgba(0,0,0,.22),rgba(0,0,0,.8));padding-right:28px;padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-inset-bottom,0px) + 24px)}
+.name{font-family:"Mrs Saint Delafield",cursive;font-size:40px;font-weight:400;line-height:1;letter-spacing:0;display:block;margin:-4px 0 2px}
 .role{color:var(--mute);margin:2px 0 0}
 .intro{margin:36px 0 0;font-size:22px;line-height:1.15;letter-spacing:-.015em}
 .intro span{color:var(--mute)}
@@ -39,9 +39,10 @@ aside{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-directi
 .contact b{font-weight:500}
 .contact a{color:var(--mute);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--mute) 50%,transparent);overflow-wrap:anywhere}
 .contact a:hover{color:var(--ink)}
-.theme-btn{all:unset;cursor:pointer;margin-top:14px;color:var(--mute);font-size:13px;width:max-content}
-.theme-btn:hover{color:var(--ink)}
-.theme-btn:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.theme-fab{all:unset;cursor:pointer;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:20;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;color:var(--ink);background:color-mix(in srgb,var(--bg) 55%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);border:.5px solid light-dark(rgba(0,0,0,.1),rgba(255,255,255,.14));box-shadow:0 6px 20px -8px rgba(0,0,0,.3)}
+.theme-fab:hover{transform:translateY(-1px)}
+.theme-fab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.theme-fab svg{width:18px;height:18px}
 .contact.mob{display:none}
 .foot{margin-top:72px;padding-top:28px;border-top:1px solid var(--line)}
 .foot-cta{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:500;letter-spacing:-.02em;line-height:1.1}
@@ -51,8 +52,6 @@ aside{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-directi
 .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:48px;font-size:13px;color:var(--mute)}
 .foot-links{display:flex;gap:20px;align-items:center}
 .foot-links a:hover{color:var(--ink)}
-.foot .theme-btn{margin-top:0}
-aside .theme-btn{display:none}
 .glass{display:none}
 .banner{position:relative;height:200px;border-radius:4px;overflow:hidden;margin-bottom:20px;background:#111;color:#fff}
 .banner[hidden],.info[hidden],.grid[hidden]{display:none}
@@ -80,16 +79,16 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
 @media(max-width:760px){
   .page{display:block}
   aside{display:contents}
-  aside > .name{display:block;padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+  aside > .name{display:block;padding-top:calc(env(safe-area-inset-top,0px) + 18px);font-size:42px}
   .intro{margin-top:18px;font-size:22px;line-height:1.15}
   .contact.desk{display:none}
   /* barre de filtres collante, effet verre */
-  .sidenav{position:sticky;top:0;z-index:10;display:flex;gap:4px;margin:20px calc(-1*max(2.4vw,16px)) 0;padding:calc(env(safe-area-inset-top,0px) + 10px) max(2.4vw,16px) 10px;background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+  .sidenav{position:sticky;top:0;z-index:10;display:flex;gap:4px;margin:20px calc(-1*max(2.4vw,16px)) 0;padding:calc(env(safe-area-inset-top,0px) + 10px) max(2.4vw,16px) 10px;background:color-mix(in srgb,var(--bg) 50%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.9);backdrop-filter:blur(24px) saturate(1.9);border-bottom:.5px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1));box-shadow:0 10px 28px -18px rgba(0,0,0,.25),inset 0 -.5px 0 light-dark(rgba(255,255,255,.6),rgba(255,255,255,.05));overflow-x:auto;scrollbar-width:none}
   .sidenav::-webkit-scrollbar{display:none}
   .filters{display:contents}
   .filters li{display:contents}
-  .filters button,.side-link{flex:0 0 auto;width:auto;margin:0;padding:8px 13px;border:1px solid var(--line);border-radius:6px;color:var(--mute);font-size:14px;font-weight:400}
-  .filters button[aria-pressed=true],.side-link[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:500}
+  .filters button,.side-link{flex:0 0 auto;width:auto;margin:0;padding:8px 13px;border:.5px solid light-dark(rgba(0,0,0,.08),rgba(255,255,255,.12));border-radius:6px;background:light-dark(rgba(255,255,255,.45),rgba(255,255,255,.06));color:var(--ink);opacity:.75;font-size:14px;font-weight:400}
+  .filters button[aria-pressed=true],.side-link[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:500;opacity:1}
   .filters .sub button{padding-left:13px}
   .filters .sub button::before{display:none}
   .side-link{margin-left:auto}
@@ -136,7 +135,6 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
   <div class="contact desk" id="contact">
     <b>Disponible en freelance</b>
     <a href="mailto:julienvuat@gmail.com">julienvuat@gmail.com</a>
-    <button class="theme-btn" type="button"></button>
   </div>
 </aside>
 <main>
@@ -166,11 +164,12 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
     <a class="foot-btn" href="mailto:julienvuat@gmail.com">Écrire un mail</a>
     <div class="foot-row">
       <span>© 2026 Julien Vuattoux · Montpellier</span>
-      <span class="foot-links"><button class="theme-btn" type="button"></button><a href="#">Haut de page ↑</a></span>
+      <span class="foot-links"><a href="#">Haut de page ↑</a></span>
     </div>
   </footer>
 </main>
 </div>
+<button class="theme-fab theme-btn" type="button"></button>
 <div class="glass" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 <script>
@@ -263,14 +262,16 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
 
   // mode sombre / clair (mémorisé sur l'appareil du visiteur)
   const root = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)");
-  const cur = () => root.dataset.theme || (mq.matches ? "dark" : "light");
-  const label = () => document.querySelectorAll(".theme-btn").forEach(b => b.textContent = cur() === "dark" ? "Mode clair" : "Mode sombre");
+  const cur = () => root.dataset.theme || "light";
+  const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+  const label = () => document.querySelectorAll(".theme-btn").forEach(b => { const d = cur() === "dark"; b.innerHTML = d ? SUN : MOON; b.setAttribute("aria-label", d ? "Passer en mode clair" : "Passer en mode sombre"); });
   document.querySelectorAll(".theme-btn").forEach(b => b.addEventListener("click", () => {
     root.dataset.theme = cur() === "dark" ? "light" : "dark";
     try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
     label();
   }));
-  mq.addEventListener && mq.addEventListener("change", label); label();
+  label();
 
   layout(); addEventListener("resize", layout); document.fonts && document.fonts.ready.then(layout);
 
