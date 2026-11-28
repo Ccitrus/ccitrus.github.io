@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Julien Vuattoux · Vidéaste, cadrage, montage, étalonnage</title>
 <meta name="description" content="Julien Vuattoux, vidéaste à Montpellier : cadrage, montage et étalonnage. Automobile et événementiel.">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -20,7 +21,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 14px/1.45 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
-.page{display:grid;grid-template-columns:260px 1fr;gap:0 40px;padding:0 max(2.4vw,16px,env(safe-area-inset-right,0px)) 0 max(2.4vw,16px,env(safe-area-inset-left,0px))}
+.page{display:grid;grid-template-columns:230px 1fr;gap:0 48px;max-width:1320px;margin:0 auto;padding:0 max(2.4vw,16px,env(safe-area-inset-right,0px)) 0 max(2.4vw,16px,env(safe-area-inset-left,0px))}
 aside{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;border-right:1px solid var(--line);padding-right:28px;padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-inset-bottom,0px) + 24px)}
 .name{font-size:16px;font-weight:500;letter-spacing:-.01em}
 .role{color:var(--mute);margin:2px 0 0}
@@ -38,6 +39,9 @@ aside{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-directi
 .contact b{font-weight:500}
 .contact a{color:var(--mute);text-decoration:underline;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--mute) 50%,transparent);overflow-wrap:anywhere}
 .contact a:hover{color:var(--ink)}
+.theme-btn{all:unset;cursor:pointer;margin-top:14px;color:var(--mute);font-size:13px;width:max-content}
+.theme-btn:hover{color:var(--ink)}
+.theme-btn:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
 .contact.mob{display:none}
 @media(max-width:760px){.contact.desk{display:none}.contact.mob{display:flex}}
 .banner{position:relative;height:200px;border-radius:4px;overflow:hidden;margin-bottom:20px;background:#111;color:#fff}
@@ -52,7 +56,7 @@ aside{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-directi
 .side-link[aria-pressed=true]{font-weight:500}
 .side-link:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
 .info{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:48px;align-items:start;max-width:1040px;padding-top:4px}
-.info img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:4px;display:block;background:var(--tile)}
+.info img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;background:var(--tile)}
 .info h2{margin:0 0 20px;font-weight:500;font-size:clamp(24px,2.6vw,32px);line-height:1.12;letter-spacing:-.02em;color:var(--ink)}
 .info h3{margin:34px 0 8px;font-size:13px;font-weight:500;color:var(--ink)}
 .info p{margin:0 0 12px;font-size:15px;line-height:1.6;color:var(--body)}
@@ -61,8 +65,9 @@ aside{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-directi
 @media(max-width:900px){.info{grid-template-columns:1fr;gap:28px}.info img{max-width:340px}}
 @media(max-width:760px){.banner{height:150px}.banner div{left:16px;bottom:14px}.side-link{margin-top:0;padding:7px 12px;border:1px solid color-mix(in srgb,var(--mute) 40%,transparent);border-radius:99px}.side-link[aria-pressed=true]{border-color:var(--ink)}.sidenav{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px}.sidenav .filters{margin-top:0}}
 main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-inset-bottom,0px) + 40px)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);column-gap:12px;grid-auto-rows:4px;grid-auto-flow:row dense;--gap:12px}
-@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);column-gap:18px;grid-auto-rows:4px;grid-auto-flow:row dense;--gap:12px}
+@media(max-width:1250px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){
   .page{display:block}
   aside{position:static;height:auto;padding-bottom:20px;padding-right:0;border-right:0;border-bottom:1px solid var(--line)}
@@ -79,9 +84,9 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
 .card.wide{grid-column:span 2}
 .card{display:block;align-self:start}
 .card[hidden]{display:none}
-.frame{position:relative;background:var(--tile);overflow:hidden;border-radius:4px}
+.frame{position:relative;background:var(--tile);overflow:hidden;border-radius:10px}
 .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
-.cap{display:flex;justify-content:space-between;gap:10px;padding:7px 1px 0;font-size:12px}
+.cap{display:flex;justify-content:space-between;gap:10px;padding:8px 2px 0;font-size:12px}
 .cap b{font-weight:500}
 .cap span{color:var(--mute);white-space:nowrap}
 @media(max-width:700px){.cap{font-size:11px}}
@@ -102,6 +107,7 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
   <div class="contact desk" id="contact">
     <b>Disponible en freelance</b>
     <a href="mailto:julienvuat@gmail.com">julienvuat@gmail.com</a>
+    <button class="theme-btn" type="button"></button>
   </div>
 </aside>
 <main>
@@ -119,7 +125,7 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
       <h3>Services</h3>
       <ul><li>Cadrage et tournage</li><li>Montage : pubs, reels, aftermovies</li><li>Étalonnage</li><li>Motion design : titres, habillage</li></ul>
       <h3>Outils</h3>
-      <ul><li>Sony A7 III, DJI Mic</li><li>Premiere Pro, After Effects, DaVinci Resolve</li></ul>
+      <ul><li>Premiere Pro, After Effects, DaVinci Resolve</li></ul>
       <h3>Ils m'ont fait confiance</h3>
       <ul><li>Groupe GRIM</li><li>Baccha Festival</li><li>Carnaval de Bordeaux</li></ul>
       <h3>Contact</h3>
@@ -129,6 +135,7 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
   <div class="contact mob">
     <b>Disponible en freelance</b>
     <a href="mailto:julienvuat@gmail.com">julienvuat@gmail.com</a>
+    <button class="theme-btn" type="button"></button>
   </div>
 </main>
 </div>
@@ -197,10 +204,10 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
   const fl = document.getElementById("filters");
   fl.innerHTML = cats.map(c => `<li${c==="Tout"?"":" class=\"sub\""}><button type="button" data-c="${esc(c)}" aria-pressed="${c==="Tout"}">${esc(c)}</button></li>`).join("");
   // mini bannière par catégorie (vidéo horizontale + fondu sombre)
-  const BANNERS = {
+  const BANNERS = {}; /* retirées le 28/11 ; anciennes valeurs :
     "Automobile": {f:"beziers", p:"Pubs pour concessions, lancements de modèles et contenus réseaux sociaux."},
     "Événementiel": {f:"intro-live-baccha24", p:"Aftermovies, reels et habillage live pour festivals et événements."}
-  };
+  */
   const banner = document.getElementById("banner"), bVid = banner.querySelector("video");
   const info = document.getElementById("info"), infoBtn = document.getElementById("infoBtn");
   const show = c => {
@@ -220,6 +227,17 @@ main{padding-block:calc(env(safe-area-inset-top,0px) + 22px) calc(env(safe-area-
   };
   fl.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.c); });
   infoBtn.addEventListener("click", () => show("Info"));
+
+  // mode sombre / clair (mémorisé sur l'appareil du visiteur)
+  const root = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)");
+  const cur = () => root.dataset.theme || (mq.matches ? "dark" : "light");
+  const label = () => document.querySelectorAll(".theme-btn").forEach(b => b.textContent = cur() === "dark" ? "Mode clair" : "Mode sombre");
+  document.querySelectorAll(".theme-btn").forEach(b => b.addEventListener("click", () => {
+    root.dataset.theme = cur() === "dark" ? "light" : "dark";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+    label();
+  }));
+  mq.addEventListener && mq.addEventListener("change", label); label();
 
   layout(); addEventListener("resize", layout); document.fonts && document.fonts.ready.then(layout);
 
