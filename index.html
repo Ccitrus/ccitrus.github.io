@@ -5,29 +5,30 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Julien Vuattoux · Vidéaste événementiel à Montpellier</title>
 <meta name="description" content="Julien Vuattoux, réalisateur vidéo à Montpellier : aftermovies, teasers et reels pour festivals et événements. Du tournage à l'étalonnage.">
-<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
 /* Landing page événementiel : intro plein écran (couloir de vignettes), vidéos, à propos, appel à l'action, footer.
-   Menu en pastilles fin, caché sur l'intro, qui n'apparaît qu'à partir des vidéos. Couleurs : blanc papier / quasi noir, un gris, pas d'accent. */
-:root{color-scheme:light;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#8a8a8a,#8c8c8c);--tile:light-dark(#f1f1f1,#1a1a1a);--chip:light-dark(#f0f0f0,#232323);--body:light-dark(#4a4a4a,#b4b4b4);--line:light-dark(#e6e6e6,#222)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+   Menu en pastilles fin, caché sur l'intro, qui n'apparaît qu'à partir des vidéos.
+   Couleurs : blanc papier / quasi noir, des gris, et un accent vert anglais (--accent, en test) sur les passages importants. */
+:root{color-scheme:light;--accent:#0b4a30;--bg:#ffffff;--ink:#111;--mute:#8a8a8a;--tile:#f1f1f1;--chip:#f0f0f0;--body:#4a4a4a;--line:#e6e6e6}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}   /* le halo déborde des vidéos : la page ne doit pas s'élargir */
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#fff}
+.acc{color:var(--accent)}
 .serif{font-family:"Newsreader",Georgia,serif;font-optical-sizing:auto;font-weight:400}
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(2.4vw,16px,env(safe-area-inset-right,0px)) 0 max(2.4vw,16px,env(safe-area-inset-left,0px))}
 
 /* bouton sombre façon Melius : icône, texte, rond avec flèche */
-.pill{display:flex;align-items:center;gap:12px;width:min(340px,100%);padding:8px 8px 8px 18px;border-radius:16px;background:light-dark(#161616,#f2f2f2);color:light-dark(#f2f2f2,#111);font-size:15px;font-weight:500;text-align:left;box-shadow:0 14px 34px -16px rgba(0,0,0,.55);transition:transform .25s ease,box-shadow .25s ease}
-.pill:hover{transform:translateY(-1px);box-shadow:0 18px 38px -16px rgba(0,0,0,.6)}
+.pill{display:flex;align-items:center;gap:12px;width:min(340px,100%);padding:8px 8px 8px 18px;border-radius:16px;background:var(--accent);color:#fff;font-size:15px;font-weight:500;text-align:left;box-shadow:0 14px 34px -16px rgba(0,50,30,.65);transition:transform .25s ease,box-shadow .25s ease}
+.pill:hover{transform:translateY(-1px);box-shadow:0 18px 38px -16px rgba(0,50,30,.7)}
 .pill:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .pill .p-ico{display:grid;place-items:center;opacity:.75}
 .pill .p-txt{flex:1}
-.pill .p-go{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:light-dark(rgba(255,255,255,.12),rgba(0,0,0,.08))}
+.pill .p-go{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14)}
 .pill svg{width:18px;height:18px}
 
 /* intro plein écran */
@@ -36,11 +37,13 @@ a{color:inherit;text-decoration:none}
 .hero-head{padding:0 16px}
 .hero-name{margin:0;font-size:clamp(50px,6.4vw,100px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
 .hero-name span{white-space:nowrap}
+.hero-name i{font-style:normal}
+.hero-intro b{font-weight:500}
 .hero-cv{position:relative;flex:none;width:100%;height:min(76vw,50vh)}
 .world{position:absolute;left:50%;top:50%;isolation:isolate}
 .world .t{position:absolute;left:0;top:0;overflow:hidden;border-radius:3px;background:#1a1a1a;will-change:transform}
 .world .t img{display:block;width:100%;height:100%;object-fit:cover}
-.hero-intro{margin:0;padding:0 24px;max-width:min(54ch,100%);font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:light-dark(#3a3a3a,#cfcfcf);text-wrap:balance}
+.hero-intro{margin:0;padding:0 24px;max-width:min(54ch,100%);font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:#3a3a3a;text-wrap:balance}
 .hero .pill{width:min(340px,calc(100% - 48px))}
 .js .h-in{opacity:0;transform:translateY(16px);filter:blur(6px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .9s ease}
 .js .hero.on .h-in{opacity:1;transform:none;filter:none}
@@ -59,9 +62,9 @@ main{padding-top:clamp(40px,8vh,90px)}
 .card{display:block;align-self:start;position:relative}
 .card.wide{grid-column:span 2}
 .frame{position:relative;z-index:1;background:var(--tile);overflow:hidden;border-radius:10px}
-/* halo façon LED de télé : une copie minuscule de l'image en cours, agrandie et floutée derrière la vidéo */
-.glow{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none;border-radius:10px;transform:scale(1.1);filter:blur(24px) saturate(1.7);opacity:.95}
-:root[data-theme=dark] .glow{opacity:.85;filter:blur(24px) saturate(1.8) brightness(1.1)}
+/* halo façon LED de télé : une image minuscule de la vidéo en cours, floutée en JS puis agrandie derrière la vidéo
+   (pas de filtre CSS : sur iPhone, ces calques floutés bloquaient la lecture des vidéos) */
+.glow{position:absolute;top:0;z-index:0;pointer-events:none;opacity:.95}
 .cap{position:relative;z-index:1}
 .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cap{padding:8px 2px 0;font-size:12px}
@@ -72,47 +75,43 @@ main{padding-top:clamp(40px,8vh,90px)}
 .about img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;background:var(--tile)}
 .about h2{margin:0 0 20px;font-size:clamp(32px,3.6vw,48px);line-height:1.05;letter-spacing:-.03em}
 .about p{margin:0 0 12px;font-size:16px;line-height:1.6;color:var(--body);max-width:60ch}
-.about h3{margin:30px 0 8px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.about h3{margin:30px 0 8px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .about ul{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.75;color:var(--body)}
 .about h3:first-of-type{margin-top:26px}
 
 /* appel à l'action + footer */
 .foot{margin-top:40px}
 .foot-hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:26px}
+.foot-cta i{font-style:normal}
 .foot-cta{margin:0;font-size:clamp(42px,6.4vw,92px);line-height:1;letter-spacing:-.035em}
 .foot-cta span{display:block;margin-top:16px;font:400 16px/1.5 "Host Grotesk",system-ui,sans-serif;letter-spacing:0;color:var(--body)}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;padding:44px 0 36px;border-top:1px solid var(--line)}
-.fg h3{margin:0 0 12px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.fg h3{margin:0 0 12px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
 .fg a,.fg span{display:block;padding:3px 0;overflow-wrap:anywhere}
-.fg a:hover{opacity:.6}
+.fg a:hover{color:var(--accent)}
 .fg-name{margin:0 0 8px;font-size:28px;line-height:1.1;letter-spacing:-.025em}
 .fg-brand p{margin:0;color:var(--body)}
 .fg-soon span{color:var(--mute)}
 .fg-word{margin:6px 0 0;font-size:min(13.4vw,190px);line-height:.9;letter-spacing:-.05em;white-space:nowrap;text-align:center;overflow:hidden}
 .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:22px;padding:18px 0 calc(env(safe-area-inset-bottom,0px) + 26px);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
-.foot-row a:hover{color:var(--ink)}
+.foot-row a:hover{color:var(--accent)}
 .reveal{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
 .reveal.in{opacity:1;transform:none;filter:none}
 .reveal.d2{transition-delay:.15s}
 
 /* menu en pastilles fin (d'après l'inspiration de Julien) : caché sur l'intro, il descend dès qu'on arrive aux vidéos */
-.topnav{position:fixed;z-index:12;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;display:flex;align-items:center;gap:3px;padding:4px;border-radius:14px;background:linear-gradient(180deg,light-dark(rgba(255,255,255,.55),rgba(255,255,255,.09)),light-dark(rgba(255,255,255,.28),rgba(255,255,255,.03)));-webkit-backdrop-filter:blur(16px) saturate(1.9);backdrop-filter:blur(16px) saturate(1.9);border:.5px solid light-dark(rgba(255,255,255,.75),rgba(255,255,255,.14));box-shadow:inset 0 1px 0 light-dark(rgba(255,255,255,.9),rgba(255,255,255,.12)),0 0 0 .5px light-dark(rgba(0,0,0,.06),rgba(0,0,0,.4)),0 10px 28px -12px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translate(-50%,-12px);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}
+.topnav{position:fixed;z-index:12;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;display:flex;align-items:center;gap:3px;padding:4px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.28));-webkit-backdrop-filter:blur(16px) saturate(1.9);backdrop-filter:blur(16px) saturate(1.9);border:.5px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(0,0,0,.06),0 10px 28px -12px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translate(-50%,-12px);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}
 body.nav-on .topnav{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
 .tn-logo{padding:0 8px 0 9px;font-size:18px;line-height:1;letter-spacing:-.04em}
 .tn-links{display:flex;gap:3px}
-.tn-links a{display:flex;align-items:center;gap:6px;height:30px;padding:0 7px 0 11px;border-radius:10px;background:light-dark(rgba(0,0,0,.055),rgba(255,255,255,.09));font-size:14px;white-space:nowrap;transition:background .25s,color .25s}
-.tn-links a.on{background:var(--ink);color:var(--bg)}
+.tn-links a{display:flex;align-items:center;gap:6px;height:30px;padding:0 7px 0 11px;border-radius:10px;background:rgba(0,0,0,.055);font-size:14px;white-space:nowrap;transition:background .25s,color .25s}
+.tn-links a.on{background:var(--accent);color:#fff}
 .tn-links svg{width:14px;height:14px;flex:none}
 .tn-links a.on .v{opacity:0}
 .tn-links a:focus-visible,.tn-logo:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-@media(hover:hover){.tn-links a:not(.on):hover{background:light-dark(rgba(0,0,0,.1),rgba(255,255,255,.15))}}
+@media(hover:hover){.tn-links a:not(.on):hover{background:rgba(0,0,0,.1)}}
 @media(prefers-reduced-transparency:reduce){.topnav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
 
-/* bouton thème flottant */
-.theme-fab{all:unset;cursor:pointer;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:20;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;color:var(--bg);background:var(--ink);box-shadow:0 8px 24px -8px rgba(0,0,0,.45)}
-.theme-fab:hover{transform:translateY(-1px)}
-.theme-fab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.theme-fab svg{width:18px;height:18px}
 
 /* fondus verre en haut et en bas de l'écran (vignette), masqués sur l'intro et sur l'appel final */
 .glass,.glass-top{position:fixed;left:0;right:0;z-index:9;pointer-events:none;transition:opacity .5s}
@@ -139,20 +138,15 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   .about{justify-items:center}
   .about img{max-width:200px}
   .about p{margin-left:auto;margin-right:auto}
-  .foot-row{flex-direction:column;justify-content:center;padding-left:56px}
+  .foot-row{flex-direction:column;justify-content:center}
   .sec-head{display:block;margin-bottom:16px}
   .sec-head p{margin-top:8px}
   .grid{column-gap:10px}
   .cap{padding-top:6px;font-size:11px;line-height:1.25}
   .frame{border-radius:8px}
-  .glow{filter:blur(16px) saturate(1.7);transform:scale(1.1)}
-  :root[data-theme=dark] .glow{filter:blur(16px) saturate(1.8) brightness(1.1)}
   .foot-grid{grid-template-columns:1fr 1fr;gap:30px 20px}
   .fg-brand{grid-column:1/-1}
-  .foot-row{padding-right:56px}
   .hero-intro{max-width:min(42ch,100%)}
-  .theme-fab{transition:opacity .4s}
-  body.on-hero .theme-fab{opacity:0;pointer-events:none}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -164,10 +158,10 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
 
 <header class="hero" id="accueil">
   <div class="hero-head h-in">
-    <h1 class="hero-name serif"><span>Aftermovies.</span> <span>Teasers.</span> <span>Reels.</span></h1>
+    <h1 class="hero-name serif"><span>Aftermovies<i class="acc">.</i></span> <span>Teasers<i class="acc">.</i></span> <span>Reels<i class="acc">.</i></span></h1>
   </div>
   <div class="hero-cv" aria-hidden="true"><div class="world"></div></div>
-  <p class="hero-intro h-in">Julien Vuattoux, réalisateur vidéo à Montpellier. Je filme et monte les aftermovies, teasers et reels de vos festivals et événements, du tournage à l'étalonnage.</p>
+  <p class="hero-intro h-in">Julien Vuattoux, réalisateur vidéo à Montpellier. Je filme et monte les <b class="acc">aftermovies, teasers et reels</b> de vos festivals et événements, du tournage à l'étalonnage.</p>
   <a class="pill h-in" href="#videos">
     <span class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
     <span class="p-txt">Voir mes vidéos</span>
@@ -194,7 +188,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
 
 <footer class="foot wrap" id="contact">
   <div class="foot-hero" id="cta">
-    <p class="foot-cta serif reveal">Un projet vidéo en tête ?<span>Festival, soirée, lancement : parlons-en.</span></p>
+    <p class="foot-cta serif reveal">Un projet <i class="acc">vidéo</i> en tête ?<span>Festival, soirée, lancement : parlons-en.</span></p>
     <a class="pill reveal d2" href="mailto:julienvuat@gmail.com">
       <span class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></span>
       <span class="p-txt">Écrire un mail</span>
@@ -239,7 +233,6 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     <a href="#cta" data-s="cta">Contact<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.2 10h7.6"/><path class="v" d="M10 6.2v7.6"/></svg></a>
   </div>
 </nav>
-<button class="theme-fab theme-btn" type="button"></button>
 <div class="glass-top" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <div class="glass" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
@@ -272,7 +265,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   // halo lumineux : pour chaque vidéo, une planche de mini-images (20 px de large, 6 par seconde) dans media/glow/
   // [nombre d'images, hauteur d'une image]. Une nouvelle vidéo sans planche a simplement le halo de son aperçu.
   const GLOW = {"werenoi-baccha24":[60,36],"sapace-invaderz-reel":[36,36],"shenseea-baccha23-reel":[60,36],"cdb23-ampil-ampoule":[36,31],"spice-baccha24":[60,36],"offset-baccha24":[60,36],"intro-live-baccha24":[42,11],"exkalidur-reels":[36,36],"sdm-baccha23":[60,36]};
-  const GFPS = 6, GCOLS = 10, GW = 20;
+  const GFPS = 6, GCOLS = 10, GW = 20, GP = 6;   // GP : marge du halo autour de l'image, en mini-pixels
   const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -280,7 +273,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   const grid = document.getElementById("grid");
   grid.innerHTML = EVENT.map(v => `
     <div class="card${v.w > v.h ? " wide" : ""}" data-r="${v.h / v.w}">
-      <canvas class="glow" width="${GW}" height="${GLOW[v.f] ? GLOW[v.f][1] : Math.round(GW * v.h / v.w)}" style="aspect-ratio:${v.w}/${v.h}" data-f="${esc(v.f)}" aria-hidden="true"></canvas>
+      <canvas class="glow" width="${GW + 2 * GP}" height="${(GLOW[v.f] ? GLOW[v.f][1] : Math.round(GW * v.h / v.w)) + 2 * GP}" style="width:${(GW + 2 * GP) / GW * 100}%;left:${-GP / GW * 100}%;margin-top:${-GP / GW * 100}%" data-f="${esc(v.f)}" aria-hidden="true"></canvas>
       <div class="frame" style="aspect-ratio:${v.w}/${v.h}">
         <video muted loop playsinline preload="none" poster="media/${esc(v.f)}.jpg" data-src="media/${esc(v.f)}.mp4"></video>
       </div>
@@ -293,39 +286,61 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     else vid.pause();
   }), {rootMargin: "200px 0px"});
   grid.querySelectorAll("video").forEach(v => io.observe(v));
-  // halo lumineux : on ne touche jamais à la vidéo elle-même (sur iPhone, la recopier dans un canvas bloquait la lecture).
-  // On lit seulement l'endroit où elle en est et on affiche la mini-image correspondante de sa planche,
-  // en fondu avec la précédente pour que les couleurs changent en douceur.
-  // En mode clair, seules les couleurs éclairent : le noir et le gris deviennent transparents (sinon ça fait une ombre sale).
-  const isDark = () => document.documentElement.dataset.theme === "dark";
-  const glows = [...grid.querySelectorAll(".card")].map(c => {
+  // halo lumineux : on ne touche jamais à la vidéo elle-même. On lit seulement l'endroit où elle en est,
+  // on prend la mini-image correspondante de sa planche (en fondu avec la précédente pour des couleurs douces),
+  // seules les couleurs éclairent (le noir et le gris deviennent transparents), puis on floute en JS sur 32 × 48 px.
+  // ?sanshalo dans l'adresse coupe le halo (pour tester)
+  const glows = /sanshalo/.test(location.search) ? [] : [...grid.querySelectorAll(".card")].map(c => {
     const cv = c.querySelector(".glow"), buf = document.createElement("canvas"), im = new Image(), f = cv.dataset.f;
-    buf.width = cv.width; buf.height = cv.height;
+    buf.width = cv.width - 2 * GP; buf.height = cv.height - 2 * GP;
     const g = {cv, ctx: cv.getContext("2d"), bctx: buf.getContext("2d", {willReadFrequently: true}), buf, vid: c.querySelector("video"), n: GLOW[f] ? GLOW[f][0] : 0, sheet: null};
     im.onload = () => { g.bctx.drawImage(im, 0, 0, buf.width, buf.height); paintGlow(g); };   // en attendant la lecture : l'aperçu
     im.src = "media/mini/" + f + ".jpg";
     if (g.n) { g.sheet = new Image(); g.sheet.src = "media/glow/" + f + ".jpg"; }
     return g;
   });
+  const boxBlur = (ch, tmp, W, H, r) => {
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      let sum = 0; for (let k = -r; k <= r; k++) { const xx = x + k; if (xx >= 0 && xx < W) sum += ch[y * W + xx]; }
+      tmp[y * W + x] = sum / (2 * r + 1);
+    }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      let sum = 0; for (let k = -r; k <= r; k++) { const yy = y + k; if (yy >= 0 && yy < H) sum += tmp[yy * W + x]; }
+      ch[y * W + x] = sum / (2 * r + 1);
+    }
+  };
   function paintGlow(g) {
-    const w = g.buf.width, h = g.buf.height;
-    try {
-      const d = g.bctx.getImageData(0, 0, w, h), px = d.data;
-      if (!isDark()) for (let i = 0; i < px.length; i += 4) {
-        const mx = Math.max(px[i], px[i + 1], px[i + 2]), mn = Math.min(px[i], px[i + 1], px[i + 2]);
-        px[i + 3] = 255 * Math.min(1, (mx - mn) / 255 * 2.2) * (.35 + .65 * mx / 255);
-      }
-      g.ctx.putImageData(d, 0, 0);
-    } catch (e) { g.ctx.clearRect(0, 0, w, h); g.ctx.drawImage(g.buf, 0, 0); }
+    const w = g.buf.width, h = g.buf.height, W = g.cv.width, H = g.cv.height, N = W * H;
+    let px;
+    try { px = g.bctx.getImageData(0, 0, w, h).data; } catch (e) { return; }
+    if (!g.ch) { g.ch = [0, 1, 2, 3].map(() => new Float32Array(N)); g.tmp = new Float32Array(N); g.out = g.ctx.createImageData(W, H); }
+    const [R, G, B, A] = g.ch;
+    R.fill(0); G.fill(0); B.fill(0); A.fill(0);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const i = (y * w + x) * 4, r = px[i], gg = px[i + 1], b = px[i + 2], mx = Math.max(r, gg, b), mn = Math.min(r, gg, b);
+      const a = Math.min(1, (mx - mn) / 255 * 2.2) * (.35 + .65 * mx / 255), o = (y + GP) * W + x + GP;
+      R[o] = r * a; G[o] = gg * a; B[o] = b * a; A[o] = a;
+    }
+    for (const ch of g.ch) { boxBlur(ch, g.tmp, W, H, 2); boxBlur(ch, g.tmp, W, H, 2); }
+    const d = g.out.data;
+    for (let o = 0; o < N; o++) {
+      const a = A[o], i = o * 4;
+      if (a < .003) { d[i + 3] = 0; continue; }
+      let r = R[o] / a, gg = G[o] / a, b = B[o] / a;
+      const l = .3 * r + .59 * gg + .11 * b;   // un peu plus de saturation
+      r = l + (r - l) * 1.6; gg = l + (gg - l) * 1.6; b = l + (b - l) * 1.6;
+      d[i] = r; d[i + 1] = gg; d[i + 2] = b; d[i + 3] = Math.min(255, a * 300);
+    }
+    g.ctx.putImageData(g.out, 0, 0);
   }
   let gLast = 0;
   const glowTick = now => {
-    if (now - gLast > 70) {
+    if (now - gLast > 90) {
       gLast = now;
       for (const g of glows) if (g.n && !g.vid.paused && g.sheet.complete && g.sheet.naturalWidth) {
-        const i = Math.floor(g.vid.currentTime * GFPS) % g.n, fw = g.buf.width, fh = g.buf.height;
+        const i = Math.floor(g.vid.currentTime * GFPS) % g.n, fh = g.buf.height;
         g.bctx.globalAlpha = .3;
-        g.bctx.drawImage(g.sheet, (i % GCOLS) * GW, Math.floor(i / GCOLS) * fh, GW, fh, 0, 0, fw, fh);
+        g.bctx.drawImage(g.sheet, (i % GCOLS) * GW, Math.floor(i / GCOLS) * fh, GW, fh, 0, 0, GW, fh);
         paintGlow(g);
       }
     }
@@ -369,17 +384,6 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   }));
   addEventListener("scroll", onHero, {passive: true}); addEventListener("resize", onHero); onHero();
 
-  // mode sombre / clair (mémorisé sur l'appareil du visiteur)
-  const root = document.documentElement, cur = () => root.dataset.theme || "light";
-  const SUN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-  const MOON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
-  const label = () => document.querySelectorAll(".theme-btn").forEach(b => { const d = cur() === "dark"; b.innerHTML = d ? SUN : MOON; b.setAttribute("aria-label", d ? "Passer en mode clair" : "Passer en mode sombre"); });
-  document.querySelectorAll(".theme-btn").forEach(b => b.addEventListener("click", () => {
-    root.dataset.theme = cur() === "dark" ? "light" : "dark";
-    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
-    label(); glows.forEach(paintGlow);
-  }));
-  label();
 
   // intro plein écran, d'après la vidéo de référence (tout se joue en moins d'une seconde) :
   // les vignettes sortent du centre et repoussent les autres (sans bande noire, retirée à la demande de Julien),
