@@ -9,21 +9,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
 <style>
-/* Landing page événementiel : intro plein écran (couloir de vignettes), puis des cartes arrondies sur fond gris
-   (vidéos, à propos, appel à l'action, footer), inspirées d'un portfolio « bento ». Le menu en pastilles n'apparaît
-   qu'à partir des vidéos. Couleurs : blanc / quasi noir, des gris, pas d'accent. */
-:root{color-scheme:light;--bg:light-dark(#ffffff,#0b0b0b);--page:light-dark(#ebebeb,#0b0b0b);--card:light-dark(#ffffff,#161616);--chip:light-dark(#f0f0f0,#232323);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#8a8a8a,#8c8c8c);--tile:light-dark(#f1f1f1,#222);--body:light-dark(#4a4a4a,#b4b4b4);--line:light-dark(#e6e6e6,#262626)}
+/* Landing page événementiel : intro plein écran (couloir de vignettes), vidéos, à propos, appel à l'action, footer.
+   Menu en pastilles fin, caché sur l'intro, qui n'apparaît qu'à partir des vidéos. Couleurs : blanc papier / quasi noir, un gris, pas d'accent. */
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#8a8a8a,#8c8c8c);--tile:light-dark(#f1f1f1,#1a1a1a);--chip:light-dark(#f0f0f0,#232323);--body:light-dark(#4a4a4a,#b4b4b4);--line:light-dark(#e6e6e6,#222)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--page);color:var(--ink);font:400 15px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 .serif{font-family:"Newsreader",Georgia,serif;font-optical-sizing:auto;font-weight:400}
-.wrap{max-width:1340px;margin:0 auto;padding:0 max(1.2vw,10px,env(safe-area-inset-right,0px)) 0 max(1.2vw,10px,env(safe-area-inset-left,0px))}
-/* cartes arrondies empilées, comme dans l'inspiration */
-.stack{display:flex;flex-direction:column;gap:10px}
-.panel{background:var(--card);border-radius:28px;padding:clamp(18px,2.6vw,40px)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(2.4vw,16px,env(safe-area-inset-right,0px)) 0 max(2.4vw,16px,env(safe-area-inset-left,0px))}
 
 /* bouton sombre façon Melius : icône, texte, rond avec flèche */
 .pill{display:flex;align-items:center;gap:12px;width:min(340px,100%);padding:8px 8px 8px 18px;border-radius:16px;background:light-dark(#161616,#f2f2f2);color:light-dark(#f2f2f2,#111);font-size:15px;font-weight:500;text-align:left;box-shadow:0 14px 34px -16px rgba(0,0,0,.55);transition:transform .25s ease,box-shadow .25s ease}
@@ -35,7 +31,7 @@ a{color:inherit;text-decoration:none}
 .pill svg{width:18px;height:18px}
 
 /* intro plein écran */
-.hero{position:relative;background:linear-gradient(to bottom,var(--bg) 0,var(--bg) calc(100% - 22vh),var(--page) 100%);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3.4vh,40px);padding:calc(env(safe-area-inset-top,0px) + 28px) 0 calc(env(safe-area-inset-bottom,0px) + 36px);text-align:center;overflow:hidden}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3.4vh,40px);padding:calc(env(safe-area-inset-top,0px) + 28px) 0 calc(env(safe-area-inset-bottom,0px) + 36px);text-align:center;overflow:hidden}
 .hero-head,.hero-intro,.hero .pill{position:relative;z-index:2}
 .hero-head{padding:0 16px}
 .hero-name{margin:0;font-size:clamp(50px,6.4vw,100px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
@@ -52,8 +48,8 @@ a{color:inherit;text-decoration:none}
 .hero.on .pill{transition-delay:.35s}
 
 /* vidéos */
-main{padding-top:6px}
-.sec,.about,.foot-hero{scroll-margin-top:76px}
+main{padding-top:clamp(40px,8vh,90px)}
+.sec,.about{scroll-margin-top:72px}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 22px}
 .sec-head h2{margin:0;font-size:clamp(36px,4.2vw,60px);line-height:1;letter-spacing:-.035em}
 .sec-head p{margin:0;color:var(--body);max-width:40ch;text-align:right}
@@ -68,47 +64,44 @@ main{padding-top:6px}
 .cap b{font-weight:500}
 
 /* à propos */
-.about{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start}
-.about img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:16px;display:block;background:var(--tile)}
+.about{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:56px;align-items:center;max-width:1080px;margin-top:clamp(90px,14vh,160px)}
+.about img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;background:var(--tile)}
 .about h2{margin:0 0 20px;font-size:clamp(32px,3.6vw,48px);line-height:1.05;letter-spacing:-.03em}
 .about p{margin:0 0 12px;font-size:16px;line-height:1.6;color:var(--body);max-width:60ch}
 .about h3{margin:30px 0 8px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .about ul{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.75;color:var(--body)}
+.about h3:first-of-type{margin-top:26px}
 
 /* appel à l'action + footer */
-.foot{margin-top:10px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}
-.foot-hero{min-height:min(78vh,760px);min-height:min(78svh,760px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:26px}
+.foot{margin-top:40px}
+.foot-hero{min-height:88vh;min-height:88svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:26px}
 .foot-cta{margin:0;font-size:clamp(42px,6.4vw,92px);line-height:1;letter-spacing:-.035em}
 .foot-cta span{display:block;margin-top:16px;font:400 16px/1.5 "Host Grotesk",system-ui,sans-serif;letter-spacing:0;color:var(--body)}
-.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;padding:8px 0 28px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;padding:44px 0 36px;border-top:1px solid var(--line)}
 .fg h3{margin:0 0 12px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .fg a,.fg span{display:block;padding:3px 0;overflow-wrap:anywhere}
 .fg a:hover{opacity:.6}
 .fg-name{margin:0 0 8px;font-size:28px;line-height:1.1;letter-spacing:-.025em}
 .fg-brand p{margin:0;color:var(--body)}
-.fg-brand .fg-avail{display:flex;align-items:center;gap:9px;margin-top:16px;color:var(--ink)}
-.fg-avail i{width:8px;height:8px;border-radius:50%;background:#2fb344;box-shadow:0 0 0 4px rgba(47,179,68,.16)}
 .fg-soon span{color:var(--mute)}
 .fg-word{margin:6px 0 0;font-size:min(13.4vw,190px);line-height:.9;letter-spacing:-.05em;white-space:nowrap;text-align:center;overflow:hidden}
-.foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:18px;font-size:13px;color:var(--mute)}
+.foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:22px;padding:18px 0 calc(env(safe-area-inset-bottom,0px) + 26px);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .foot-row a:hover{color:var(--ink)}
 .reveal{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
 .reveal.in{opacity:1;transform:none;filter:none}
 .reveal.d2{transition-delay:.15s}
 
-/* menu en pastilles (d'après l'inspiration), caché sur l'intro, il descend dès qu'on arrive aux vidéos */
-.topnav{position:fixed;z-index:12;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;width:min(640px,calc(100% - 20px));display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px;border-radius:20px;background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 0 0 .5px light-dark(rgba(0,0,0,.07),rgba(255,255,255,.08)),0 10px 30px -14px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translate(-50%,-16px);transition:opacity .4s ease,transform .55s cubic-bezier(.2,.7,.2,1),visibility 0s .55s}
+/* menu en pastilles fin (d'après l'inspiration de Julien) : caché sur l'intro, il descend dès qu'on arrive aux vidéos */
+.topnav{position:fixed;z-index:12;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;display:flex;align-items:center;gap:3px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:0 0 0 .5px light-dark(rgba(0,0,0,.08),rgba(255,255,255,.1)),0 8px 24px -12px rgba(0,0,0,.25);opacity:0;visibility:hidden;transform:translate(-50%,-12px);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}
 body.nav-on .topnav{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
-.tn-logo{padding:0 10px 0 12px;font-size:24px;line-height:1;letter-spacing:-.04em}
-.tn-links{display:flex;gap:6px}
-.tn-links a{display:flex;align-items:center;gap:8px;height:42px;padding:0 10px 0 15px;border-radius:14px;background:var(--chip);font-size:17px;letter-spacing:-.01em;white-space:nowrap;transition:background .3s,color .3s}
-.tn-links a:hover{background:light-dark(#e4e4e4,#2c2c2c)}
-.tn-links a.on{background:var(--ink);color:var(--card)}
-.tn-links svg{width:20px;height:20px;flex:none}
+.tn-logo{padding:0 8px 0 9px;font-size:18px;line-height:1;letter-spacing:-.04em}
+.tn-links{display:flex;gap:3px}
+.tn-links a{display:flex;align-items:center;gap:6px;height:30px;padding:0 7px 0 11px;border-radius:10px;background:var(--chip);font-size:14px;white-space:nowrap;transition:background .25s,color .25s}
+.tn-links a.on{background:var(--ink);color:var(--bg)}
+.tn-links svg{width:14px;height:14px;flex:none}
 .tn-links a.on .v{opacity:0}
 .tn-links a:focus-visible,.tn-logo:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-@media(max-width:420px){.tn-logo{padding:0 6px 0 8px;font-size:21px}.tn-links{gap:4px}.tn-links a{height:38px;gap:6px;padding:0 8px 0 11px;border-radius:12px;font-size:15px}.tn-links svg{width:17px;height:17px}}
-@media(max-width:350px){.tn-links a:not(.on) svg{display:none}}
+@media(hover:hover){.tn-links a:not(.on):hover{background:light-dark(#e4e4e4,#2c2c2c)}}
 
 /* bouton thème flottant */
 .theme-fab{all:unset;cursor:pointer;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:20;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;color:var(--bg);background:var(--ink);box-shadow:0 8px 24px -8px rgba(0,0,0,.45)}
@@ -124,29 +117,25 @@ body.nav-on .topnav{opacity:1;visibility:visible;transform:translate(-50%,0);tra
 .glass i:nth-child(1){-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);mask:linear-gradient(to top,#000 0%,#000 30%,transparent 100%);-webkit-mask:linear-gradient(to top,#000 0%,#000 30%,transparent 100%)}
 .glass i:nth-child(2){-webkit-backdrop-filter:blur(6px) saturate(1.5);backdrop-filter:blur(6px) saturate(1.5);mask:linear-gradient(to top,#000 0%,#000 25%,transparent 70%);-webkit-mask:linear-gradient(to top,#000 0%,#000 25%,transparent 70%)}
 .glass i:nth-child(3){-webkit-backdrop-filter:blur(14px) saturate(1.8) hue-rotate(-12deg);backdrop-filter:blur(14px) saturate(1.8) hue-rotate(-12deg);mask:linear-gradient(to top,#000 0%,transparent 45%);-webkit-mask:linear-gradient(to top,#000 0%,transparent 45%)}
-.glass i:nth-child(4){background:linear-gradient(to top,color-mix(in srgb,var(--page) 55%,transparent),transparent 60%),linear-gradient(90deg,rgba(255,0,80,.045),transparent 30%,transparent 70%,rgba(0,140,255,.045))}
+.glass i:nth-child(4){background:linear-gradient(to top,color-mix(in srgb,var(--bg) 55%,transparent),transparent 60%),linear-gradient(90deg,rgba(255,0,80,.045),transparent 30%,transparent 70%,rgba(0,140,255,.045))}
 .glass-top i:nth-child(1){-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);mask:linear-gradient(to bottom,#000 0%,#000 30%,transparent 100%);-webkit-mask:linear-gradient(to bottom,#000 0%,#000 30%,transparent 100%)}
 .glass-top i:nth-child(2){-webkit-backdrop-filter:blur(6px) saturate(1.5);backdrop-filter:blur(6px) saturate(1.5);mask:linear-gradient(to bottom,#000 0%,#000 25%,transparent 70%);-webkit-mask:linear-gradient(to bottom,#000 0%,#000 25%,transparent 70%)}
 .glass-top i:nth-child(3){-webkit-backdrop-filter:blur(14px) saturate(1.8) hue-rotate(-12deg);backdrop-filter:blur(14px) saturate(1.8) hue-rotate(-12deg);mask:linear-gradient(to bottom,#000 0%,transparent 45%);-webkit-mask:linear-gradient(to bottom,#000 0%,transparent 45%)}
-.glass-top i:nth-child(4){background:linear-gradient(to bottom,color-mix(in srgb,var(--page) 60%,transparent),transparent 65%),linear-gradient(90deg,rgba(255,0,80,.04),transparent 30%,transparent 70%,rgba(0,140,255,.04))}
+.glass-top i:nth-child(4){background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 60%,transparent),transparent 65%),linear-gradient(90deg,rgba(255,0,80,.04),transparent 30%,transparent 70%,rgba(0,140,255,.04))}
 body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glass-top{opacity:0}
 @media(min-width:761px){.glass{height:96px}.glass-top{height:72px}}
 @media(prefers-reduced-transparency:reduce){.glass,.glass-top{display:none}}
 
-@media(max-width:900px){.about{grid-template-columns:1fr;gap:24px}.about img{max-width:340px}}
+@media(max-width:900px){.about{grid-template-columns:1fr;gap:28px}.about img{max-width:340px}}
 @media(max-width:760px){
   .sec-head{display:block;margin-bottom:16px}
   .sec-head p{text-align:left;margin-top:8px}
   .grid{column-gap:10px}
   .cap{padding-top:6px;font-size:11px;line-height:1.25}
   .frame{border-radius:8px}
-  .stack{gap:8px}
-  .panel{border-radius:22px;padding:16px}
-  .about.panel{padding-bottom:22px}
-  .foot{margin-top:8px}
-  .foot-grid{grid-template-columns:1fr 1fr;gap:30px 20px;padding:6px 0 24px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:30px 20px}
   .fg-brand{grid-column:1/-1}
-  .foot-hero{min-height:68svh}
+  .foot-hero{min-height:80svh}
   .foot-row{padding-right:56px}
   .hero-intro{max-width:min(42ch,100%)}
   .theme-fab{transition:opacity .4s}
@@ -173,30 +162,25 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   </a>
 </header>
 
-<main class="wrap stack">
-  <section class="panel sec" id="videos" aria-labelledby="h-videos">
+<main class="wrap">
+  <section class="sec" id="videos" aria-labelledby="h-videos">
     <div class="sec-head reveal"><h2 id="h-videos" class="serif">Événementiel</h2><p>Aftermovies, reels et habillage live pour festivals et événements.</p></div>
     <div class="grid" id="grid"></div>
   </section>
 
-  <section class="panel about" id="a-propos" aria-labelledby="h-about">
+  <section class="about" id="a-propos" aria-labelledby="h-about">
     <img class="reveal" src="media/julien.jpg" alt="Julien Vuattoux" width="900" height="1350" loading="lazy">
     <div class="reveal d2">
       <h2 id="h-about" class="serif">Julien Vuattoux, réalisateur vidéo à Montpellier.</h2>
-      <p>Je tourne, monte et étalonne des vidéos depuis 2022 : aftermovies, teasers et reels pour des festivals et des événements, du cadrage à l'export final.</p>
-      <p>En parallèle, je suis chargé de production vidéo chez Groupe GRIM, un réseau de concessions multimarques.</p>
-      <h3>Services</h3>
-      <ul><li>Cadrage et tournage</li><li>Montage : aftermovies, teasers, reels</li><li>Étalonnage</li><li>Motion design : titres, habillage live</li></ul>
-      <h3>Outils</h3>
-      <ul><li>Premiere Pro, After Effects, DaVinci Resolve</li></ul>
+      <p>Je filme, monte et étalonne des aftermovies, teasers et reels pour des festivals et des événements depuis 2022. En parallèle, je suis chargé de production vidéo chez Groupe GRIM.</p>
       <h3>Ils m'ont fait confiance</h3>
       <ul><li>Baccha Festival</li><li>Carnaval de Bordeaux</li><li>Groupe GRIM</li></ul>
     </div>
   </section>
 </main>
 
-<footer class="foot wrap stack" id="contact">
-  <div class="panel foot-hero" id="cta">
+<footer class="foot wrap" id="contact">
+  <div class="foot-hero" id="cta">
     <p class="foot-cta serif reveal">Un projet vidéo en tête ?<span>Festival, soirée, lancement : parlons-en.</span></p>
     <a class="pill reveal d2" href="mailto:julienvuat@gmail.com">
       <span class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></span>
@@ -204,12 +188,10 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
       <span class="p-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
   </div>
-  <div class="panel foot-card">
   <div class="foot-grid">
     <div class="fg fg-brand">
       <p class="fg-name serif">Julien Vuattoux</p>
       <p>Réalisateur vidéo à Montpellier.<br>Aftermovies, teasers et reels.</p>
-      <p class="fg-avail"><i></i>Disponible en freelance</p>
     </div>
     <nav class="fg" aria-label="Plan du site">
       <h3>Menu</h3>
@@ -234,15 +216,14 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     <span>© 2026 Julien Vuattoux · Montpellier</span>
     <a href="#accueil">Haut de page ↑</a>
   </div>
-  </div>
 </footer>
 
 <nav class="topnav" aria-label="Menu">
   <a class="tn-logo serif" href="#accueil" aria-label="Haut de page">JV</a>
   <div class="tn-links">
-    <a href="#videos" data-s="videos">Vidéos<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.6"/><path d="M6.2 10h7.6"/><path class="v" d="M10 6.2v7.6"/></svg></a>
-    <a href="#a-propos" data-s="a-propos">À propos<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.6"/><path d="M6.2 10h7.6"/><path class="v" d="M10 6.2v7.6"/></svg></a>
-    <a href="#cta" data-s="cta">Contact<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.6"/><path d="M6.2 10h7.6"/><path class="v" d="M10 6.2v7.6"/></svg></a>
+    <a href="#videos" data-s="videos">Vidéos<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.2 10h7.6"/><path class="v" d="M10 6.2v7.6"/></svg></a>
+    <a href="#a-propos" data-s="a-propos">À propos<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.2 10h7.6"/><path class="v" d="M10 6.2v7.6"/></svg></a>
+    <a href="#cta" data-s="cta">Contact<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.2 10h7.6"/><path class="v" d="M10 6.2v7.6"/></svg></a>
   </div>
 </nav>
 <button class="theme-fab theme-btn" type="button"></button>
@@ -310,16 +291,25 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   document.querySelectorAll(".reveal").forEach(el => rv.observe(el));
   // dès que le footer arrive (appel final + plan du site), les fondus disparaissent pour laisser le bas de page net
   new IntersectionObserver(es => es.forEach(e => document.body.classList.toggle("cta-on", e.isIntersecting)), {rootMargin: "0px 0px -35% 0px"}).observe(document.getElementById("contact"));
-  // menu : visible seulement à partir des vidéos, la pastille de la section à l'écran passe en noir
+  // menu : visible seulement à partir des vidéos, la pastille de la section à l'écran passe en noir.
+  // Au clic sur une pastille, elle passe en noir tout de suite et le menu reste figé pendant le défilement
+  // (sinon il se ré-animait en traversant les sections).
   const navLinks = [...document.querySelectorAll(".tn-links a")], secs = navLinks.map(a => document.getElementById(a.dataset.s));
+  let lock = -1, lockT = 0;
+  const setOn = cur => navLinks.forEach((a, i) => { a.classList.toggle("on", i === cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
   const onHero = () => {
     const h = innerHeight;
     document.body.classList.toggle("on-hero", scrollY < h * .55);
+    if (lock >= 0) { clearTimeout(lockT); lockT = setTimeout(() => { lock = -1; onHero(); }, 180); return; }
     document.body.classList.toggle("nav-on", secs[0].getBoundingClientRect().top < h * .35);
     let cur = 0;
     secs.forEach((el, i) => { if (el.getBoundingClientRect().top < h * .45) cur = i; });
-    navLinks.forEach((a, i) => { a.classList.toggle("on", i === cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    setOn(cur);
   };
+  navLinks.forEach((a, i) => a.addEventListener("click", () => {
+    lock = i; setOn(i); clearTimeout(lockT);
+    lockT = setTimeout(() => { lock = -1; onHero(); }, 1200);   // filet de sécurité si la page ne défile pas
+  }));
   addEventListener("scroll", onHero, {passive: true}); addEventListener("resize", onHero); onHero();
 
   // mode sombre / clair (mémorisé sur l'appareil du visiteur)
