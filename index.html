@@ -269,6 +269,10 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     {f:"72h-v1", t:"Les 72H de l'occasion", c:"Automobile", w:720, h:1280}
   ];
   const EVENT = VIDEOS.filter(v => v.c === "Événementiel");
+  // halo lumineux : pour chaque vidéo, une planche de mini-images (20 px de large, 6 par seconde) dans media/glow/
+  // [nombre d'images, hauteur d'une image]. Une nouvelle vidéo sans planche a simplement le halo de son aperçu.
+  const GLOW = {"werenoi-baccha24":[60,36],"sapace-invaderz-reel":[36,36],"shenseea-baccha23-reel":[60,36],"cdb23-ampil-ampoule":[36,31],"spice-baccha24":[60,36],"offset-baccha24":[60,36],"intro-live-baccha24":[42,11],"exkalidur-reels":[36,36],"sdm-baccha23":[60,36]};
+  const GFPS = 6, GCOLS = 10, GW = 20;
   const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -276,7 +280,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   const grid = document.getElementById("grid");
   grid.innerHTML = EVENT.map(v => `
     <div class="card${v.w > v.h ? " wide" : ""}" data-r="${v.h / v.w}">
-      <canvas class="glow" width="20" height="${Math.round(20 * v.h / v.w)}" style="aspect-ratio:${v.w}/${v.h}" data-f="${esc(v.f)}" aria-hidden="true"></canvas>
+      <canvas class="glow" width="${GW}" height="${GLOW[v.f] ? GLOW[v.f][1] : Math.round(GW * v.h / v.w)}" style="aspect-ratio:${v.w}/${v.h}" data-f="${esc(v.f)}" aria-hidden="true"></canvas>
       <div class="frame" style="aspect-ratio:${v.w}/${v.h}">
         <video muted loop playsinline preload="none" poster="media/${esc(v.f)}.jpg" data-src="media/${esc(v.f)}.mp4"></video>
       </div>
@@ -289,16 +293,18 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     else vid.pause();
   }), {rootMargin: "200px 0px"});
   grid.querySelectorAll("video").forEach(v => io.observe(v));
-  // halo lumineux : chaque vidéo qui joue est recopiée en 20 px de large une dizaine de fois par seconde,
-  // en fondu avec l'image d'avant pour que les couleurs changent en douceur (ne coûte presque rien).
+  // halo lumineux : on ne touche jamais à la vidéo elle-même (sur iPhone, la recopier dans un canvas bloquait la lecture).
+  // On lit seulement l'endroit où elle en est et on affiche la mini-image correspondante de sa planche,
+  // en fondu avec la précédente pour que les couleurs changent en douceur.
   // En mode clair, seules les couleurs éclairent : le noir et le gris deviennent transparents (sinon ça fait une ombre sale).
   const isDark = () => document.documentElement.dataset.theme === "dark";
   const glows = [...grid.querySelectorAll(".card")].map(c => {
-    const cv = c.querySelector(".glow"), buf = document.createElement("canvas"), im = new Image();
+    const cv = c.querySelector(".glow"), buf = document.createElement("canvas"), im = new Image(), f = cv.dataset.f;
     buf.width = cv.width; buf.height = cv.height;
-    const g = {cv, ctx: cv.getContext("2d"), bctx: buf.getContext("2d", {willReadFrequently: true}), buf, vid: c.querySelector("video")};
+    const g = {cv, ctx: cv.getContext("2d"), bctx: buf.getContext("2d", {willReadFrequently: true}), buf, vid: c.querySelector("video"), n: GLOW[f] ? GLOW[f][0] : 0, sheet: null};
     im.onload = () => { g.bctx.drawImage(im, 0, 0, buf.width, buf.height); paintGlow(g); };   // en attendant la lecture : l'aperçu
-    im.src = "media/mini/" + cv.dataset.f + ".jpg";
+    im.src = "media/mini/" + f + ".jpg";
+    if (g.n) { g.sheet = new Image(); g.sheet.src = "media/glow/" + f + ".jpg"; }
     return g;
   });
   function paintGlow(g) {
@@ -314,10 +320,13 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   }
   let gLast = 0;
   const glowTick = now => {
-    if (now - gLast > 90) {
+    if (now - gLast > 70) {
       gLast = now;
-      for (const g of glows) if (!g.vid.paused && g.vid.readyState >= 2) {
-        try { g.bctx.globalAlpha = .35; g.bctx.drawImage(g.vid, 0, 0, g.buf.width, g.buf.height); paintGlow(g); } catch (e) {}
+      for (const g of glows) if (g.n && !g.vid.paused && g.sheet.complete && g.sheet.naturalWidth) {
+        const i = Math.floor(g.vid.currentTime * GFPS) % g.n, fw = g.buf.width, fh = g.buf.height;
+        g.bctx.globalAlpha = .3;
+        g.bctx.drawImage(g.sheet, (i % GCOLS) * GW, Math.floor(i / GCOLS) * fh, GW, fh, 0, 0, fw, fh);
+        paintGlow(g);
       }
     }
     requestAnimationFrame(glowTick);
