@@ -11,24 +11,22 @@
 <style>
 /* Landing page événementiel : intro plein écran (couloir de vignettes), vidéos, à propos, appel à l'action, footer.
    Menu en pastilles fin, caché sur l'intro, qui n'apparaît qu'à partir des vidéos.
-   Couleurs : blanc papier / quasi noir, des gris, et un accent vert anglais (--accent, en test) sur les passages importants. */
-:root{color-scheme:light;--accent:#0b4a30;--bg:#ffffff;--ink:#111;--mute:#8a8a8a;--tile:#f1f1f1;--chip:#f0f0f0;--body:#4a4a4a;--line:#e6e6e6}
+   Couleurs : blanc papier / quasi noir, des gris, pas d'accent (vert anglais testé le 29/11, retiré pour l'instant). */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111;--mute:#8a8a8a;--tile:#f1f1f1;--chip:#f0f0f0;--body:#4a4a4a;--line:#e6e6e6}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip}   /* le halo déborde des vidéos : la page ne doit pas s'élargir */
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
-::selection{background:var(--accent);color:#fff}
-.acc{color:var(--accent)}
 .serif{font-family:"Newsreader",Georgia,serif;font-optical-sizing:auto;font-weight:400}
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(2.4vw,16px,env(safe-area-inset-right,0px)) 0 max(2.4vw,16px,env(safe-area-inset-left,0px))}
 
 /* bouton sombre façon Melius : icône, texte, rond avec flèche */
-.pill{display:flex;align-items:center;gap:12px;width:min(340px,100%);padding:8px 8px 8px 18px;border-radius:16px;background:var(--accent);color:#fff;font-size:15px;font-weight:500;text-align:left;box-shadow:0 14px 34px -16px rgba(0,50,30,.65);transition:transform .25s ease,box-shadow .25s ease}
-.pill:hover{transform:translateY(-1px);box-shadow:0 18px 38px -16px rgba(0,50,30,.7)}
+.pill{display:flex;align-items:center;gap:12px;width:min(340px,100%);padding:8px 8px 8px 18px;border-radius:16px;background:#161616;color:#f2f2f2;font-size:15px;font-weight:500;text-align:left;box-shadow:0 14px 34px -16px rgba(0,0,0,.55);transition:transform .25s ease,box-shadow .25s ease}
+.pill:hover{transform:translateY(-1px);box-shadow:0 18px 38px -16px rgba(0,0,0,.6)}
 .pill:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .pill .p-ico{display:grid;place-items:center;opacity:.75}
 .pill .p-txt{flex:1}
-.pill .p-go{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14)}
+.pill .p-go{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12)}
 .pill svg{width:18px;height:18px}
 
 /* intro plein écran */
@@ -37,8 +35,6 @@ a{color:inherit;text-decoration:none}
 .hero-head{padding:0 16px}
 .hero-name{margin:0;font-size:clamp(50px,6.4vw,100px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
 .hero-name span{white-space:nowrap}
-.hero-name i{font-style:normal}
-.hero-intro b{font-weight:500}
 .hero-cv{position:relative;flex:none;width:100%;height:min(76vw,50vh)}
 .world{position:absolute;left:50%;top:50%;isolation:isolate}
 .world .t{position:absolute;left:0;top:0;overflow:hidden;border-radius:3px;background:#1a1a1a;will-change:transform}
@@ -59,42 +55,45 @@ main{padding-top:clamp(40px,8vh,90px)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);column-gap:18px;grid-auto-rows:4px;grid-auto-flow:row dense}
 @media(max-width:1250px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
-.card{display:block;align-self:start;position:relative}
+.card{display:block;align-self:start}
 .card.wide{grid-column:span 2}
-.frame{position:relative;z-index:1;background:var(--tile);overflow:hidden;border-radius:10px}
+.frame{position:relative;background:var(--tile);overflow:hidden;border-radius:10px}
 /* halo façon LED de télé : une image minuscule de la vidéo en cours, floutée en JS puis agrandie derrière la vidéo
    (pas de filtre CSS : sur iPhone, ces calques floutés bloquaient la lecture des vidéos) */
+.halo .card{position:relative}
+.halo .frame,.halo .cap{position:relative;z-index:1}
 .glow{position:absolute;top:0;z-index:0;pointer-events:none;opacity:.95}
-.cap{position:relative;z-index:1}
 .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cap{padding:8px 2px 0;font-size:12px}
 .cap b{font-weight:500}
+/* si l'iPhone refuse la lecture automatique (mode économie d'énergie, données réduites…) : un bouton lecture,
+   et le premier toucher sur la page lance les vidéos */
+.card.blocked .frame::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(0,0,0,.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l10.5-6.5z' fill='%23fff'/%3E%3C/svg%3E") 56% 50%/22px no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,.25);pointer-events:none}
 
 /* à propos */
 .about{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:56px;align-items:center;max-width:1080px;margin-top:clamp(90px,14vh,160px)}
 .about img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;background:var(--tile)}
 .about h2{margin:0 0 20px;font-size:clamp(32px,3.6vw,48px);line-height:1.05;letter-spacing:-.03em}
 .about p{margin:0 0 12px;font-size:16px;line-height:1.6;color:var(--body);max-width:60ch}
-.about h3{margin:30px 0 8px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.about h3{margin:30px 0 8px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .about ul{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.75;color:var(--body)}
 .about h3:first-of-type{margin-top:26px}
 
 /* appel à l'action + footer */
 .foot{margin-top:40px}
 .foot-hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:26px}
-.foot-cta i{font-style:normal}
 .foot-cta{margin:0;font-size:clamp(42px,6.4vw,92px);line-height:1;letter-spacing:-.035em}
 .foot-cta span{display:block;margin-top:16px;font:400 16px/1.5 "Host Grotesk",system-ui,sans-serif;letter-spacing:0;color:var(--body)}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;padding:44px 0 36px;border-top:1px solid var(--line)}
-.fg h3{margin:0 0 12px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.fg h3{margin:0 0 12px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .fg a,.fg span{display:block;padding:3px 0;overflow-wrap:anywhere}
-.fg a:hover{color:var(--accent)}
+.fg a:hover{opacity:.6}
 .fg-name{margin:0 0 8px;font-size:28px;line-height:1.1;letter-spacing:-.025em}
 .fg-brand p{margin:0;color:var(--body)}
 .fg-soon span{color:var(--mute)}
 .fg-word{margin:6px 0 0;font-size:min(13.4vw,190px);line-height:.9;letter-spacing:-.05em;white-space:nowrap;text-align:center;overflow:hidden}
 .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:22px;padding:18px 0 calc(env(safe-area-inset-bottom,0px) + 26px);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
-.foot-row a:hover{color:var(--accent)}
+.foot-row a:hover{color:var(--ink)}
 .reveal{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
 .reveal.in{opacity:1;transform:none;filter:none}
 .reveal.d2{transition-delay:.15s}
@@ -105,7 +104,7 @@ body.nav-on .topnav{opacity:1;visibility:visible;transform:translate(-50%,0);tra
 .tn-logo{padding:0 8px 0 9px;font-size:18px;line-height:1;letter-spacing:-.04em}
 .tn-links{display:flex;gap:3px}
 .tn-links a{display:flex;align-items:center;gap:6px;height:30px;padding:0 7px 0 11px;border-radius:10px;background:rgba(0,0,0,.055);font-size:14px;white-space:nowrap;transition:background .25s,color .25s}
-.tn-links a.on{background:var(--accent);color:#fff}
+.tn-links a.on{background:var(--ink);color:var(--bg)}
 .tn-links svg{width:14px;height:14px;flex:none}
 .tn-links a.on .v{opacity:0}
 .tn-links a:focus-visible,.tn-logo:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -158,10 +157,10 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
 
 <header class="hero" id="accueil">
   <div class="hero-head h-in">
-    <h1 class="hero-name serif"><span>Aftermovies<i class="acc">.</i></span> <span>Teasers<i class="acc">.</i></span> <span>Reels<i class="acc">.</i></span></h1>
+    <h1 class="hero-name serif"><span>Aftermovies.</span> <span>Teasers.</span> <span>Reels.</span></h1>
   </div>
   <div class="hero-cv" aria-hidden="true"><div class="world"></div></div>
-  <p class="hero-intro h-in">Julien Vuattoux, réalisateur vidéo à Montpellier. Je filme et monte les <b class="acc">aftermovies, teasers et reels</b> de vos festivals et événements, du tournage à l'étalonnage.</p>
+  <p class="hero-intro h-in">Julien Vuattoux, réalisateur vidéo à Montpellier. Je filme et monte les aftermovies, teasers et reels de vos festivals et événements, du tournage à l'étalonnage.</p>
   <a class="pill h-in" href="#videos">
     <span class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
     <span class="p-txt">Voir mes vidéos</span>
@@ -188,7 +187,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
 
 <footer class="foot wrap" id="contact">
   <div class="foot-hero" id="cta">
-    <p class="foot-cta serif reveal">Un projet <i class="acc">vidéo</i> en tête ?<span>Festival, soirée, lancement : parlons-en.</span></p>
+    <p class="foot-cta serif reveal">Un projet vidéo en tête ?<span>Festival, soirée, lancement : parlons-en.</span></p>
     <a class="pill reveal d2" href="mailto:julienvuat@gmail.com">
       <span class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></span>
       <span class="p-txt">Écrire un mail</span>
@@ -266,31 +265,54 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   // [nombre d'images, hauteur d'une image]. Une nouvelle vidéo sans planche a simplement le halo de son aperçu.
   const GLOW = {"werenoi-baccha24":[60,36],"sapace-invaderz-reel":[36,36],"shenseea-baccha23-reel":[60,36],"cdb23-ampil-ampoule":[36,31],"spice-baccha24":[60,36],"offset-baccha24":[60,36],"intro-live-baccha24":[42,11],"exkalidur-reels":[36,36],"sdm-baccha23":[60,36]};
   const GFPS = 6, GCOLS = 10, GW = 20, GP = 6;   // GP : marge du halo autour de l'image, en mini-pixels
+  const HALO = !/sanshalo/.test(location.search);   // ?sanshalo dans l'adresse : galerie sans halo (pour tester)
+  const BUILD = "29/11 16:06";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
   const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // galerie (masonry) : vidéos événementielles uniquement
   const grid = document.getElementById("grid");
+  grid.classList.toggle("halo", HALO);
   grid.innerHTML = EVENT.map(v => `
     <div class="card${v.w > v.h ? " wide" : ""}" data-r="${v.h / v.w}">
-      <canvas class="glow" width="${GW + 2 * GP}" height="${(GLOW[v.f] ? GLOW[v.f][1] : Math.round(GW * v.h / v.w)) + 2 * GP}" style="width:${(GW + 2 * GP) / GW * 100}%;left:${-GP / GW * 100}%;margin-top:${-GP / GW * 100}%" data-f="${esc(v.f)}" aria-hidden="true"></canvas>
+      ${HALO ? `<canvas class="glow" width="${GW + 2 * GP}" height="${(GLOW[v.f] ? GLOW[v.f][1] : Math.round(GW * v.h / v.w)) + 2 * GP}" style="width:${(GW + 2 * GP) / GW * 100}%;left:${-GP / GW * 100}%;margin-top:${-GP / GW * 100}%" data-f="${esc(v.f)}" aria-hidden="true"></canvas>` : ""}
       <div class="frame" style="aspect-ratio:${v.w}/${v.h}">
         <video muted loop playsinline preload="none" poster="media/${esc(v.f)}.jpg" data-src="media/${esc(v.f)}.mp4"></video>
       </div>
       <div class="cap"><b>${esc(v.t)}</b></div>
     </div>`).join("");
   // lecture seulement quand la vidéo est à l'écran (économise batterie et data)
+  const vids = [...grid.querySelectorAll("video")];
+  const tryPlay = vid => {
+    if (!vid.src) vid.src = vid.dataset.src;
+    vid.muted = true; vid.playsInline = true;   // iPhone : une vidéo doit être muette et « inline » pour se lancer seule
+    const p = vid.play();
+    if (p) p.then(() => { vid._err = ""; }, err => {
+      vid._err = err.name;
+      if (err.name === "NotAllowedError") vid.closest(".card").classList.add("blocked");   // lecture automatique refusée par l'appareil
+    });
+  };
+  vids.forEach(v => v.addEventListener("playing", () => { v._err = ""; v.closest(".card").classList.remove("blocked"); }));
+  // un toucher (ou un clic) sur la page autorise la lecture : on lance les vidéos à l'écran et on débloque les autres
+  const unlock = () => {
+    if (!vids.some(v => v._err === "NotAllowedError")) return;
+    vids.forEach(v => {
+      if (v._in) tryPlay(v);
+      else { const p = v.play(); if (p) p.catch(() => {}); v.pause(); }
+    });
+  };
+  ["touchend", "click", "keydown"].forEach(t => addEventListener(t, unlock, {passive: true}));
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     const vid = e.target;
-    if (e.isIntersecting) { if (!vid.src) vid.src = vid.dataset.src; const p = vid.play(); if (p) p.catch(() => {}); }
+    vid._in = e.isIntersecting;
+    if (e.isIntersecting) tryPlay(vid);
     else vid.pause();
   }), {rootMargin: "200px 0px"});
-  grid.querySelectorAll("video").forEach(v => io.observe(v));
+  vids.forEach(v => io.observe(v));
   // halo lumineux : on ne touche jamais à la vidéo elle-même. On lit seulement l'endroit où elle en est,
   // on prend la mini-image correspondante de sa planche (en fondu avec la précédente pour des couleurs douces),
   // seules les couleurs éclairent (le noir et le gris deviennent transparents), puis on floute en JS sur 32 × 48 px.
-  // ?sanshalo dans l'adresse coupe le halo (pour tester)
-  const glows = /sanshalo/.test(location.search) ? [] : [...grid.querySelectorAll(".card")].map(c => {
+  const glows = !HALO ? [] : [...grid.querySelectorAll(".card")].map(c => {
     const cv = c.querySelector(".glow"), buf = document.createElement("canvas"), im = new Image(), f = cv.dataset.f;
     buf.width = cv.width - 2 * GP; buf.height = cv.height - 2 * GP;
     const g = {cv, ctx: cv.getContext("2d"), bctx: buf.getContext("2d", {willReadFrequently: true}), buf, vid: c.querySelector("video"), n: GLOW[f] ? GLOW[f][0] : 0, sheet: null};
@@ -347,6 +369,17 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     requestAnimationFrame(glowTick);
   };
   requestAnimationFrame(glowTick);
+  // ?debug dans l'adresse : état de chaque vidéo en bas de l'écran (pour comprendre un blocage sur un téléphone)
+  if (/debug/.test(location.search)) {
+    const box = document.createElement("pre");
+    box.style.cssText = "position:fixed;left:8px;right:8px;bottom:8px;z-index:99;max-height:48vh;overflow:auto;margin:0;padding:10px;border-radius:10px;background:rgba(0,0,0,.85);color:#fff;font:11px/1.4 ui-monospace,Menlo,monospace;white-space:pre-wrap;pointer-events:none";
+    document.body.appendChild(box);
+    const show = () => {
+      box.textContent = `Version ${BUILD} · halo ${HALO ? "oui" : "non"} · animations réduites ${matchMedia("(prefers-reduced-motion: reduce)").matches ? "oui" : "non"}\n${navigator.userAgent}\n\n` +
+        vids.map(v => `${v.dataset.src.slice(6, 20).padEnd(14)} ${v.paused ? "pause  " : "LECTURE"} ${v.currentTime.toFixed(1).padStart(4)}s  état ${v.readyState}/${v.networkState}${v.error ? "  erreur " + v.error.code : ""}${v._in ? "  à l'écran" : ""}${v._err ? "  refus : " + v._err : ""}`).join("\n");
+    };
+    show(); setInterval(show, 500);
+  }
   // chaque carte occupe un nombre de rangées de 4 px selon son format ; les vidéos horizontales prennent 2 colonnes
   const layout = () => {
     const cs = getComputedStyle(grid), n = cs.gridTemplateColumns.split(" ").length, gap = parseFloat(cs.columnGap);
