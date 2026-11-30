@@ -66,9 +66,6 @@ main{padding-top:clamp(40px,8vh,90px)}
 .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cap{padding:8px 2px 0;font-size:12px}
 .cap b{font-weight:500}
-/* si l'iPhone refuse la lecture automatique (mode économie d'énergie, données réduites…) : un bouton lecture,
-   et le premier toucher sur la page lance les vidéos */
-.card.blocked .frame::after{content:"";position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(0,0,0,.5) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l10.5-6.5z' fill='%23fff'/%3E%3C/svg%3E") 56% 50%/22px no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,.25);pointer-events:none}
 
 /* à propos */
 .about{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:56px;align-items:center;max-width:1080px;margin-top:clamp(90px,14vh,160px)}
@@ -266,7 +263,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   const GLOW = {"werenoi-baccha24":[60,36],"sapace-invaderz-reel":[36,36],"shenseea-baccha23-reel":[60,36],"cdb23-ampil-ampoule":[36,31],"spice-baccha24":[60,36],"offset-baccha24":[60,36],"intro-live-baccha24":[42,11],"exkalidur-reels":[36,36],"sdm-baccha23":[60,36]};
   const GFPS = 6, GCOLS = 10, GW = 20, GP = 6;   // GP : marge du halo autour de l'image, en mini-pixels
   const HALO = !/sanshalo/.test(location.search);   // ?sanshalo dans l'adresse : galerie sans halo (pour tester)
-  const BUILD = "29/11 16:06";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
+  const BUILD = "30/11 12:40";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
   const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -287,13 +284,11 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     if (!vid.src) vid.src = vid.dataset.src;
     vid.muted = true; vid.playsInline = true;   // iPhone : une vidéo doit être muette et « inline » pour se lancer seule
     const p = vid.play();
-    if (p) p.then(() => { vid._err = ""; }, err => {
-      vid._err = err.name;
-      if (err.name === "NotAllowedError") vid.closest(".card").classList.add("blocked");   // lecture automatique refusée par l'appareil
-    });
+    if (p) p.then(() => { vid._err = ""; }, err => { vid._err = err.name; });   // NotAllowedError : lecture auto refusée par l'appareil
   };
-  vids.forEach(v => v.addEventListener("playing", () => { v._err = ""; v.closest(".card").classList.remove("blocked"); }));
-  // un toucher (ou un clic) sur la page autorise la lecture : on lance les vidéos à l'écran et on débloque les autres
+  vids.forEach(v => v.addEventListener("playing", () => { v._err = ""; }));
+  // si l'appareil refuse la lecture auto (pas de bouton play, à la demande de Julien) : le premier toucher ou clic
+  // sur la page autorise la lecture, on lance les vidéos à l'écran et on débloque les autres
   const unlock = () => {
     if (!vids.some(v => v._err === "NotAllowedError")) return;
     vids.forEach(v => {
