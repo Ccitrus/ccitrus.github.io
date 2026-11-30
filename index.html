@@ -261,9 +261,9 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   // halo lumineux : pour chaque vidéo, une planche de mini-images (20 px de large, 6 par seconde) dans media/glow/
   // [nombre d'images, hauteur d'une image]. Une nouvelle vidéo sans planche a simplement le halo de son aperçu.
   const GLOW = {"werenoi-baccha24":[60,36],"sapace-invaderz-reel":[36,36],"shenseea-baccha23-reel":[60,36],"cdb23-ampil-ampoule":[36,31],"spice-baccha24":[60,36],"offset-baccha24":[60,36],"intro-live-baccha24":[42,11],"exkalidur-reels":[36,36],"sdm-baccha23":[60,36]};
-  const GFPS = 6, GCOLS = 10, GW = 20, GP = 6;   // GP : marge du halo autour de l'image, en mini-pixels
+  const GFPS = 6, GCOLS = 10, GW = 20, GP = 8;   // GP : marge du halo autour de l'image, en mini-pixels
   const HALO = !/sanshalo/.test(location.search);   // ?sanshalo dans l'adresse : galerie sans halo (pour tester)
-  const BUILD = "30/11 12:40";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
+  const BUILD = "30/11 17:41";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
   const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -335,18 +335,18 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     R.fill(0); G.fill(0); B.fill(0); A.fill(0);
     for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
       const i = (y * w + x) * 4, r = px[i], gg = px[i + 1], b = px[i + 2], mx = Math.max(r, gg, b), mn = Math.min(r, gg, b);
-      const a = Math.min(1, (mx - mn) / 255 * 2.2) * (.35 + .65 * mx / 255), o = (y + GP) * W + x + GP;
+      const a = Math.min(1, (mx - mn) / 255 * 3) * (.5 + .5 * mx / 255), o = (y + GP) * W + x + GP;
       R[o] = r * a; G[o] = gg * a; B[o] = b * a; A[o] = a;
     }
-    for (const ch of g.ch) { boxBlur(ch, g.tmp, W, H, 2); boxBlur(ch, g.tmp, W, H, 2); }
+    for (const ch of g.ch) { boxBlur(ch, g.tmp, W, H, 2); boxBlur(ch, g.tmp, W, H, 2); boxBlur(ch, g.tmp, W, H, 2); }
     const d = g.out.data;
     for (let o = 0; o < N; o++) {
       const a = A[o], i = o * 4;
       if (a < .003) { d[i + 3] = 0; continue; }
       let r = R[o] / a, gg = G[o] / a, b = B[o] / a;
       const l = .3 * r + .59 * gg + .11 * b;   // un peu plus de saturation
-      r = l + (r - l) * 1.6; gg = l + (gg - l) * 1.6; b = l + (b - l) * 1.6;
-      d[i] = r; d[i + 1] = gg; d[i + 2] = b; d[i + 3] = Math.min(255, a * 300);
+      r = l + (r - l) * 1.9; gg = l + (gg - l) * 1.9; b = l + (b - l) * 1.9;
+      d[i] = r; d[i + 1] = gg; d[i + 2] = b; d[i + 3] = Math.min(255, a * 480);
     }
     g.ctx.putImageData(g.out, 0, 0);
   }
