@@ -76,9 +76,28 @@ main{padding-top:clamp(40px,8vh,90px)}
 .about ul{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.75;color:var(--body)}
 .about h3:first-of-type{margin-top:26px}
 
+/* témoignages (vrais retours, repris de l'ancien site) */
+.temo{max-width:1080px;margin:clamp(90px,14vh,160px) auto 0}
+.temo .sec-head{justify-content:center;text-align:center}
+.temo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin:28px 0 0;padding:0;list-style:none}
+.temo figure{margin:0;display:flex;flex-direction:column;gap:18px;padding-top:20px;border-top:1px solid var(--line)}
+.temo blockquote{margin:0;font-size:clamp(19px,1.6vw,22px);line-height:1.35;letter-spacing:-.01em}
+.temo figcaption{font-size:14px;line-height:1.45;color:var(--mute)}
+.temo figcaption b{display:block;font-weight:500;color:var(--ink)}
+@media(max-width:760px){.temo-grid{grid-template-columns:1fr;gap:34px}.temo figure{text-align:center;align-items:center}}
+
 /* appel à l'action + footer */
-.foot{margin-top:40px}
-.foot-hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:26px}
+.foot{margin-top:clamp(90px,14vh,160px)}
+.foot-hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:26px;padding:0 16px}
+/* panneau sombre qui grandit jusqu'à prendre tout l'écran pendant le défilement (inspiré du pricing de l'ancien site Framer) */
+.cta-bg{position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:#111;border-radius:32px;transform-origin:50% 0;transform:scale(var(--cs,1));z-index:0;pointer-events:none}
+.foot-hero>:not(.cta-bg){position:relative;z-index:1}
+.foot-hero .foot-cta{color:#f4f4f4}
+.foot-hero .foot-cta span{color:rgba(255,255,255,.66)}
+.foot-hero .pill{background:#f4f4f4;color:#111;box-shadow:0 14px 34px -16px rgba(0,0,0,.8)}
+.foot-hero .pill .p-go{background:rgba(0,0,0,.08)}
+.foot-hero .pill:focus-visible{outline-color:#fff}
+.foot-grid{margin-top:40px}
 .foot-cta{margin:0;font-size:clamp(42px,6.4vw,92px);line-height:1;letter-spacing:-.035em}
 .foot-cta span{display:block;margin-top:16px;font:400 16px/1.5 "Host Grotesk",system-ui,sans-serif;letter-spacing:0;color:var(--body)}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;padding:44px 0 36px;border-top:1px solid var(--line)}
@@ -180,10 +199,20 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
       <ul><li>Baccha Festival</li><li>Carnaval de Bordeaux</li><li>Groupe GRIM</li></ul>
     </div>
   </section>
+
+  <section class="temo" id="temoignages" aria-labelledby="h-temo">
+    <div class="sec-head reveal"><h2 id="h-temo" class="serif">Ils en parlent</h2></div>
+    <ul class="temo-grid">
+      <li class="reveal"><figure><blockquote class="serif">« Je travaille régulièrement avec Julien pour la création de snack content pour la marque Ford. Rapide et créatif, c'est le monteur vidéaste qu'il vous faut. »</blockquote><figcaption><b>Nadia Smail</b>Responsable marketing Ford, Groupe GRIM</figcaption></figure></li>
+      <li class="reveal d2"><figure><blockquote class="serif">« J'ai pu travailler avec Julien pendant 2 ans. Réactif et créatif, il a une bonne logique dans la création artistique et m'a aidé à gagner en efficacité. »</blockquote><figcaption><b>Cyrille Beaudry</b>Fondateur, Moved By Design</figcaption></figure></li>
+      <li class="reveal d2"><figure><blockquote class="serif">« J'ai commandé une vidéo à Julien. Très professionnel du début à la fin, avec les résultats que j'attendais. »</blockquote><figcaption><b>Yan Holtz</b>Fondateur, DataViz Universe</figcaption></figure></li>
+    </ul>
+  </section>
 </main>
 
 <footer class="foot wrap" id="contact">
   <div class="foot-hero" id="cta">
+    <div class="cta-bg" aria-hidden="true"></div>
     <p class="foot-cta serif reveal">Un projet vidéo en tête ?<span>Festival, soirée, lancement : parlons-en.</span></p>
     <a class="pill reveal d2" href="mailto:julienvuat@gmail.com">
       <span class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></span>
@@ -263,7 +292,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   const GLOW = {"werenoi-baccha24":[60,36],"sapace-invaderz-reel":[36,36],"shenseea-baccha23-reel":[60,36],"cdb23-ampil-ampoule":[36,31],"spice-baccha24":[60,36],"offset-baccha24":[60,36],"intro-live-baccha24":[42,11],"exkalidur-reels":[36,36],"sdm-baccha23":[60,36]};
   const GFPS = 6, GCOLS = 10, GW = 20, GP = 8;   // GP : marge du halo autour de l'image, en mini-pixels
   const HALO = !/sanshalo/.test(location.search);   // ?sanshalo dans l'adresse : galerie sans halo (pour tester)
-  const BUILD = "30/11 17:41";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
+  const BUILD = "30/11 17:48";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
   const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -391,6 +420,22 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   document.querySelectorAll(".reveal").forEach(el => rv.observe(el));
   // dès que le footer arrive (appel final + plan du site), les fondus disparaissent pour laisser le bas de page net
   new IntersectionObserver(es => es.forEach(e => document.body.classList.toggle("cta-on", e.isIntersecting)), {rootMargin: "0px 0px -35% 0px"}).observe(document.getElementById("contact"));
+  // appel final : le panneau sombre part petit (40 %) et grandit jusqu'à remplir l'écran quand la section arrive
+  const cta = document.getElementById("cta"), ctaBg = cta.querySelector(".cta-bg");
+  if (!still) {
+    let ctaRaf = 0;
+    const ctaFx = () => {
+      ctaRaf = 0;
+      const r = cta.getBoundingClientRect(), vh = innerHeight;
+      if (r.top > vh || r.bottom < 0) return;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * .85)));
+      const e = 1 - Math.pow(1 - p, 3);
+      ctaBg.style.setProperty("--cs", (0.4 + 0.6 * e).toFixed(4));
+      ctaBg.style.borderRadius = (32 * (1 - e) / (0.4 + 0.6 * e)).toFixed(1) + "px";
+    };
+    const ctaReq = () => { if (!ctaRaf) ctaRaf = requestAnimationFrame(ctaFx); };
+    addEventListener("scroll", ctaReq, {passive: true}); addEventListener("resize", ctaReq); ctaFx();
+  } else ctaBg.style.borderRadius = "0";
   // menu : visible seulement à partir des vidéos, la pastille de la section à l'écran passe en noir.
   // Au clic sur une pastille, elle passe en noir tout de suite et le menu reste figé pendant le défilement
   // (sinon il se ré-animait en traversant les sections).
