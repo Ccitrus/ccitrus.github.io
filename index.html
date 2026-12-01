@@ -740,8 +740,8 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     // réglages (page « Réglage transition ») : courbe de vitesse, durées (ms), texture, poils, particules, cassures,
     // épaisseur du pinceau (% de la diagonale), angle des coups, écart minimal avec la direction d'avancée, densité,
     // rondeur des virages, décalage du 2e gribouillis, part du 1er coup visible pendant le geste
-    const st = {p: [.3, .2, .7, .9], dIn: 900, dHold: 80, dOut: 550, tex: 100, wB: 100, wS: 35, cut: 45, fps12: false,
-      bw: 12.5, zeta: 55, ang: 30, amp: 100, dens: 100, rnd: 60, lag: 15, pkS: 80, seed: 0};
+    const st = {p: [.3, .2, .7, .9], dIn: 400, dHold: 0, dOut: 550, tex: 100, wB: 100, wS: 35, cut: 75, fps12: false,
+      bw: 12.5, zeta: 55, ang: 30, amp: 100, dens: 100, rnd: 50, lag: 15, pkS: 80, seed: 0};
     const wp = mkWipe(cv, st), cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
     let busy = false, quietT = 0, blockWheel = false;
     const anim = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = now => { let p = cl((now - t0) / ms); if (st.fps12) { const s12 = 1000 / 12 / ms; p = p >= 1 ? 1 : Math.floor(p / s12) * s12; } fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
