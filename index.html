@@ -575,68 +575,179 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
   drawArrow();
   const aTick = () => { aI = (aI + 1) % 4; aSvg.forEach(([svg], j) => { svg.querySelector(".bs").innerHTML = aFrames[j][aI]; }); };
   if (!still) new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!aT) aT = setInterval(aTick, 120); } else { clearInterval(aT); aT = 0; } }).observe(arrow);
-  // transition accueil -> vidéos : au premier geste vers le bas (molette, glissé, flèche, clavier), de grands coups de
-  // pinceau horizontaux (alternés gauche/droite pour garder le regard au centre) recouvrent l'écran, la page saute
-  // directement sur les vidéos, puis les coups se retirent. Pas lié au scroll : l'animation se joue d'un bloc.
-  if (!still) {
-    const root = document.documentElement, after = document.querySelector(".after"), cv = document.querySelector(".wipe"), ctx = cv.getContext("2d");
-    root.classList.add("wipe-on");
-    // réglages choisis par Julien dans la page « Réglage transition »
-    const NP = 700;   // points par gribouillis
-    const st = {p: [.42, 0, .58, 1], dIn: 350, dHold: 80, dOut: 600, tex: 100, wA: 0, wF: 1, wB: 100, wS: 35, cut: 45, fps12: false}, slow = 1;   // ligne de Julien du 1/12, 17 h 32
+  // Moteur des coups de pinceau (partagé par le site et la page « Réglage transition »).
+  // Deux gribouillis en zigzag : le 1er part d'en haut à gauche et descend vers le bas à droite, le 2e part d'en haut
+  // à droite et descend vers le bas à gauche. Ils se croisent en X ; ensemble ils couvrent tout l'écran.
+  // Chaque aller ou retour est un coup de pinceau peint par-dessus le précédent (d'où le zigzag lisible).
+  function mkWipe(cv, st) {
+    const ctx = cv.getContext("2d"), cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
+    const BRND = k => { const x = Math.sin(k * 91.17 + 12.3) * 24634.6345; return x - Math.floor(x); };
     const bez = (x1, y1, x2, y2) => { const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
       const X = t => ((ax * t + bx) * t + cx) * t, Y = t => ((ay * t + by) * t + cy) * t, dX = t => (3 * ax * t + 2 * bx) * t + cx;
-      return x => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x; for (let i = 0; i < 8; i++) { const e = X(t) - x, d = dX(t); if (Math.abs(e) < 1e-5) break; if (Math.abs(d) < 1e-6) break; t -= e / d; }
+      return x => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x; for (let i = 0; i < 8; i++) { const e = X(t) - x, d = dX(t); if (Math.abs(e) < 1e-5 || Math.abs(d) < 1e-6) break; t -= e / d; }
         if (t < 0 || t > 1) { let a = 0, b = 1; t = x; for (let i = 0; i < 30; i++) { X(t) < x ? a = t : b = t; t = (a + b) / 2; } } return Y(t); }; };
-    const BRND = k => { const x = Math.sin(k * 91.17 + 12.3) * 24634.6345; return x - Math.floor(x); };
     const GS = [[58,80,200],[110,80,210],[170,85,190],[225,100,150],[245,140,100]];
-    const grad = (t, lt) => { const x = t * (GS.length - 1), i = Math.min(GS.length - 2, Math.floor(x)), f = x - i, a = GS[i], b = GS[i + 1]; return `rgb(${a.map((v, k) => Math.min(255, Math.round((v + (b[k] - v) * f) * lt))).join(",")})`; };
-    const cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
-    let bands = [], W = 0, H = 0, dpr = 1;
-    const build = () => { W = innerWidth; H = innerHeight; dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      const x = st.tex / 100 * 1.08, K = 2, D = Math.hypot(W, H), bh = D * .14, N = NP; bands = [];
-      // gribouillis 1 (« rouge ») : part d'en haut à gauche et descend vers le bas à droite ; gribouillis 2 (« vert ») :
-        // part d'en haut à droite et descend vers le bas à gauche. Chacun va et vient en zigzag en travers de sa direction.
-        for (let b = 0; b < K; b++) { const sd = 500 + b * 131, dir = b ? -1 : 1, S = [b ? 1.05 * W : -.05 * W, -.4 * H], E = [b ? .05 * W : .95 * W, 1.4 * H],
-          tx = E[0] - S[0], ty = E[1] - S[1], tl = Math.hypot(tx, ty), qx = -ty / tl, qy = tx / tl, A = D * .4, T = Math.max(6, Math.round(tl / (bh * .5))), yc = H / 2, pts = [], nrm = [];
-        for (let i = 0; i <= N; i++) { const u = i / N, sw = Math.sin(Math.PI * u * T + Math.PI / 2), zz = Math.sign(sw) * Math.pow(Math.abs(sw), .7), n1 = (BRND(sd + Math.floor(u * T + .5)) - .5) * .3, k = A * zz * (1 + n1) * dir;
-          pts.push([S[0] + tx * u + qx * k, S[1] + ty * u + qy * k]); }
-        for (let i = 0; i <= N; i++) { const a = pts[Math.max(0, i - 1)], c = pts[Math.min(N, i + 1)], dx = c[0] - a[0], dy = c[1] - a[1], dl = Math.hypot(dx, dy) || 1; nrm.push([-dy / dl, dx / dl]); }
-        const L = 34, lanes = [];
-        for (let l = 0; l < L; l++) { const e = Math.abs((l + .5) / L * 2 - 1), off = ((l + .5) / L - .5) * bh, hw = bh / L * (.95 + BRND(sd + l * 7) * .35), r = BRND(sd + l * 17);
-          const lt = r < .18 * x ? 1 - .28 * x + BRND(sd + l * 19) * .1 * x : r > 1 - .14 * x ? 1 + .14 * x : 1 - .1 * x + BRND(sd + l * 23) * .16 * x;
-          lanes.push({off, hw, s0: .005 + BRND(sd + l * 3) * .02, s1: .995 - e * e * .03 - BRND(sd + l * 5) * .04, tl: .004 + Math.pow(BRND(sd + l * 59), 2) * .05, tw: BRND(sd + l * 61) < .4 ? .05 + BRND(sd + l * 67) * .2 : .45 + BRND(sd + l * 67) * .55, wl: .002 + BRND(sd + l * 71) * .02, lt, col: grad(cl((yc + off) / H + (BRND(sd + l * 11) - .5) * .1), lt), wob: BRND(sd + l * 13) * 6, jz: BRND(sd + l * 37) - .5, ph: BRND(sd + l * 29) * 6.28, fq: .7 + BRND(sd + l * 31) * .8}); }
-        // cassures (comme le coup de crayon de « Un projet vidéo en tête ? ») : chaque poil est coupé en petits coups
-        // de longueurs variées, légèrement décalés de côté, effilés aux deux bouts, avec chevauchements et petits trous
-        const c = st.cut / 100;
-        lanes.forEach((ln, l) => { ln.pal = Array.from({length: 25}, (_, q) => grad(q / 24, ln.lt)); ln.segs = []; if (!c) { ln.segs.push({i0: 0, i1: N, o0: 0, o1: 0, ws: 1}); return; }
-          let i = Math.floor(BRND(sd + l * 5 + 7) * 4) - 3 - N, k = 0;
-          while (i < 2 * N) { k++; const r = BRND(sd * 3 + l * 977 + k * 13), len = 3 + Math.floor(r * r * N * Math.pow(1.05 - c, 1.6)), e = i + len;
-            const o0 = (BRND(sd + l * 53 + k * 11) - .5) * ln.hw * 1.6 * c, o1 = o0 + (BRND(sd + l * 71 + k * 17) - .5) * ln.hw * c;
-            ln.segs.push({i0: i, i1: e, cj: (BRND(sd + l * 83 + k) - .5) * .08, o0, o1, ws: .75 + BRND(sd + l * 19 + k * 3) * .6 * c + .25 * (1 - c)});
-            i = e + (BRND(sd + l * 41 + k) < .35 ? -1 : 1 + Math.floor(BRND(sd + l * 43 + k) * 2.5 * c)); } });
-        bands.push({pts, nrm, lanes, yc, bh, pk: .45 + BRND(sd + 9) * 1.1, d: b * .35, ph: BRND(sd + 2) * 6.28, v1: .7 + BRND(sd + 4) * .6, v2: .7 + BRND(sd + 6) * .6, wy: st.wA / 100 * H / K * .6}); } };
-    let tnow = 0, t0play = 0;   // temps écoulé (s) : fait avancer les ondulations si le wiggle est animé
-    let ease = bez(...st.p);
-    const paint = (cover, uncover, hf = 0) => { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); const N = NP;
-      tnow = (performance.now() - t0play) / 1000 / slow; if (st.fps12) tnow = Math.floor(tnow * 12) / 12; const sp = st.wS / 100 * 22;
-      for (const b of bands) { const head = Math.max(hf * b.pk, ease(cl((cover - b.d * .45) / .55))), tail = ease(cl((uncover - b.d * .45) / .55)); if (head <= tail) continue;
-        // fond de peinture sous les poils : bouche les trous laissés par les cassures (début du coup bien rempli)
-        { const a0 = Math.max(0, Math.floor((tail * 1.05 - .02) * N)), z0 = Math.min(N, Math.ceil((.005 + .97 * Math.min(head, 1.05)) * N)), hb = b.bh * .44;
-          for (let c0 = a0; c0 < z0; c0 += 24) { const c1 = Math.min(z0, c0 + 25), Lb = [], Rb = [];
-            for (let i = c0; i <= c1; i++) { const p0 = b.pts[i], n = b.nrm[i], hw = hb * Math.pow(cl(Math.min(i - a0, z0 - i) / 8), .5); Lb.push([p0[0] + n[0] * hw, p0[1] + n[1] * hw]); Rb.unshift([p0[0] - n[0] * hw, p0[1] - n[1] * hw]); }
-            const al = Lb.concat(Rb); ctx.beginPath(); ctx.moveTo(al[0][0], al[0][1]); for (let m = 1; m < al.length; m++) ctx.lineTo(al[m][0], al[m][1]); ctx.closePath(); ctx.fillStyle = grad(cl(b.pts[Math.round((c0 + c1) / 2)][1] / H), .9); ctx.fill(); } }
-        for (const ln of b.lanes) { const a = Math.max(ln.s0, tail * 1.05 - .02), z = Math.min(ln.s1, ln.s0 + (ln.s1 - ln.s0) * Math.min(head, 1.2) * 1.02 + ln.jz * .03 * Math.min(1, head * 5) * (1 - Math.min(1, head))); if (z <= a) continue;
-          const A = Math.floor(a * N), Z = Math.min(N, Math.ceil(z * N)), cc = st.cut / 100, fl = ln.segs.length > 1 ? ((tnow * sp * 6 * N / 90 * (.85 + ln.fq * .2)) % N + N) % N : 0;
-          for (const sg of ln.segs) { const g0 = sg.i0 + fl, g1 = sg.i1 + fl, i0 = Math.max(A, Math.ceil(g0)), i1 = Math.min(Z, Math.floor(g1)); if (i1 - i0 < 1) continue; const Lp = [], Rp = [];
-          for (let i = i0; i <= i1; i++) { const ts = (i - g0) / Math.max(1, g1 - g0), segT = cc ? Math.pow(Math.max(.02, Math.sin(Math.PI * ts)), .55 * cc) : 1; const t = (i / N - ln.s0) / (ln.s1 - ln.s0), tip = Math.pow(cl(Math.min(t / .004, (1 - t) / ln.tl)), .6), win = Math.pow(cl(Math.min((i / N - a) / .004, (z - i / N) / ln.wl)), .5);
-            const w = ln.hw * sg.ws * segT * (1 + .6 * cc) * (ln.tw + (1 - ln.tw) * tip) * (ln.tw * .5 + (1 - ln.tw * .5) * win) * (1 + .12 * Math.sin(i * .45 + ln.wob)), p0 = b.pts[i], s = i / N * st.wF * 2 * Math.PI, p = [p0[0], p0[1] + b.wy * (.65 * Math.sin(s + b.ph) + .35 * Math.sin(s * 2.3 + b.ph * 1.7) + 0)], n = b.nrm[i], o = ln.off + sg.o0 + (sg.o1 - sg.o0) * ts + st.wB / 100 * ln.hw * 3 * Math.sin(i / N * st.wF * ln.fq * 2 * Math.PI + ln.ph);
-            Lp.push([p[0] + n[0] * (o + w), p[1] + n[1] * (o + w)]); Rp.unshift([p[0] + n[0] * (o - w), p[1] + n[1] * (o - w)]); }
-          const all = Lp.concat(Rp); ctx.beginPath(); ctx.moveTo(all[0][0], all[0][1]); for (let m = 1; m < all.length; m++) ctx.lineTo(all[m][0], all[m][1]); ctx.closePath(); const ym = b.pts[Math.max(0, Math.min(N, Math.round((i0 + i1) / 2)))][1] / H + (sg.cj || 0); ctx.fillStyle = ln.pal[Math.round(cl(ym) * 24)]; ctx.fill(); } } } };
+    const rgb = (t, lt) => { const x = cl(t) * (GS.length - 1), i = Math.min(GS.length - 2, Math.floor(x)), f = x - i, a = GS[i], b = GS[i + 1]; return `rgb(${a.map((v, k) => Math.max(0, Math.min(255, Math.round((v + (b[k] - v) * f) * lt)))).join(",")})`; };
+    const M = 40, SUB = 4, LN = 24, SV = [.86, .93, 1, 1.07, 1.14];
+    let W = 0, H = 0, dpr = 1, sc = [], order = [], t0 = 0, ease = bez(...st.p), pxi = 10;
+    const build = (w, h) => {
+      W = w; H = h; dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ease = bez(...st.p); t0 = performance.now();
+      const D = Math.hypot(W, H), bw = D * st.bw / 100, x = st.tex / 100 * 1.08, c = st.cut / 100;
+      // angle des coups de pinceau : proche de st.zeta (« \\ » pour le 1er gribouillis, miroir pour le 2e), avec au moins
+      // st.ang degrés d'écart avec leur direction d'avancée (la diagonale de l'écran), sinon il n'y a plus de zigzag
+      const amin = Math.max(15, Math.min(85, st.ang)), dg = Math.atan2(H, W) * 180 / Math.PI;
+      let al = st.zeta - dg; if (Math.abs(al) < amin) al = dg > st.zeta - 8 ? -amin : amin;
+      const a = al * Math.PI / 180, sa = Math.sin(a), ca = Math.cos(a), asa = Math.abs(sa);
+      // demi-largeur de bande nécessaire pour que les deux gribouillis croisés couvrent les milieux des bords
+      const hp = Math.max(bw * .3, W * H / (2 * D) * st.amp / 100 - bw * .22);
+      sc = []; let plen = 0, pn = 0;
+      for (let b = 0; b < 2; b++) {
+        const sd = 500 + b * 131 + st.seed * 977, sg = b ? -1 : 1, O = [b ? W : 0, 0], P = [sg * W / D, H / D], Nn = [-sg * H / D, W / D];
+        const Z = [ca * P[0] + sa * Nn[0], ca * P[1] + sa * Nn[1]];
+        // plage du parcours : chaque point de l'écran est confié au gribouillis dont il est le plus proche, qui doit le balayer
+        let lo = 1e9, hi = -1e9; const lim = hp + bw * .5;
+        for (let gy = 0; gy <= 30; gy++) for (let gx = 0; gx <= 30; gx++) { const X = gx / 30 * W, Y = gy / 30 * H, px = X - O[0], py = Y - O[1], u = px * P[0] + py * P[1], v = px * Nn[0] + py * Nn[1], vo = b ? -X * H / D + Y * W / D : (X - W) * H / D + Y * W / D;
+          if (Math.abs(v) > lim || Math.abs(v) > Math.abs(vo) + bw * .35) continue; const u0 = u - v * ca / sa; if (u0 < lo) lo = u0; if (u0 > hi) hi = u0; }
+        lo -= bw * .55; hi += bw * .55;
+        const dl = st.dens / 100 * bw / (2 * asa), n = Math.max(3, Math.ceil((hi - lo) / dl)), dd = (hi - lo) / n;
+        // points de virage : alternativement d'un côté puis de l'autre de la bande
+        const T = [];
+        for (let k = 0; k <= n; k++) { const s = k % 2 ? 1 : -1, u = lo + k * dd + (k && k < n ? (BRND(sd + k * 7) - .5) * .3 * dd : 0), hl = hp / asa * (1 + BRND(sd + k * 11) * .14);
+          T.push([O[0] + u * P[0] + s * hl * Z[0], O[1] + u * P[1] + s * hl * Z[1]]); }
+        // tracé : courbe lisse entre les virages ; le pinceau ralentit un peu dans les virages, comme une main.
+        // Les points sont 4 fois plus serrés que les pas de temps pour que les virages restent bien ronds.
+        const pts = [], FINE = 160;
+        for (let k = 0; k < n; k++) { const A = T[k], B = T[k + 1], len = Math.hypot(B[0] - A[0], B[1] - A[1]), R = st.rnd / 100 * bw, tau = Math.min(len * .6, Math.sqrt(R * 6 * len * asa));
+          const m = [P[0] * tau, P[1] * tau], f = [], acc = [0];
+          for (let j = 0; j <= FINE; j++) { const s = j / FINE, s2 = s * s, s3 = s2 * s, h0 = 2 * s3 - 3 * s2 + 1, h1 = s3 - 2 * s2 + s, h2 = -2 * s3 + 3 * s2, h3 = s3 - s2;
+            f.push([h0 * A[0] + (h1 + h3) * m[0] + h2 * B[0], h0 * A[1] + (h1 + h3) * m[1] + h2 * B[1]]); if (j) acc.push(acc[j - 1] + Math.hypot(f[j][0] - f[j - 1][0], f[j][1] - f[j - 1][1])); }
+          const tot = acc[FINE], MS = M * SUB; let j = 0; plen += tot;
+          for (let q = k ? 1 : 0; q <= MS; q++) { const g = q / MS; while (j < FINE && .45 * (j + 1) / FINE + .55 * acc[j + 1] / tot <= g) j++;
+            const g0 = .45 * j / FINE + .55 * acc[j] / tot, g1 = j < FINE ? .45 * (j + 1) / FINE + .55 * acc[j + 1] / tot : g0 + 1, fr = j < FINE ? cl((g - g0) / (g1 - g0)) : 0, p0 = f[j], p1 = f[Math.min(FINE, j + 1)];
+            pts.push([p0[0] + (p1[0] - p0[0]) * fr, p0[1] + (p1[1] - p0[1]) * fr]); } }
+        const NP = pts.length - 1, N = NP / SUB, nrm = [], stp = []; pn += N;
+        for (let i = 0; i <= NP; i++) { const p = pts[Math.max(0, i - 1)], q = pts[Math.min(NP, i + 1)], dx = q[0] - p[0], dy = q[1] - p[1], dl2 = Math.hypot(dx, dy) || 1; nrm.push([-dy / dl2, dx / dl2]); }
+        // courbure (pour que les poils à l'intérieur d'un virage serré s'effacent au lieu de faire une spirale)
+        const kv = pts.map((_, i) => { const a = pts[Math.max(0, i - 2)], b2 = pts[i], c2 = pts[Math.min(NP, i + 2)], x1 = b2[0] - a[0], y1 = b2[1] - a[1], x2 = c2[0] - b2[0], y2 = c2[1] - b2[1], l1 = Math.hypot(x1, y1), l2 = Math.hypot(x2, y2), l3 = Math.hypot(c2[0] - a[0], c2[1] - a[1]);
+          return l1 && l2 && l3 ? 2 * (x1 * y2 - y1 * x2) / (l1 * l2 * l3) : 0; });
+        // pas de dessin : fin dans les virages, large dans les lignes droites
+        for (let i = 0; i < N; i++) { const m0 = nrm[i * SUB], m1 = nrm[Math.min(NP, i * SUB + SUB)], tr = Math.acos(Math.max(-1, Math.min(1, m0[0] * m1[0] + m0[1] * m1[1]))); stp.push(tr > .25 ? .25 : tr > .1 ? .5 : tr > .035 ? 1 : 2); }
+        // partie du tracé qui passe à l'écran : l'animation commence là où le pinceau entre et s'arrête quand il est sorti
+        const mg = bw * .6, vis = q => q[0] > -mg && q[0] < W + mg && q[1] > -mg && q[1] < H + mg; let iv = 0, ov = NP; while (iv < NP && !vis(pts[iv])) iv++; while (ov > 0 && !vis(pts[ov])) ov--;
+        const hs = Math.max(0, iv / SUB - .05 * M), he = Math.min(N, ov / SUB + .25 * M);
+        // horloge du pinceau : il file 3 fois plus vite quand il passe hors de l'écran (pas de temps mort)
+        const cw = new Float64Array(NP + 1), m2 = -bw * .1; for (let i = 1; i <= NP; i++) { const q = pts[i]; cw[i] = cw[i - 1] + (q[0] > -m2 && q[0] < W + m2 && q[1] > -m2 && q[1] < H + m2 ? 1 : .25); }
+        // poils : chacun a sa couleur, sa longueur, sa pointe, et il est découpé en petits coups (cassures)
+        const lanes = [], lb = b ? 1.04 : .96;
+        for (let l = 0; l < LN; l++) { const e = Math.abs((l + .5) / LN * 2 - 1), off = ((l + .5) / LN - .5) * bw, hw = bw / LN * (.95 + BRND(sd + l * 7) * .35), r = BRND(sd + l * 17);
+          const lt = (r < .18 * x ? 1 - .28 * x + BRND(sd + l * 19) * .1 * x : r > 1 - .14 * x ? 1 + .14 * x : 1 - .1 * x + BRND(sd + l * 23) * .16 * x) * lb;
+          const ln = {off, hw, lt, s0: (.01 + BRND(sd + l * 3) * .05) * M, s1: N - (e * e * .1 + BRND(sd + l * 5) * .12) * M, tl: (.02 + Math.pow(BRND(sd + l * 59), 2) * .5) * M, tw: BRND(sd + l * 61) < .4 ? .05 + BRND(sd + l * 67) * .2 : .45 + BRND(sd + l * 67) * .55,
+            wl: (.03 + BRND(sd + l * 71) * .3) * M, jz: (BRND(sd + l * 37) - .5) * M * .22, jt: (BRND(sd + l * 39) - .5) * M * .3, wob: BRND(sd + l * 13) * 6, wa: 3 * (1 - .75 * e * e), ph: BRND(sd + l * 29) * 6.28, fq: .7 + BRND(sd + l * 31) * .8, segs: []};
+          ln.gs = [0]; ln.ge = [0]; for (let k = 1; k < n; k++) { const r1 = BRND(sd + l * 101 + k * 7), r2 = BRND(sd + l * 103 + k * 11); ln.gs.push(r1 < .45 ? 0 : (.02 + BRND(sd + l * 107 + k) * .12) * M); ln.ge.push(r2 < .45 ? 0 : (.02 + BRND(sd + l * 109 + k) * .12) * M); }
+          ln.te = .02 + BRND(sd + l * 113) * .09;
+          ln.pal = SV.map(v => Array.from({length: 33}, (_, q) => rgb(q / 32, ln.lt * (1 + (v - 1) * (.4 + .6 * x)))));   // couleur selon la hauteur à l'écran
+          if (!c) ln.segs.push({i0: -N, i1: 2 * N, o0: 0, o1: 0, ws: 1, cj: 0});
+          else { let i = Math.floor(BRND(sd + l * 5 + 7) * 4) - 3 - N, k = 0;
+            while (i < 2 * N) { k++; const r2 = BRND(sd * 3 + l * 977 + k * 13), len = 2 + Math.floor(r2 * r2 * M * .9 * Math.pow(1.05 - c, 1.6)), e2 = i + len;
+              const o0 = (BRND(sd + l * 53 + k * 11) - .5) * hw * 1.6 * c, o1 = o0 + (BRND(sd + l * 71 + k * 17) - .5) * hw * c;
+              ln.segs.push({i0: i, i1: e2, cj: (BRND(sd + l * 83 + k) - .5) * .08, o0, o1, ws: .75 + BRND(sd + l * 19 + k * 3) * .6 * c + .25 * (1 - c)});
+              i = e2 + (BRND(sd + l * 41 + k) < .35 ? -1 : 1 + Math.floor(BRND(sd + l * 43 + k) * 2.5 * c)); } }
+          lanes.push(ln); }
+        // une nuance par coup (aller ou retour), pour qu'on distingue chaque passage du pinceau
+        const cv2 = []; for (let k = 0; k < n; k++) cv2.push(k ? (cv2[k - 1] + 1 + Math.floor(BRND(sd + k * 3) * 3)) % SV.length : Math.floor(BRND(sd) * SV.length));
+        const gr = SV.map(v => { const g = ctx.createLinearGradient(0, 0, 0, H); GS.forEach((s, q) => g.addColorStop(q / (GS.length - 1), rgb(q / (GS.length - 1), .88 * lb * (1 + (v - 1) * (.4 + .6 * x))))); return g; });
+        const cr = document.createElement("canvas"); cr.width = cv.width; cr.height = cv.height;
+        sc.push({cr, cx: cr.getContext("2d"), cd: 0, dirty: true, pts, nrm, kv, stp, N, NP, n, lanes, cv2, gr, bw, hs, he, cw, s: b * st.lag / 100, pk: (st.pkS / 100) * M * (.8 + BRND(sd + 9) * .4)}); }
+      pxi = plen / Math.max(1, pn);
+      // ordre de peinture : le coup tracé le plus tard passe au-dessus
+      // ordre de peinture : morceaux centrés sur chaque virage (du milieu d'un coup au milieu du suivant), chaque coup
+      // par-dessus le précédent ; le 2e gribouillis (parti plus tard) passe au-dessus du 1er
+      order = []; sc.forEach((S, b) => { for (let k = 0; k <= S.n; k++) order.push([0, b, k]); });
+    };
+    // position, normale et courbure du tracé à un instant f (fractionnaire) ; résultat dans AX, AY, ANX, ANY, AK
+    let AX = 0, AY = 0, ANX = 0, ANY = 0, AK = 0;
+    const at = (S, f) => { const g = f * SUB, i = g <= 0 ? 0 : g >= S.NP - 1 ? S.NP - 1 : Math.floor(g), r = g - i, p = S.pts[i], q = S.pts[i + 1], m = S.nrm[i], o = S.nrm[i + 1];
+      AX = p[0] + (q[0] - p[0]) * r; AY = p[1] + (q[1] - p[1]) * r; ANX = m[0] + (o[0] - m[0]) * r; ANY = m[1] + (o[1] - m[1]) * r; AK = S.kv[i] + (S.kv[i + 1] - S.kv[i]) * r; };
+    const stepF = (S, f, e) => { const s = S.stp[f <= 0 ? 0 : f >= S.N - 1 ? S.N - 1 : Math.floor(f)]; return Math.min(e, (Math.floor(f / s + 1e-6) + 1) * s); };
+    // fraction de temps -> position sur le tracé (entre a et z), selon l'horloge du pinceau
+    const ti = (S, a, z, e) => { if (e <= 0) return a; if (e >= 1) return z; const ca = S.cw[Math.round(a * SUB)], c = ca + (S.cw[Math.round(z * SUB)] - ca) * e; let lo = 0, hi = S.NP; while (lo < hi) { const m = (lo + hi) >> 1; S.cw[m] < c ? lo = m + 1 : hi = m; }
+      const c0 = lo ? S.cw[lo - 1] : 0, c1 = S.cw[lo]; return (lo - 1 + (c1 > c0 ? (c - c0) / (c1 - c0) : 1)) / SUB; };
+    const pw = (v, e) => v >= 1 ? 1 : v <= 0 ? 0 : Math.pow(v, e);
+    const BL = new Float64Array(8192), BR = new Float64Array(8192); let bn = 0;
+    const put = (x, y, nx, ny, a, b) => { if (bn < 8190) { BL[bn] = x + nx * a; BL[bn + 1] = y + ny * a; BR[bn] = x + nx * b; BR[bn + 1] = y + ny * b; bn += 2; } };
+    let g = ctx;   // contexte où l'on peint (l'écran, ou la réserve des coups déjà terminés)
+    const fillPoly = style => { if (bn < 4) return; g.beginPath(); g.moveTo(BL[0], BL[1]); for (let q = 2; q < bn; q += 2) g.lineTo(BL[q], BL[q + 1]); for (let q = bn - 2; q >= 0; q -= 2) g.lineTo(BR[q], BR[q + 1]); g.closePath(); g.fillStyle = style; g.fill(); };
+    // cover : 0 → 1 (l'écran se couvre), uncover : 0 → 1 (les coups se retirent), pv : 0 → 1 (aperçu pendant le geste)
+    // dessine le morceau k du gribouillis S (du milieu d'un coup au milieu du suivant, virage k au centre)
+    const drawChunk = (S, k, uncover, cc, fls, wB, ws0) => { const ap = k * M, c0 = Math.max(0, ap - M / 2), c1 = Math.min(S.N, ap + M / 2); if (c0 >= S.hI || c1 <= S.tI) return;
+        // fond de peinture : bouche les trous entre les poils, en dégradé vertical
+        { const f0 = Math.max(c0, S.tI, 0), f1 = Math.min(c1 + .5, S.hI, S.N), hb = S.bw * .46; if (f1 > f0) { bn = 0;
+          for (let f = f0; ; f = stepF(S, f, f1)) { at(S, f); const w = hb * pw(Math.min(f / (M * .15), (S.hI - f) / (M * .12), S.tI <= 0 ? 9 : (f - S.tI) / (M * .12)), .5); put(AX, AY, ANX, ANY, w, -w); if (f >= f1) break; }
+          fillPoly(S.gr[2]); } }
+        const turn = k > 0 && k < S.n;
+        for (const ln of S.lanes) { const A = Math.max(ln.s0, S.tI + ln.jt * Math.min(1, uncover * 6)), Z = Math.min(ln.s1, S.hI + ln.jz * Math.min(1, S.hI / M)); if (Z <= A) continue;
+          const a0 = Math.max(A, c0), z0 = Math.min(Z, c1); if (z0 <= a0) continue;
+          // dans le virage, certains poils se soulèvent un instant : petites coupures aux fins variées
+          const ge = turn ? ln.ge[k] : 0, gs = turn ? ln.gs[k] : 0, two = ge || gs, sg0 = ln.segs, ns = sg0.length;
+          const fl = ns > 1 ? ((fls * (.85 + ln.fq * .2)) % S.N + S.N) % S.N : 0, wob = wB * ln.hw * ln.wa, wf = .7 * ln.fq * Math.PI / M;
+          for (let part = 0; part < (two ? 2 : 1); part++) { const ra = two && part ? Math.max(a0, ap + gs) : a0, rz = two && !part ? Math.min(z0, ap - ge) : z0, ta = two && part, tz = two && !part; if (rz <= ra) continue;
+            // premier petit coup concerné (recherche dichotomique : les coups sont rangés le long du tracé)
+            let lo = 0, hi = ns - 1; while (lo < hi) { const md = (lo + hi) >> 1; sg0[md].i1 + fl <= ra ? lo = md + 1 : hi = md; }
+            for (let si = lo; si < ns; si++) { const sg = sg0[si], g0 = sg.i0 + fl; if (g0 >= rz) break; const g1 = sg.i1 + fl, p0 = Math.max(ra, g0), p1 = Math.min(rz, g1); if (p1 - p0 < .05) continue; bn = 0;
+              const gl = Math.max(1, g1 - g0), base = ln.hw * sg.ws * ws0;
+              for (let f = p0; ; f = stepF(S, f, p1)) { const ts = (f - g0) / gl, segT = cc ? pw(Math.max(.02, Math.sin(Math.PI * ts)), .55 * cc) : 1,
+                  tip = pw(Math.min((f - ln.s0) / (M * .03), (ln.s1 - f) / ln.tl), .6), win = pw(Math.min((f - A) / (M * .03), (Z - f) / ln.wl), .5), tk = ta || tz ? pw(Math.min(ta ? (f - ra) / (M * .035) : 9, tz ? (rz - f) / (M * ln.te) : 9), .6) : 1;
+                at(S, f); const o = ln.off + sg.o0 + (sg.o1 - sg.o0) * ts + wob * Math.sin(f * wf + ln.ph), rr = 1 - o * AK,
+                  w = base * segT * (ln.tw + (1 - ln.tw) * tip * tk) * (ln.tw * .5 + (1 - ln.tw * .5) * win) * (1 + .12 * Math.sin(f * .45 + ln.wob)) * (rr >= .42 ? 1 : cl((rr - .12) / .3));
+                put(AX, AY, ANX, ANY, o + w, o - w); if (f >= p1) break; }
+              const fm = Math.max(0, Math.min(S.N, (g0 + g1) / 2)); at(S, fm); fillPoly(ln.pal[S.cv2[Math.min(S.n - 1, Math.floor(fm / M))]][Math.round(cl(AY / H + sg.cj) * 32)]); } } } };
+    // gomme du retrait : efface le long du tracé de a à z (le front, en z, est effrangé par les poils)
+    const erase = (S, a, z) => { if (z <= a) return; const hb = S.bw * .64, T = M * .12;
+      bn = 0; for (let f = a; ; f = stepF(S, f, z)) { at(S, f); const w = hb * pw((z - f) / T, .5); put(AX, AY, ANX, ANY, w, -w); if (f >= z) break; } fillPoly("#000");
+      for (let l = 0; l < S.lanes.length; l += 2) { const ln = S.lanes[l], lz = Math.min(S.N, z + M * .14 + ln.jt * .5), la = Math.max(0, a + M * .14 + ln.jt * .5 - T), w0 = ln.hw * 2.6; if (lz <= la) continue;
+        bn = 0; for (let f = la; ; f = stepF(S, f, lz)) { at(S, f); const w = w0 * pw((lz - f) / (M * .05), .6); put(AX, AY, ANX, ANY, ln.off + w, ln.off - w); if (f >= lz) break; } fillPoly("#000"); } };
+    let rev = -1;   // avancement du retrait déjà gommé (-1 : pas en cours)
+    // cover : 0 → 1 (l'écran se couvre), uncover : 0 → 1 (les coups se retirent), pv : 0 → 1 (aperçu pendant le geste)
+    const paint = (cover, uncover, pv = 0) => {
+      let tn = (performance.now() - t0) / 1000; if (st.fps12) tn = Math.floor(tn * 12) / 12;
+      const cc = st.cut / 100, fls = st.wS / 100 * 210 / pxi * tn, wB = st.wB / 100, ws0 = 1 + .6 * cc;
+      // retrait : on garde l'image de l'écran couvert et on la gomme petit à petit en suivant les mêmes zigzags (très léger à calculer)
+      if (uncover > 0 && rev >= 0 && uncover >= rev) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalCompositeOperation = "destination-out"; g = ctx;
+        for (const S of sc) { const e = ease(cl((uncover - S.s) / (1 - S.s))), t1 = e >= 1 ? S.N + M : ti(S, Math.max(0, S.hs - .2 * M), Math.min(S.N, S.he + .2 * M), e);
+          if (t1 > S.eT) { erase(S, Math.max(0, S.eT - M * .14), Math.min(S.N, t1)); S.eT = t1; } }
+        ctx.globalCompositeOperation = "source-over"; rev = uncover; return; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      const cov = uncover > 0 ? 1 : cover;
+      for (const S of sc) { const h0 = Math.min(S.he, S.hs + pv * S.pk); S.hI = ti(S, h0, S.he, ease(cl((cov - S.s) / (1 - S.s)))); S.tI = Math.max(0, S.hs - .1 * M); }
+      for (const S of sc) {
+        // pendant que l'écran se couvre, les coups terminés sont mis en réserve une fois pour toutes : on ne redessine que ceux en cours
+        if (S.dirty || (S.cd && (S.cd - 1) * M + M / 2 + .45 * M > S.hI)) { S.cx.setTransform(1, 0, 0, 1, 0, 0); S.cx.clearRect(0, 0, cv.width, cv.height); S.cd = 0; S.dirty = false; }
+        if (S.cd <= S.n && S.cd * M + M / 2 + .45 * M <= S.hI) { g = S.cx; g.setTransform(dpr, 0, 0, dpr, 0, 0); while (S.cd <= S.n && S.cd * M + M / 2 + .45 * M <= S.hI) drawChunk(S, S.cd++, 0, cc, fls, wB, ws0); g = ctx; }
+        if (S.cd) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(S.cr, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+        for (let k = S.cd; k <= S.n; k++) drawChunk(S, k, 0, cc, fls, wB, ws0); }
+      rev = -1;
+      // premier instant du retrait (ou retour en arrière dans la page de réglage) : on repart de l'écran couvert, puis on gomme
+      if (uncover > 0) { sc.forEach(S => { S.eT = Math.max(0, S.hs - .2 * M); }); rev = 0; paint(1, uncover); } };
+    return {build, paint, clear: () => ctx.clearRect(0, 0, W, H), setEase: () => { ease = bez(...st.p); }, get ease() { return ease; }, info: () => sc.map(S => ({n: S.n, N: S.N, bw: Math.round(S.bw)})), restart: () => { t0 = performance.now(); }};
+  }
+  // transition accueil -> vidéos : au premier geste vers le bas (molette, glissé, flèche, clavier), deux gribouillis au
+  // pinceau traversent l'écran en zigzag et se croisent en X (le 1er part d'en haut à gauche vers le bas à droite, le 2e
+  // d'en haut à droite vers le bas à gauche), la page saute directement sur les vidéos, puis les coups se retirent.
+  // Pas lié au scroll : l'animation se joue d'un bloc.
+  if (!still) {
+    const root = document.documentElement, after = document.querySelector(".after"), cv = document.querySelector(".wipe");
+    root.classList.add("wipe-on");
+    // réglages (page « Réglage transition ») : courbe de vitesse, durées (ms), texture, poils, particules, cassures,
+    // épaisseur du pinceau (% de la diagonale), angle des coups, écart minimal avec la direction d'avancée, densité,
+    // rondeur des virages, décalage du 2e gribouillis, part du 1er coup visible pendant le geste
+    const st = {p: [.3, .2, .7, .9], dIn: 900, dHold: 80, dOut: 550, tex: 100, wB: 100, wS: 35, cut: 45, fps12: false,
+      bw: 12.5, zeta: 55, ang: 30, amp: 100, dens: 100, rnd: 60, lag: 15, pkS: 80, seed: 0};
+    const wp = mkWipe(cv, st), cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
     let busy = false, quietT = 0, blockWheel = false;
     const anim = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = now => { let p = cl((now - t0) / ms); if (st.fps12) { const s12 = 1000 / 12 / ms; p = p >= 1 ? 1 : Math.floor(p / s12) * s12; } fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
-    // aperçu : pendant le geste, le début des coups de pinceau apparaît (jusqu'à PEEK), puis l'animation complète enchaîne
-    const PEEK = .3; let peek = 0, peekRaf = 0, built = false;
+    // aperçu : pendant le geste, le début des deux gribouillis apparaît (peek de 0 à 1), puis l'animation complète enchaîne
+    let peek = 0, peekRaf = 0, built = false;
+    const build = () => wp.build(innerWidth, innerHeight);
     // la page « descend » : l'accueil remonte un peu sous le doigt pendant le geste, puis continue pendant l'animation
     const pin = document.querySelector(".hero-pin"), lift = px => { pin.style.transform = px ? `translate3d(0,${(-px).toFixed(1)}px,0)` : ""; pin.style.setProperty("--lf", (px || 0).toFixed(1) + "px"); root.classList.toggle("lifting", px > 0); };
     // petit retour haptique : vibrate() sur Android ; sur iPhone (iOS 18+), cliquer un interrupteur caché déclenche une vibration légère
@@ -644,30 +755,31 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       l.appendChild(i); l.style.cssText = "position:fixed;left:-99px;top:0;opacity:0;pointer-events:none"; l.setAttribute("aria-hidden", "true"); document.body.appendChild(l);
       return () => { try { if (navigator.vibrate) navigator.vibrate(12); else l.click(); } catch (e) {} }; })();
     let hapted = false, hapPend = false;   // iPhone : la vibration ne passe qu'au lâcher du doigt (geste « utilisateur »)
-    const showPeek = v => { if (busy) return; if (!built) { build(); built = true; t0play = performance.now(); } peek = v; cv.style.display = v > 0 ? "block" : ""; paint(0, 0, v); lift(v / PEEK * innerHeight * .09); };
+    const showPeek = v => { if (busy) return; if (!built) { build(); built = true; } peek = v; cv.style.display = v > 0 ? "block" : ""; wp.paint(0, 0, v); lift(v * innerHeight * .09); };
     const dropPeek = () => { if (busy || peek <= 0) return; cancelAnimationFrame(peekRaf); const v0 = peek, t0 = performance.now();
       const f = now => { if (busy) return; const k = cl((now - t0) / 220); showPeek(v0 * (1 - k)); if (k < 1) peekRaf = requestAnimationFrame(f); else built = false; }; peekRaf = requestAnimationFrame(f); };
     const go = async () => {
       if (busy) return; busy = true; blockWheel = true; cancelAnimationFrame(peekRaf);
-      if (!built) { build(); t0play = performance.now(); } built = false; cv.style.display = "block";
-      const c0 = peek; peek = 0; const l0 = c0 / PEEK * innerHeight * .09; if (!hapted) hapt(); hapted = false;
-      await anim(st.dIn, p => { paint(p, 0, c0); lift(l0 + (innerHeight * .22 - l0) * ease(p)); });
+      if (!built) build(); built = false; cv.style.display = "block";
+      // le geste a déjà fait apparaître le début : l'animation repart de là, sans à-coup
+      const c0 = peek; peek = 0; const l0 = c0 * innerHeight * .09; if (!hapted) hapt(); hapted = false;
+      await anim(st.dIn, p => { wp.paint(p, 0, c0); lift(l0 + (innerHeight * .22 - l0) * wp.ease(p)); });
       root.style.scrollBehavior = "auto"; scrollTo(0, after.offsetTop); root.style.scrollBehavior = ""; lift(0);
       await new Promise(r => setTimeout(r, st.dHold));
-      await anim(st.dOut, p => paint(1, p));
-      ctx.clearRect(0, 0, W, H); cv.style.display = ""; busy = false;
+      await anim(st.dOut, p => wp.paint(1, p));
+      wp.clear(); cv.style.display = ""; busy = false;
     };
     const onHeroZone = () => scrollY < after.offsetTop - 4;
-    // molette / trackpad : on cumule le défilement ; le début apparaît, et à 110 px l'animation part. Si on s'arrête avant, ça se retire.
+    // molette / trackpad : on cumule le défilement ; le début apparaît, et à 300 px l'animation part. Si on s'arrête avant, ça se retire.
     let acc = 0, accT = 0;
     addEventListener("wheel", e => {
       if (blockWheel) { e.preventDefault(); clearTimeout(quietT); quietT = setTimeout(() => { if (!busy) blockWheel = false; else quietT = setTimeout(() => blockWheel = busy, 200); }, 160); return; }
       if (!onHeroZone() || e.ctrlKey) return;
       if (e.deltaY > 0) { e.preventDefault(); acc += e.deltaY * (e.deltaMode === 1 ? 32 : 1); clearTimeout(accT);
         if (acc > 300) { acc = 0; go(); clearTimeout(quietT); quietT = setTimeout(function q() { if (busy) quietT = setTimeout(q, 160); else blockWheel = false; }, 160); }
-        else { showPeek(PEEK * acc / 300); accT = setTimeout(() => { acc = 0; dropPeek(); }, 260); } }
+        else { showPeek(acc / 300); accT = setTimeout(() => { acc = 0; dropPeek(); }, 260); } }
     }, {passive: false});
-    // téléphone : en glissant vers le haut, le début apparaît sous le doigt ; au-delà de 75 px l'animation complète part,
+    // téléphone : en glissant vers le haut, le début apparaît sous le doigt ; au-delà de 200 px l'animation complète part,
     // si on lâche avant, ça se retire
     let ty = null;
     addEventListener("touchstart", e => { ty = e.touches[0].clientY; }, {passive: true});
@@ -675,13 +787,13 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       if (busy) { e.preventDefault(); return; }
       if (ty === null || !onHeroZone()) return;
       const dy = ty - e.touches[0].clientY;
-      if (dy > 0) { e.preventDefault(); showPeek(PEEK * Math.min(1, dy / 200)); }
+      if (dy > 0) { e.preventDefault(); showPeek(Math.min(1, dy / 200)); }
       if (dy > 200) { ty = null; hapPend = true; hapted = true; go(); }
     }, {passive: false});
     addEventListener("touchend", () => { ty = null; if (hapPend) { hapPend = false; hapt(); } dropPeek(); }, {passive: true});
     addEventListener("keydown", e => { if (["ArrowDown", "PageDown", " "].includes(e.key) && onHeroZone() && !e.target.closest("input,textarea")) { e.preventDefault(); go(); } });
     document.querySelector(".h-arrow").addEventListener("click", e => { e.preventDefault(); go(); });
-    addEventListener("resize", () => { if (!busy) build(); });
+    addEventListener("resize", () => { if (!busy && built) build(); });
   }
   // défilement plus fluide à la molette (ordinateur) : la page glisse vers la position visée au lieu de sauter par crans
   if (!still && matchMedia("(pointer: fine)").matches) {
