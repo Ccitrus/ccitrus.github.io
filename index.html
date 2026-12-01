@@ -645,7 +645,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
       if (ty === null || !onHeroZone()) return;
       const dy = ty - e.touches[0].clientY;
       if (dy > 0) e.preventDefault();
-      if (dy > 18) { ty = null; go(); }
+      if (dy > 75) { ty = null; go(); }   // glissé franc seulement (18 px déclenchait trop facilement)
     }, {passive: false});
     addEventListener("keydown", e => { if (["ArrowDown", "PageDown", " "].includes(e.key) && onHeroZone() && !e.target.closest("input,textarea")) { e.preventDefault(); go(); } });
     document.querySelector(".h-arrow").addEventListener("click", e => { e.preventDefault(); go(); });
