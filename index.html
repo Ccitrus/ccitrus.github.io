@@ -709,7 +709,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     let rev = -1;   // avancement du retrait déjà gommé (-1 : pas en cours)
     // cover : 0 → 1 (l'écran se couvre), uncover : 0 → 1 (les coups se retirent), pv : 0 → 1 (aperçu pendant le geste)
     const paint = (cover, uncover, pv = 0) => {
-      let tn = (performance.now() - t0) / 1000; if (st.fps12) tn = Math.floor(tn * 12) / 12;
+      let tn = (performance.now() - t0) / 1000 / (st.tsc || 1); if (st.fps12) tn = Math.floor(tn * 12) / 12;
       const cc = st.cut / 100, fls = st.wS / 100 * 210 / pxi * tn, wB = st.wB / 100, ws0 = 1 + .6 * cc;
       // retrait : on garde l'image de l'écran couvert et on la gomme petit à petit en suivant les mêmes zigzags (très léger à calculer)
       if (uncover > 0 && rev >= 0 && uncover >= rev) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalCompositeOperation = "destination-out"; g = ctx;
