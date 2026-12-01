@@ -192,6 +192,14 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   #videos{padding-top:clamp(48px,8vh,96px)}
 }
 @media(prefers-reduced-transparency:reduce){.glass,.glass-top{display:none}}
+/* pendant le glissé : fond noir qui prolonge l'accueil (pas de coupure blanche) et éléments qui glissent vers le haut à des vitesses différentes */
+.hero-pin{position:relative}
+html.lifting .hero-pin{z-index:3}
+html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:100%;height:70vh;background:#0b0b0b}
+.hero-head{translate:0 calc(var(--lf,0px) * -.6)}
+.hero-cv{translate:0 calc(var(--lf,0px) * -.35)}
+.hero-intro{translate:0 calc(var(--lf,0px) * -.15)}
+.h-arrow{translate:0 calc(var(--lf,0px) * -.05)}
 /* passage accueil -> vidéos : coups de pinceau joués d'un bloc au premier geste vers le bas (voir script) */
 .wipe{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:30;pointer-events:none;display:none}
 
@@ -592,7 +600,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
         const L = 34, lanes = [];
         for (let l = 0; l < L; l++) { const e = Math.abs((l + .5) / L * 2 - 1), off = ((l + .5) / L - .5) * bh, hw = bh / L * (.95 + BRND(sd + l * 7) * .35), r = BRND(sd + l * 17);
           const lt = r < .18 * x ? 1 - .28 * x + BRND(sd + l * 19) * .1 * x : r > 1 - .14 * x ? 1 + .14 * x : 1 - .1 * x + BRND(sd + l * 23) * .16 * x;
-          lanes.push({off, hw, s0: .005 + BRND(sd + l * 3) * .02, s1: .98 - e * e * .16 - BRND(sd + l * 5) * .05, col: grad(cl((yc + off) / H + (BRND(sd + l * 11) - .5) * .1), lt), wob: BRND(sd + l * 13) * 6, ph: BRND(sd + l * 29) * 6.28, fq: .7 + BRND(sd + l * 31) * .8}); }
+          lanes.push({off, hw, s0: .005 + BRND(sd + l * 3) * .02, s1: .98 - e * e * .16 - BRND(sd + l * 5) * .05, col: grad(cl((yc + off) / H + (BRND(sd + l * 11) - .5) * .1), lt), wob: BRND(sd + l * 13) * 6, jz: BRND(sd + l * 37) - .5, ph: BRND(sd + l * 29) * 6.28, fq: .7 + BRND(sd + l * 31) * .8}); }
         // cassures (comme le coup de crayon de « Un projet vidéo en tête ? ») : chaque poil est coupé en petits coups
         // de longueurs variées, légèrement décalés de côté, effilés aux deux bouts, avec chevauchements et petits trous
         const c = st.cut / 100;
@@ -602,18 +610,18 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
             const o0 = (BRND(sd + l * 53 + k * 11) - .5) * ln.hw * 1.6 * c, o1 = o0 + (BRND(sd + l * 71 + k * 17) - .5) * ln.hw * c;
             ln.segs.push({i0: i, i1: e, o0, o1, ws: .75 + BRND(sd + l * 19 + k * 3) * .6 * c + .25 * (1 - c)});
             i = e + (BRND(sd + l * 41 + k) < .35 ? -1 : 1 + Math.floor(BRND(sd + l * 43 + k) * 2.5 * c)); } });
-        bands.push({pts, nrm, lanes, yc, d: b / K, ph: BRND(sd + 2) * 6.28, v1: .7 + BRND(sd + 4) * .6, v2: .7 + BRND(sd + 6) * .6, wy: st.wA / 100 * H / K * .6}); } };
+        bands.push({pts, nrm, lanes, yc, pk: .45 + BRND(sd + 9) * 1.1, d: b / K, ph: BRND(sd + 2) * 6.28, v1: .7 + BRND(sd + 4) * .6, v2: .7 + BRND(sd + 6) * .6, wy: st.wA / 100 * H / K * .6}); } };
     let tnow = 0, t0play = 0;   // temps écoulé (s) : fait avancer les ondulations si le wiggle est animé
     let ease = bez(...st.p);
     const paint = (cover, uncover, hf = 0) => { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); const N = 90;
       tnow = (performance.now() - t0play) / 1000 / slow; if (st.fps12) tnow = Math.floor(tnow * 12) / 12; const sp = st.wS / 100 * 22;
-      for (const b of bands) { const head = Math.max(hf, ease(cl((cover - b.d * .45) / .55))), tail = ease(cl((uncover - b.d * .45) / .55)); if (head <= tail) continue;
+      for (const b of bands) { const head = Math.max(hf * b.pk, ease(cl((cover - b.d * .45) / .55))), tail = ease(cl((uncover - b.d * .45) / .55)); if (head <= tail) continue;
         // fond de peinture sous les poils : bouche les trous laissés par les cassures (début du coup bien rempli)
         { const a0 = Math.max(0, Math.floor((tail * 1.05 - .02) * N)), z0 = Math.min(N, Math.ceil((.02 + .9 * Math.min(head, 1.1)) * N)), hb = H / bands.length * .8, Lb = [], Rb = [];
           if (z0 - a0 > 1) { for (let i = a0; i <= z0; i++) { const s = i / N * st.wF * 2 * Math.PI, p0 = b.pts[i], n = b.nrm[i], y = p0[1] + b.wy * (.65 * Math.sin(s + b.ph) + .35 * Math.sin(s * 2.3 + b.ph * 1.7)), hw = hb * Math.pow(cl(Math.min(i - a0, z0 - i) / 6), .5);
             Lb.push([p0[0] + n[0] * hw, y + n[1] * hw]); Rb.unshift([p0[0] - n[0] * hw, y - n[1] * hw]); }
             const al = Lb.concat(Rb); ctx.beginPath(); ctx.moveTo(al[0][0], al[0][1]); for (let m = 1; m < al.length; m++) ctx.lineTo(al[m][0], al[m][1]); ctx.closePath(); ctx.fillStyle = grad(cl(b.yc / H), .9); ctx.fill(); } }
-        for (const ln of b.lanes) { const a = Math.max(ln.s0, tail * 1.05 - .02), z = Math.min(ln.s1, ln.s0 + (ln.s1 - ln.s0) * Math.min(head, 1.2) * 1.02); if (z <= a) continue;
+        for (const ln of b.lanes) { const a = Math.max(ln.s0, tail * 1.05 - .02), z = Math.min(ln.s1, ln.s0 + (ln.s1 - ln.s0) * Math.min(head, 1.2) * 1.02 + ln.jz * .09 * Math.min(1, head * 5) * (1 - Math.min(1, head))); if (z <= a) continue;
           const A = Math.floor(a * N), Z = Math.min(N, Math.ceil(z * N)), cc = st.cut / 100, fl = ln.segs.length > 1 ? ((tnow * sp * 6 * (.85 + ln.fq * .2)) % N + N) % N : 0;
           for (const sg of ln.segs) { const g0 = sg.i0 + fl, g1 = sg.i1 + fl, i0 = Math.max(A, Math.ceil(g0)), i1 = Math.min(Z, Math.floor(g1)); if (i1 - i0 < 1) continue; const Lp = [], Rp = [];
           for (let i = i0; i <= i1; i++) { const ts = (i - g0) / Math.max(1, g1 - g0), segT = cc ? Math.pow(Math.max(.02, Math.sin(Math.PI * ts)), .55 * cc) : 1; const t = (i / N - ln.s0) / (ln.s1 - ln.s0), tip = Math.pow(cl(Math.min(t, 1 - t) / .12), .6), win = Math.pow(cl(Math.min(i / N - a, z - i / N) / .05), .5);
@@ -625,12 +633,12 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     // aperçu : pendant le geste, le début des coups de pinceau apparaît (jusqu'à PEEK), puis l'animation complète enchaîne
     const PEEK = .3; let peek = 0, peekRaf = 0, built = false;
     // la page « descend » : l'accueil remonte un peu sous le doigt pendant le geste, puis continue pendant l'animation
-    const pin = document.querySelector(".hero-pin"), lift = px => { pin.style.transform = px ? `translate3d(0,${(-px).toFixed(1)}px,0)` : ""; };
+    const pin = document.querySelector(".hero-pin"), lift = px => { pin.style.transform = px ? `translate3d(0,${(-px).toFixed(1)}px,0)` : ""; pin.style.setProperty("--lf", (px || 0).toFixed(1) + "px"); root.classList.toggle("lifting", px > 0); };
     // petit retour haptique : vibrate() sur Android ; sur iPhone (iOS 18+), cliquer un interrupteur caché déclenche une vibration légère
     const hapt = (() => { const l = document.createElement("label"), i = document.createElement("input"); i.type = "checkbox"; i.setAttribute("switch", "");
       l.appendChild(i); l.style.cssText = "position:fixed;left:-99px;top:0;opacity:0;pointer-events:none"; l.setAttribute("aria-hidden", "true"); document.body.appendChild(l);
       return () => { try { if (navigator.vibrate) navigator.vibrate(12); else l.click(); } catch (e) {} }; })();
-    let hapted = false;
+    let hapted = false, hapPend = false;   // iPhone : la vibration ne passe qu'au lâcher du doigt (geste « utilisateur »)
     const showPeek = v => { if (busy) return; if (!built) { build(); built = true; t0play = performance.now(); } peek = v; cv.style.display = v > 0 ? "block" : ""; paint(0, 0, v); lift(v / PEEK * innerHeight * .09); };
     const dropPeek = () => { if (busy || peek <= 0) return; cancelAnimationFrame(peekRaf); const v0 = peek, t0 = performance.now();
       const f = now => { if (busy) return; const k = cl((now - t0) / 220); showPeek(v0 * (1 - k)); if (k < 1) peekRaf = requestAnimationFrame(f); else built = false; }; peekRaf = requestAnimationFrame(f); };
@@ -663,9 +671,9 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
       if (ty === null || !onHeroZone()) return;
       const dy = ty - e.touches[0].clientY;
       if (dy > 0) { e.preventDefault(); showPeek(PEEK * Math.min(1, dy / 140)); }
-      if (dy > 140) { ty = null; hapt(); hapted = true; go(); }
+      if (dy > 140) { ty = null; hapPend = true; hapted = true; go(); }
     }, {passive: false});
-    addEventListener("touchend", () => { ty = null; dropPeek(); }, {passive: true});
+    addEventListener("touchend", () => { ty = null; if (hapPend) { hapPend = false; hapt(); } dropPeek(); }, {passive: true});
     addEventListener("keydown", e => { if (["ArrowDown", "PageDown", " "].includes(e.key) && onHeroZone() && !e.target.closest("input,textarea")) { e.preventDefault(); go(); } });
     document.querySelector(".h-arrow").addEventListener("click", e => { e.preventDefault(); go(); });
     addEventListener("resize", () => { if (!busy) build(); });
