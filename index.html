@@ -624,15 +624,22 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     const anim = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = now => { let p = cl((now - t0) / ms); if (st.fps12) { const s12 = 1000 / 12 / ms; p = p >= 1 ? 1 : Math.floor(p / s12) * s12; } fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
     // aperçu : pendant le geste, le début des coups de pinceau apparaît (jusqu'à PEEK), puis l'animation complète enchaîne
     const PEEK = .3; let peek = 0, peekRaf = 0, built = false;
-    const showPeek = v => { if (busy) return; if (!built) { build(); built = true; t0play = performance.now(); } peek = v; cv.style.display = v > 0 ? "block" : ""; paint(0, 0, v); };
+    // la page « descend » : l'accueil remonte un peu sous le doigt pendant le geste, puis continue pendant l'animation
+    const pin = document.querySelector(".hero-pin"), lift = px => { pin.style.transform = px ? `translate3d(0,${(-px).toFixed(1)}px,0)` : ""; };
+    // petit retour haptique : vibrate() sur Android ; sur iPhone (iOS 18+), cliquer un interrupteur caché déclenche une vibration légère
+    const hapt = (() => { const l = document.createElement("label"), i = document.createElement("input"); i.type = "checkbox"; i.setAttribute("switch", "");
+      l.appendChild(i); l.style.cssText = "position:fixed;left:-99px;top:0;opacity:0;pointer-events:none"; l.setAttribute("aria-hidden", "true"); document.body.appendChild(l);
+      return () => { try { if (navigator.vibrate) navigator.vibrate(12); else l.click(); } catch (e) {} }; })();
+    let hapted = false;
+    const showPeek = v => { if (busy) return; if (!built) { build(); built = true; t0play = performance.now(); } peek = v; cv.style.display = v > 0 ? "block" : ""; paint(0, 0, v); lift(v / PEEK * innerHeight * .09); };
     const dropPeek = () => { if (busy || peek <= 0) return; cancelAnimationFrame(peekRaf); const v0 = peek, t0 = performance.now();
       const f = now => { if (busy) return; const k = cl((now - t0) / 220); showPeek(v0 * (1 - k)); if (k < 1) peekRaf = requestAnimationFrame(f); else built = false; }; peekRaf = requestAnimationFrame(f); };
     const go = async () => {
       if (busy) return; busy = true; blockWheel = true; cancelAnimationFrame(peekRaf);
       if (!built) { build(); t0play = performance.now(); } built = false; cv.style.display = "block";
-      const c0 = peek; peek = 0;
-      await anim(st.dIn, p => paint(p, 0, c0));
-      root.style.scrollBehavior = "auto"; scrollTo(0, after.offsetTop); root.style.scrollBehavior = "";
+      const c0 = peek; peek = 0; const l0 = c0 / PEEK * innerHeight * .09; if (!hapted) hapt(); hapted = false;
+      await anim(st.dIn, p => { paint(p, 0, c0); lift(l0 + (innerHeight * .22 - l0) * ease(p)); });
+      root.style.scrollBehavior = "auto"; scrollTo(0, after.offsetTop); root.style.scrollBehavior = ""; lift(0);
       await new Promise(r => setTimeout(r, st.dHold));
       await anim(st.dOut, p => paint(1, p));
       ctx.clearRect(0, 0, W, H); cv.style.display = ""; busy = false;
@@ -644,8 +651,8 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
       if (blockWheel) { e.preventDefault(); clearTimeout(quietT); quietT = setTimeout(() => { if (!busy) blockWheel = false; else quietT = setTimeout(() => blockWheel = busy, 200); }, 160); return; }
       if (!onHeroZone() || e.ctrlKey) return;
       if (e.deltaY > 0) { e.preventDefault(); acc += e.deltaY * (e.deltaMode === 1 ? 32 : 1); clearTimeout(accT);
-        if (acc > 110) { acc = 0; go(); clearTimeout(quietT); quietT = setTimeout(function q() { if (busy) quietT = setTimeout(q, 160); else blockWheel = false; }, 160); }
-        else { showPeek(PEEK * acc / 110); accT = setTimeout(() => { acc = 0; dropPeek(); }, 260); } }
+        if (acc > 200) { acc = 0; go(); clearTimeout(quietT); quietT = setTimeout(function q() { if (busy) quietT = setTimeout(q, 160); else blockWheel = false; }, 160); }
+        else { showPeek(PEEK * acc / 200); accT = setTimeout(() => { acc = 0; dropPeek(); }, 260); } }
     }, {passive: false});
     // téléphone : en glissant vers le haut, le début apparaît sous le doigt ; au-delà de 75 px l'animation complète part,
     // si on lâche avant, ça se retire
@@ -655,8 +662,8 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
       if (busy) { e.preventDefault(); return; }
       if (ty === null || !onHeroZone()) return;
       const dy = ty - e.touches[0].clientY;
-      if (dy > 0) { e.preventDefault(); showPeek(PEEK * Math.min(1, dy / 75)); }
-      if (dy > 75) { ty = null; go(); }
+      if (dy > 0) { e.preventDefault(); showPeek(PEEK * Math.min(1, dy / 140)); }
+      if (dy > 140) { ty = null; hapt(); hapted = true; go(); }
     }, {passive: false});
     addEventListener("touchend", () => { ty = null; dropPeek(); }, {passive: true});
     addEventListener("keydown", e => { if (["ArrowDown", "PageDown", " "].includes(e.key) && onHeroZone() && !e.target.closest("input,textarea")) { e.preventDefault(); go(); } });
