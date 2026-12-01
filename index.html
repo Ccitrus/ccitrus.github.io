@@ -12,7 +12,7 @@
 /* Landing page événementiel : intro plein écran (couloir de vignettes), vidéos, à propos, appel à l'action, footer.
    Menu en pastilles fin, caché sur l'intro, qui n'apparaît qu'à partir des vidéos.
    Couleurs : blanc papier / quasi noir, des gris, pas d'accent (vert anglais testé le 29/11, retiré pour l'instant). */
-:root{color-scheme:light;--bg:#f3ede2;--ink:#141210;--mute:#6b6458;--tile:#e7dfd1;--chip:#ebe3d6;--body:#47423a;--line:#dcd3c3;--say:#1d2f6f}
+:root{color-scheme:light;--bg:#ffffff;--ink:#111;--mute:#6e6e6e;--tile:#f1f1f1;--chip:#f0f0f0;--body:#4a4a4a;--line:#e6e6e6;--say:#1d2f6f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip}   /* le halo déborde des vidéos : la page ne doit pas s'élargir */
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -37,7 +37,7 @@ a{color:inherit;text-decoration:none}
 .pill svg{width:18px;height:18px}
 
 /* intro plein écran */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3.4vh,40px);padding:calc(env(safe-area-inset-top,0px) + 28px) 0 calc(env(safe-area-inset-bottom,0px) + 36px);text-align:center;overflow:hidden}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3.4vh,40px);padding:calc(env(safe-area-inset-top,0px) + 28px) 0 calc(env(safe-area-inset-bottom,0px) + 36px);text-align:center;overflow:hidden;background:#0b0b0b;color:#f4f4f4}
 .hero-head,.hero-intro,.hero .pill{position:relative;z-index:2}
 .hero-head{padding:0 16px}
 .hero-name{margin:0;font-size:clamp(46px,6vw,96px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
@@ -46,8 +46,18 @@ a{color:inherit;text-decoration:none}
 .world{position:absolute;left:50%;top:50%;isolation:isolate}
 .world .t{position:absolute;left:0;top:0;overflow:hidden;border-radius:3px;background:#1a1a1a;will-change:transform}
 .world .t img{display:block;width:100%;height:100%;object-fit:cover}
-.hero-intro{margin:0;padding:0 24px;max-width:min(54ch,100%);font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:#3a3a3a;text-wrap:balance}
-.hero .pill{width:min(340px,calc(100% - 48px))}
+.hero-intro{margin:0;padding:0 24px;max-width:min(54ch,100%);font-size:clamp(16px,1.3vw,19px);line-height:1.5;color:rgba(255,255,255,.72);text-wrap:balance}
+/* flèche vers le bas faite de traits de pastel, qui tremblent en permanence */
+.h-arrow{position:relative;z-index:2;display:block;width:60px;height:88px;margin-top:-4px;color:#fff;border-radius:12px}
+.h-arrow svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.h-arrow .bm{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s cubic-bezier(.4,0,.2,1) .6s}
+.h-arrow .a-head .bm{transition-delay:1.25s;transition-duration:.6s}
+.hero.on .h-arrow .bm,.no-js .h-arrow .bm{stroke-dashoffset:0}
+.h-arrow .a-bob{position:absolute;inset:0;animation:a-bob 2.4s ease-in-out infinite}
+@keyframes a-bob{50%{transform:translateY(7px)}}
+.h-arrow:hover .a-bob{animation-duration:1.1s}
+.h-arrow:focus-visible{outline:2px solid #fff;outline-offset:6px}
+@media(prefers-reduced-motion:reduce){.h-arrow .a-bob{animation:none}.h-arrow .bm{transition:none}}
 /* bouton d'accueil : texte centré, au survol des traits de pastel colorés se dessinent dedans (façon logo Carnaval de Bordeaux) */
 .pill-fx{position:relative;overflow:hidden;justify-content:center;text-align:center;padding:0 24px;height:56px;box-sizing:border-box}
 .pill-fx .p-txt{position:relative;z-index:1;flex:none;text-shadow:0 1px 6px rgba(0,0,0,.65)}
@@ -58,7 +68,7 @@ a{color:inherit;text-decoration:none}
 .js .h-in{opacity:0;transform:translateY(16px);filter:blur(6px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1),filter .9s ease}
 .js .hero.on .h-in{opacity:1;transform:none;filter:none}
 .hero.on .hero-intro{transition-delay:.15s}
-.hero.on .pill{transition-delay:.35s}
+.hero.on .h-arrow{transition-delay:.35s}
 
 /* vidéos */
 main{padding-top:clamp(40px,8vh,90px)}
@@ -215,7 +225,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   </div>
   <div class="hero-cv" aria-hidden="true"><div class="world"></div></div>
   <p class="hero-intro h-in">Réalisateur vidéo à Montpellier. Je filme et monte les aftermovies, teasers et reels de vos festivals et événements.</p>
-  <a class="pill pill-fx wonk h-in" href="#videos"><svg class="pfx" aria-hidden="true"><defs><mask id="pfx-m" maskUnits="userSpaceOnUse"><path class="bm" pathLength="1" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><g class="bs" mask="url(#pfx-m)"></g></svg><span class="p-txt">Voir mes vidéos</span></a>
+  <a class="h-arrow h-in" href="#videos" aria-label="Voir mes vidéos"><span class="a-bob"><svg class="a-shaft" aria-hidden="true"><defs><mask id="as-m" maskUnits="userSpaceOnUse"><path class="bm" pathLength="1" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><g class="bs" mask="url(#as-m)"></g></svg><svg class="a-head" aria-hidden="true"><defs><mask id="ah-m" maskUnits="userSpaceOnUse"><path class="bm" pathLength="1" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><g class="bs" mask="url(#ah-m)"></g></svg></span></a>
 </header>
 
 <main class="wrap">
@@ -335,7 +345,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   const GLOW = {"werenoi-baccha24":[60,36],"sapace-invaderz-reel":[36,36],"shenseea-baccha23-reel":[60,36],"cdb23-ampil-ampoule":[36,31],"spice-baccha24":[60,36],"offset-baccha24":[60,36],"intro-live-baccha24":[42,11],"exkalidur-reels":[36,36],"sdm-baccha23":[60,36],"cdb-official":[60,36],"ginger-celibataire":[60,25],"ginger-couple":[60,25],"ginger-goumin":[60,25],"ginger-situationship":[60,25],"ginger-2ans":[36,11],"ginger-love-story":[60,36],"uncle-dee-ginger":[60,11],"ginger-popart":[60,36]};
   const GFPS = 6, GCOLS = 10, GW = 20, GP = 8;   // GP : marge du halo autour de l'image, en mini-pixels
   const HALO = !/sanshalo/.test(location.search);   // ?sanshalo dans l'adresse : galerie sans halo (pour tester)
-  const BUILD = "01/12 14:49";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
+  const BUILD = "01/12 15:04";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
   const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -538,19 +548,15 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     brush.style.cssText = `left:${-px}px;top:${-py}px;width:${W}px;height:${H}px`;
     pastel(brush, BR, W, H, Math.max(2, Math.min(4.6, h * .032)), Math.max(6, Math.min(14, h * .1)), 20, 0);
   };
-  // bouton d'accueil : une vague de traits qui traverse le bouton au survol
-  const PB = [[-.04,.62],[.10,.05,.24,.02,.33,.48],[.42,.96,.56,1.0,.64,.52],[.72,.02,.86,.0,.93,.42],[.98,.75,1.02,.6,1.05,.35]];
-  const heroBtn = document.querySelector(".pill-fx"), pfx = heroBtn.querySelector(".pfx");
-  // au survol, les traits « tremblent » : on alterne 4 versions un peu décalées du dessin (effet ligne fragile, dessin animé)
-  let btnFrames = [], boilT = 0, boilI = 0;
-  const drawBtn = () => { const W = heroBtn.offsetWidth, H = heroBtn.offsetHeight; if (!W) return;
-    btnFrames = [pastel(pfx, PB, W, H, 2.6, H * .16, 14, 400)]; for (let f = 1; f < 4; f++) btnFrames.push(pastel(pfx, PB, W, H, 2.6, H * .16, 14, 400, f)); };
-  drawBtn(); addEventListener("resize", drawBtn); document.fonts && document.fonts.ready.then(drawBtn);
-  const boilOn = () => { if (still || boilT) return; boilT = setInterval(() => { boilI = (boilI + 1) % btnFrames.length; pfx.querySelector(".bs").innerHTML = btnFrames[boilI]; }, 110); };
-  const boilOff = () => { clearInterval(boilT); boilT = 0; setTimeout(() => { if (!boilT) { boilI = 0; pfx.querySelector(".bs").innerHTML = btnFrames[0] || ""; } }, 500); };
-  heroBtn.addEventListener("pointerenter", boilOn); heroBtn.addEventListener("pointerleave", boilOff);
-  heroBtn.addEventListener("focus", boilOn); heroBtn.addEventListener("blur", boilOff);
-  heroBtn.addEventListener("touchstart", () => { boilOn(); setTimeout(boilOff, 900); }, {passive: true});
+  // flèche d'accueil : tige + pointe en traits de pastel ; on alterne 4 versions décalées en permanence (ligne fragile qui tremble)
+  const AS = [[.5,.02],[.47,.3,.54,.6,.5,.9]], AH = [[.1,.6],[.24,.7,.38,.8,.5,.94],[.62,.8,.76,.7,.9,.58]];
+  const arrow = document.querySelector(".h-arrow"), aSvg = [[arrow.querySelector(".a-shaft"), AS, 400], [arrow.querySelector(".a-head"), AH, 700]];
+  let aFrames = [], aI = 0, aT = 0;
+  const drawArrow = () => { const W = arrow.offsetWidth, H = arrow.offsetHeight; if (!W) return;
+    aFrames = aSvg.map(([svg, c, sd]) => { const fr = [pastel(svg, c, W, H, 3.2, 4.2, 9, sd)]; for (let f = 1; f < 4; f++) fr.push(pastel(svg, c, W, H, 3.2, 4.2, 9, sd, f)); return fr; }); };
+  drawArrow();
+  const aTick = () => { aI = (aI + 1) % 4; aSvg.forEach(([svg], j) => { svg.querySelector(".bs").innerHTML = aFrames[j][aI]; }); };
+  if (!still) new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!aT) aT = setInterval(aTick, 120); } else { clearInterval(aT); aT = 0; } }).observe(arrow);
   // défilement plus fluide à la molette (ordinateur) : la page glisse vers la position visée au lieu de sauter par crans
   if (!still && matchMedia("(pointer: fine)").matches) {
     let target = scrollY, cur = scrollY, run = false;
