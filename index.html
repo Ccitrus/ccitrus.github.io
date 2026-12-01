@@ -37,7 +37,11 @@ a{color:inherit;text-decoration:none}
 .pill svg{width:18px;height:18px}
 
 /* intro plein écran */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3.4vh,40px);padding:calc(env(safe-area-inset-top,0px) + 28px) 0 calc(env(safe-area-inset-bottom,0px) + 36px);text-align:center;overflow:hidden;background:#0b0b0b;color:#f4f4f4}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3.4vh,40px);padding:calc(env(safe-area-inset-top,0px) + 28px) 0 calc(env(safe-area-inset-bottom,0px) + 36px);text-align:center;overflow:hidden;background:#0b0b0b;color:#f4f4f4;position:sticky;top:0;z-index:0}
+/* l'accueil reste plein écran ; en scrollant il se floute, puis la page blanche monte par-dessus comme un rideau */
+.hero-fx{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;background:rgba(11,11,11,.38);-webkit-backdrop-filter:blur(26px) saturate(1.4);backdrop-filter:blur(26px) saturate(1.4)}
+.curtain{position:relative;z-index:2;margin-top:38vh;margin-top:38svh;background:var(--bg);border-radius:28px 28px 0 0;box-shadow:0 -30px 60px -30px rgba(0,0,0,.6)}
+#videos{padding-top:clamp(40px,7vh,72px)}
 .hero-head,.hero-intro,.hero .pill{position:relative;z-index:2}
 .hero-head{padding:0 16px}
 .hero-name{margin:0;font-size:clamp(46px,6vw,96px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
@@ -158,14 +162,17 @@ main{padding-top:clamp(40px,8vh,90px)}
 /* menu en pastilles fin (d'après l'inspiration de Julien) : caché sur l'intro, il descend dès qu'on arrive aux vidéos */
 .topnav{position:fixed;z-index:12;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;display:flex;align-items:center;gap:3px;padding:4px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.28));-webkit-backdrop-filter:blur(16px) saturate(1.9);backdrop-filter:blur(16px) saturate(1.9);border:.5px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(0,0,0,.06),0 10px 28px -12px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translate(-50%,-12px);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}
 body.nav-on .topnav{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
-.tn-logo{padding:0 8px 0 9px;font-size:18px;line-height:1;letter-spacing:-.04em}
+.tn-logo{padding:0 9px 0 10px;font-size:19px;line-height:1;letter-spacing:-.04em}
 .tn-links{display:flex;gap:3px}
-.tn-links a{display:flex;align-items:center;gap:6px;height:30px;padding:0 7px 0 11px;border-radius:10px;background:rgba(0,0,0,.055);font-size:14px;white-space:nowrap;transition:background .25s,color .25s}
-.tn-links a.on{background:var(--ink);color:var(--bg)}
-.tn-links svg{width:14px;height:14px;flex:none}
-.tn-links a.on .v{opacity:0}
+.tn-links a{position:relative;isolation:isolate;display:flex;align-items:center;height:30px;padding:0 11px;font:700 14px/1 "Bricolage Grotesque","Host Grotesk",system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap;transition:color .25s}
+.tn-links a::before{content:"";position:absolute;inset:1px 0;z-index:-1;clip-path:polygon(3% 14%,97% 2%,100% 88%,1% 100%);background:var(--say);opacity:0;transform:rotate(-2deg) scale(.85);transition:opacity .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.tn-links a:nth-child(2)::before{clip-path:polygon(0 4%,98% 12%,100% 100%,2% 90%);transform:rotate(1.5deg) scale(.85)}
+.tn-links a.on{color:#fff}
+.tn-links a.on::before{opacity:1;transform:rotate(-2deg)}
+.tn-links a:nth-child(2).on::before{transform:rotate(1.5deg)}
+.tn-links svg{display:none}
 .tn-links a:focus-visible,.tn-logo:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-@media(hover:hover){.tn-links a:not(.on):hover{background:rgba(0,0,0,.1)}}
+@media(hover:hover){.tn-links a:not(.on):hover{color:var(--say)}}
 @media(prefers-reduced-transparency:reduce){.topnav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
 
 
@@ -190,6 +197,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   .hero-cv{height:min(76vw,34vh)}
   .hero-intro{margin-top:-22px}
   #videos{padding-top:clamp(48px,8vh,96px)}
+  .curtain{border-radius:36px 36px 0 0}
 }
 @media(prefers-reduced-transparency:reduce){.glass,.glass-top{display:none}}
 
@@ -209,7 +217,9 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   .frame{border-radius:8px}
   .foot-grid{grid-template-columns:1fr 1fr;gap:30px 20px}
   .fg-brand{grid-column:1/-1}
-  .hero-intro{max-width:min(42ch,100%)}
+  .hero-intro{max-width:min(42ch,100%);margin-top:-6vh}
+  .hero-head{margin-top:6vh}
+  .h-arrow{margin-top:-1vh}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -226,8 +236,10 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   <div class="hero-cv" aria-hidden="true"><div class="world"></div></div>
   <p class="hero-intro h-in">Réalisateur vidéo à Montpellier. Je filme et monte les aftermovies, teasers et reels de vos festivals et événements.</p>
   <a class="h-arrow h-in" href="#videos" aria-label="Voir mes vidéos"><span class="a-bob"><svg class="a-shaft" aria-hidden="true"><defs><mask id="as-m" maskUnits="userSpaceOnUse"><path class="bm" pathLength="1" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><g class="bs" mask="url(#as-m)"></g></svg><svg class="a-head" aria-hidden="true"><defs><mask id="ah-m" maskUnits="userSpaceOnUse"><path class="bm" pathLength="1" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><g class="bs" mask="url(#ah-m)"></g></svg></span></a>
+  <div class="hero-fx" aria-hidden="true"></div>
 </header>
 
+<div class="curtain">
 <main class="wrap">
   <section class="sec" id="videos" aria-labelledby="h-videos">
     <div class="sec-head reveal"><h2 id="h-videos" class="serif"><span class="tag">Événementiel</span></h2><p>Aftermovies, reels et habillage live pour festivals et événements.</p></div>
@@ -294,6 +306,8 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   </div>
 </footer>
 
+</div>
+
 <nav class="topnav" aria-label="Menu">
   <a class="tn-logo serif" href="#accueil" aria-label="Haut de page">JV</a>
   <div class="tn-links">
@@ -345,7 +359,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   const GLOW = {"werenoi-baccha24":[60,36],"sapace-invaderz-reel":[36,36],"shenseea-baccha23-reel":[60,36],"cdb23-ampil-ampoule":[36,31],"spice-baccha24":[60,36],"offset-baccha24":[60,36],"intro-live-baccha24":[42,11],"exkalidur-reels":[36,36],"sdm-baccha23":[60,36],"cdb-official":[60,36],"ginger-celibataire":[60,25],"ginger-couple":[60,25],"ginger-goumin":[60,25],"ginger-situationship":[60,25],"ginger-2ans":[36,11],"ginger-love-story":[60,36],"uncle-dee-ginger":[60,11],"ginger-popart":[60,36]};
   const GFPS = 6, GCOLS = 10, GW = 20, GP = 8;   // GP : marge du halo autour de l'image, en mini-pixels
   const HALO = !/sanshalo/.test(location.search);   // ?sanshalo dans l'adresse : galerie sans halo (pour tester)
-  const BUILD = "01/12 15:04";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
+  const BUILD = "01/12 15:12";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
   const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -557,6 +571,11 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   drawArrow();
   const aTick = () => { aI = (aI + 1) % 4; aSvg.forEach(([svg], j) => { svg.querySelector(".bs").innerHTML = aFrames[j][aI]; }); };
   if (!still) new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!aT) aT = setInterval(aTick, 120); } else { clearInterval(aT); aT = 0; } }).observe(arrow);
+  // flou de l'accueil : monte pendant qu'on scrolle, au maximum quand la page blanche arrive
+  { const fx = document.querySelector(".hero-fx"), cu = document.querySelector(".curtain"); let raf = 0;
+    const blur = () => { raf = 0; const top = cu.getBoundingClientRect().top, vh = innerHeight, p = Math.min(1, Math.max(0, (vh * 1.3 - top) / (vh * .6)));
+      fx.style.opacity = (p * p * (3 - 2 * p)).toFixed(3); };
+    addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(blur); }, {passive: true}); addEventListener("resize", blur); blur(); }
   // défilement plus fluide à la molette (ordinateur) : la page glisse vers la position visée au lieu de sauter par crans
   if (!still && matchMedia("(pointer: fine)").matches) {
     let target = scrollY, cur = scrollY, run = false;
@@ -592,9 +611,10 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   const navLinks = [...document.querySelectorAll(".tn-links a")], secs = navLinks.map(a => document.getElementById(a.dataset.s));
   let lock = -1, lockT = 0;
   const setOn = cur => navLinks.forEach((a, i) => { a.classList.toggle("on", i === cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+  const curtainEl = document.querySelector(".curtain");
   const onHero = () => {
     const h = innerHeight;
-    document.body.classList.toggle("on-hero", scrollY < h * .55);
+    document.body.classList.toggle("on-hero", curtainEl.getBoundingClientRect().top > h * .45);
     if (lock >= 0) { clearTimeout(lockT); lockT = setTimeout(() => { lock = -1; onHero(); }, 180); return; }
     document.body.classList.toggle("nav-on", secs[0].getBoundingClientRect().top < h * .35);
     let cur = 0;
@@ -674,7 +694,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     size();
     if (window.ResizeObserver) new ResizeObserver(size).observe(box); else addEventListener("resize", size);
     let t0 = null, last = 0, drift = 0, seen = true, shown = false;
-    new IntersectionObserver(es => { seen = es[0].isIntersecting; }).observe(hero);
+    const cur0 = document.querySelector(".curtain"), seenUp = () => { seen = cur0.getBoundingClientRect().top > 0; }; addEventListener("scroll", seenUp, {passive: true}); seenUp();
     const show = () => { if (!shown) { shown = true; hero.classList.add("on"); } };
 
     const draw = (t, phase) => {
