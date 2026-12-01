@@ -7,7 +7,7 @@
 <meta name="description" content="Julien Vuattoux, réalisateur vidéo à Montpellier : aftermovies, teasers et reels pour festivals et événements. Du tournage à l'étalonnage.">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Luckiest+Guy&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
 /* Landing page événementiel : intro plein écran (couloir de vignettes), vidéos, à propos, appel à l'action, footer.
    Menu en pastilles fin, caché sur l'intro, qui n'apparaît qu'à partir des vidéos.
@@ -17,8 +17,16 @@
 html{scroll-behavior:smooth;overflow-x:clip}   /* le halo déborde des vidéos : la page ne doit pas s'élargir */
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
-/* titres : police grasse dessinée à la main (test du 1/12, à la place du Newsreader à empattements) */
-.serif{font-family:"Luckiest Guy","Host Grotesk",system-ui,sans-serif;font-weight:400;letter-spacing:.01em !important}
+/* titres : grotesque grasse avec du caractère (test du 1/12, à la place du Newsreader à empattements) */
+.serif{font-family:"Bricolage Grotesque","Host Grotesk",system-ui,sans-serif;font-optical-sizing:auto;font-weight:800;letter-spacing:-.03em !important}
+
+/* cadre irrégulier façon sticker (comme le « SAY » de la vidéo Shenseea) : fond sombre aux bords tordus
+   + un double décalé multicolore derrière */
+.tag{position:relative;display:inline-block;padding:.12em .34em .16em;color:#fff;isolation:isolate;transform:rotate(var(--rot,-2deg))}
+.tag::before,.tag::after{content:"";position:absolute;inset:0;clip-path:var(--shape,polygon(1% 12%,97% 0,100% 90%,3% 100%));z-index:-1}
+.tag::before{background:#111}
+.tag::after{z-index:-2;transform:translate(.07em,.09em);background:linear-gradient(100deg,#ffd400,#7dff5a 28%,#2ee6ff 50%,#ff2d6f 74%,#ff7a1a)}
+#h-temo .tag{--rot:1.6deg;--shape:polygon(0 4%,98% 12%,100% 100%,2% 91%)}
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(2.4vw,16px,env(safe-area-inset-right,0px)) 0 max(2.4vw,16px,env(safe-area-inset-left,0px))}
 
 /* bouton sombre façon Melius : icône, texte, rond avec flèche */
@@ -110,6 +118,14 @@ main{padding-top:clamp(40px,8vh,90px)}
 @media(prefers-reduced-motion:reduce){.brush .bm{transition:none}}
 .foot-hero .pill{background:#f4f4f4;color:#111;box-shadow:0 14px 34px -16px rgba(0,0,0,.8)}
 .foot-hero .pill .p-go{background:rgba(0,0,0,.08)}
+/* boutons au cadre irrégulier (même principe que les titres) */
+.pill.wonk{position:relative;isolation:isolate;background:none;box-shadow:none;border-radius:0;overflow:visible;--wbg:#161616;--shape:polygon(1.5% 10%,98.5% 0,100% 86%,2.5% 100%)}
+.pill.wonk::before,.pill.wonk::after{content:"";position:absolute;inset:0;clip-path:var(--shape);z-index:-1}
+.pill.wonk::before{background:var(--wbg)}
+.pill.wonk::after{z-index:-2;transform:translate(4px,5px);background:linear-gradient(100deg,#ffd400,#7dff5a 28%,#2ee6ff 50%,#ff2d6f 74%,#ff7a1a)}
+.pill.wonk:hover{box-shadow:none}
+.foot-hero .pill.wonk{--wbg:#f4f4f4;--shape:polygon(0 4%,97.5% 11%,100% 100%,1.5% 90%)}
+.pill.wonk .pfx{clip-path:var(--shape)}
 .foot-hero .pill:focus-visible{outline-color:#fff}
 .foot-grid{margin-top:40px}
 .foot-cta{margin:0;font-size:clamp(38px,5.8vw,84px);line-height:1.02;letter-spacing:-.035em}
@@ -198,12 +214,12 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   </div>
   <div class="hero-cv" aria-hidden="true"><div class="world"></div></div>
   <p class="hero-intro h-in">Réalisateur vidéo à Montpellier. Je filme et monte les aftermovies, teasers et reels de vos festivals et événements.</p>
-  <a class="pill pill-fx h-in" href="#videos"><svg class="pfx" aria-hidden="true"><defs><mask id="pfx-m" maskUnits="userSpaceOnUse"><path class="bm" pathLength="1" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><g class="bs" mask="url(#pfx-m)"></g></svg><span class="p-txt">Voir mes vidéos</span></a>
+  <a class="pill pill-fx wonk h-in" href="#videos"><svg class="pfx" aria-hidden="true"><defs><mask id="pfx-m" maskUnits="userSpaceOnUse"><path class="bm" pathLength="1" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><g class="bs" mask="url(#pfx-m)"></g></svg><span class="p-txt">Voir mes vidéos</span></a>
 </header>
 
 <main class="wrap">
   <section class="sec" id="videos" aria-labelledby="h-videos">
-    <div class="sec-head reveal"><h2 id="h-videos" class="serif">Événementiel</h2><p>Aftermovies, reels et habillage live pour festivals et événements.</p></div>
+    <div class="sec-head reveal"><h2 id="h-videos" class="serif"><span class="tag">Événementiel</span></h2><p>Aftermovies, reels et habillage live pour festivals et événements.</p></div>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -218,7 +234,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   </section>
 
   <section class="temo" id="temoignages" aria-labelledby="h-temo">
-    <div class="sec-head reveal"><h2 id="h-temo" class="serif">Ils en parlent</h2></div>
+    <div class="sec-head reveal"><h2 id="h-temo" class="serif"><span class="tag">Ils en parlent</span></h2></div>
     <ul class="temo-grid">
       <li class="reveal"><figure><blockquote>« Je travaille régulièrement avec Julien pour la création de snack content pour la marque Ford. Rapide et créatif, c'est le monteur vidéaste qu'il vous faut. »</blockquote><figcaption><b>Nadia Smail</b>Responsable marketing Ford, Groupe GRIM</figcaption></figure></li>
       <li class="reveal d2"><figure><blockquote>« J'ai pu travailler avec Julien pendant 2 ans. Réactif et créatif, il a une bonne logique dans la création artistique et m'a aidé à gagner en efficacité. »</blockquote><figcaption><b>Cyrille Beaudry</b>Fondateur, Moved By Design</figcaption></figure></li>
@@ -231,7 +247,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   <div class="foot-hero" id="cta">
     <div class="cta-bg" aria-hidden="true"></div>
     <p class="foot-cta serif reveal"><span class="cta-t">Un projet vidéo en tête ?<svg class="brush" aria-hidden="true"><defs><mask id="brush-m" maskUnits="userSpaceOnUse"><path class="bm" pathLength="1" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><g class="bs" mask="url(#brush-m)"></g></svg></span><span class="cta-sub">Festival, soirée, lancement : parlons-en.</span></p>
-    <a class="pill reveal d2" href="mailto:julienvuat@gmail.com">
+    <a class="pill wonk reveal d2" href="mailto:julienvuat@gmail.com">
       <span class="p-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg></span>
       <span class="p-txt">Écrire un mail</span>
       <span class="p-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
@@ -318,7 +334,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   const GLOW = {"werenoi-baccha24":[60,36],"sapace-invaderz-reel":[36,36],"shenseea-baccha23-reel":[60,36],"cdb23-ampil-ampoule":[36,31],"spice-baccha24":[60,36],"offset-baccha24":[60,36],"intro-live-baccha24":[42,11],"exkalidur-reels":[36,36],"sdm-baccha23":[60,36],"cdb-official":[60,36],"ginger-celibataire":[60,25],"ginger-couple":[60,25],"ginger-goumin":[60,25],"ginger-situationship":[60,25],"ginger-2ans":[36,11],"ginger-love-story":[60,36],"uncle-dee-ginger":[60,11],"ginger-popart":[60,36]};
   const GFPS = 6, GCOLS = 10, GW = 20, GP = 8;   // GP : marge du halo autour de l'image, en mini-pixels
   const HALO = !/sanshalo/.test(location.search);   // ?sanshalo dans l'adresse : galerie sans halo (pour tester)
-  const BUILD = "01/12 14:29";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
+  const BUILD = "01/12 14:41";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
   const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
