@@ -690,7 +690,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     const h = innerHeight;
     document.body.classList.toggle("on-hero", scrollY < h * .55);
     if (lock >= 0) { clearTimeout(lockT); lockT = setTimeout(() => { lock = -1; onHero(); }, 180); return; }
-    document.body.classList.toggle("nav-on", secs[0].getBoundingClientRect().top < h * .35);
+    document.body.classList.toggle("nav-on", secs[0].getBoundingClientRect().top < -h * .3);   // menu caché à l'arrivée sur les vidéos, il apparaît un peu plus bas
     let cur = 0;
     secs.forEach((el, i) => { if (el.getBoundingClientRect().top < h * .45) cur = i; });
     setOn(cur);
