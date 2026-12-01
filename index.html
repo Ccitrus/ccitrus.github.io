@@ -578,7 +578,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     const build = () => {
       W = innerWidth; H = innerHeight; dpr = Math.min(2, devicePixelRatio || 1);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      const K = W < 761 ? 6 : 7, bh = H / K * 1.75, N = 90; bands = [];
+      const K = W < 761 ? 9 : 11, bh = H / K * 1.75, N = 90; bands = [];
       for (let b = 0; b < K; b++) {
         const sd = 500 + b * 131, yc = (b + .5) * H / K, amp = H / K * .22 * (brnd(sd) - .5), dir = b % 2 ? -1 : 1;
         // trajet légèrement courbe qui dépasse largement des deux bords (trait long)
@@ -587,7 +587,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
         for (let i = 0; i <= N; i++) { const a = pts[Math.max(0, i - 1)], c = pts[Math.min(N, i + 1)], dx = c[0] - a[0], dy = c[1] - a[1], dl = Math.hypot(dx, dy) || 1; nrm.push([-dy / dl, dx / dl]); }
         // poils du pinceau : rubans longs dans le sens du trait, ceux du bord commencent plus tard et finissent plus tôt
         // -> le coup de pinceau s'affine en pointe au début et à la fin, et ses bords restent nets
-        const L = 13, lanes = [];
+        const L = 34, lanes = [];
         for (let l = 0; l < L; l++) {
           const e = Math.abs((l + .5) / L * 2 - 1), off = ((l + .5) / L - .5) * bh, hw = bh / L * (.95 + brnd(sd + l * 7) * .35);
           const s0 = .02 + e * e * .16 + brnd(sd + l * 3) * .05, s1 = .98 - e * e * .16 - brnd(sd + l * 5) * .05;
@@ -621,10 +621,10 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     const go = async () => {
       if (busy) return; busy = true; blockWheel = true;
       build(); cv.style.display = "block";
-      await anim(760, p => paint(p, 0));
+      await anim(460, p => paint(p, 0));
       root.style.scrollBehavior = "auto"; scrollTo(0, after.offsetTop); root.style.scrollBehavior = "";
-      await new Promise(r => setTimeout(r, 120));
-      await anim(720, p => paint(1, p));
+      await new Promise(r => setTimeout(r, 50));
+      await anim(440, p => paint(1, p));
       cv.style.display = ""; busy = false;
     };
     const onHeroZone = () => scrollY < after.offsetTop - 4;
