@@ -152,8 +152,8 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   .hero{justify-content:flex-start;gap:clamp(12px,2.2vh,28px);padding-top:calc(28px + 7vh);height:100vh;height:100svh;min-height:640px;box-sizing:border-box}
   .hero-name{font-size:clamp(56px,6.2vw,112px);line-height:.98}
   .hero-name span:first-child{display:block}
-  .hero-cv{height:min(76vw,38vh)}
-  .hero-intro{margin-top:-6px}
+  .hero-cv{height:min(76vw,34vh)}
+  .hero-intro{margin-top:-22px}
   #videos{padding-top:clamp(48px,8vh,96px)}
 }
 @media(prefers-reduced-transparency:reduce){.glass,.glass-top{display:none}}
@@ -314,7 +314,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   const GLOW = {"werenoi-baccha24":[60,36],"sapace-invaderz-reel":[36,36],"shenseea-baccha23-reel":[60,36],"cdb23-ampil-ampoule":[36,31],"spice-baccha24":[60,36],"offset-baccha24":[60,36],"intro-live-baccha24":[42,11],"exkalidur-reels":[36,36],"sdm-baccha23":[60,36],"cdb-official":[60,36],"ginger-celibataire":[60,25],"ginger-couple":[60,25],"ginger-goumin":[60,25],"ginger-situationship":[60,25],"ginger-2ans":[36,11],"ginger-love-story":[60,36],"uncle-dee-ginger":[60,11],"ginger-popart":[60,36]};
   const GFPS = 6, GCOLS = 10, GW = 20, GP = 8;   // GP : marge du halo autour de l'image, en mini-pixels
   const HALO = !/sanshalo/.test(location.search);   // ?sanshalo dans l'adresse : galerie sans halo (pour tester)
-  const BUILD = "01/12 13:57";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
+  const BUILD = "01/12 14:06";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
   const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -487,26 +487,32 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     const pts = (j, amp) => { let k = 0; const J = (x, y) => { k++; return [x * W + (brnd(j * 31 + k) - .5) * amp, y * H + (brnd(j * 57 + k) - .5) * amp]; };
       const P = [J(...BR[0])], out = [];
       BR.slice(1).forEach(c => { const a0 = P[P.length - 1], a1 = J(c[0], c[1]), a2 = J(c[2], c[3]), a3 = J(c[4], c[5]); P.push(a3);
-        for (let i = 1; i <= 40; i++) { const t = i / 40, u = 1 - t; out.push([u*u*u*a0[0] + 3*u*u*t*a1[0] + 3*u*t*t*a2[0] + t*t*t*a3[0], u*u*u*a0[1] + 3*u*u*t*a1[1] + 3*u*t*t*a2[1] + t*t*t*a3[1]]); } });
+        for (let i = 1; i <= 70; i++) { const t = i / 70, u = 1 - t; out.push([u*u*u*a0[0] + 3*u*u*t*a1[0] + 3*u*t*t*a2[0] + t*t*t*a3[0], u*u*u*a0[1] + 3*u*u*t*a1[1] + 3*u*t*t*a2[1] + t*t*t*a3[1]]); } });
       out.unshift(P[0]); return out; };
     const f1 = v => v.toFixed(1);
-    brush.querySelector(".bs").innerHTML = BC.map((c, j) => {
-      const q = pts(j + 1, band * 2), n = q.length, base = sw * (.7 + brnd(j * 7) * 1.1);
-      let html = "", i = Math.floor(brnd(j * 5) * 6);
+    // coups de pastel : plein de petits traits, chacun de sa couleur, un peu décalés à gauche ou à droite,
+    // légèrement en biais, avec des petites coupures et des chevauchements
+    const base = pts(0, 0), n = base.length, nrm = base.map((pt, m) => { const a = base[Math.max(0, m - 1)], b2 = base[Math.min(n - 1, m + 1)], dx = b2[0] - a[0], dy = b2[1] - a[1], dl = Math.hypot(dx, dy) || 1; return [-dy / dl, dx / dl]; });
+    let html = "";
+    for (let lane = 0; lane < 20; lane++) {
+      const drift = pts(lane + 1, band * 1.6);
+      let i = Math.floor(brnd(lane * 5) * 8), k = 0;
       while (i < n - 3) {
-        const len = 6 + Math.floor(brnd(j * 13 + i) * 34), e = Math.min(n - 1, i + len), L = [], R = [];
+        k++;
+        const r = brnd(lane * 977 + k * 13), len = 3 + Math.floor(r * r * 18), e = Math.min(n - 1, i + len);
+        const c = BC[Math.floor(brnd(lane * 31 + k * 7) * BC.length)];
+        const o0 = (brnd(lane * 53 + k * 11) - .5) * band * 1.4, o1 = o0 + (brnd(lane * 71 + k * 17) - .5) * band * .9;
+        const wide = sw * (.4 + brnd(lane * 19 + k * 3) * .75), L = [], R = [];
         for (let m = i; m <= e; m++) {
-          const a = q[Math.max(0, m - 1)], b2 = q[Math.min(n - 1, m + 1)], dx = b2[0] - a[0], dy = b2[1] - a[1], dl = Math.hypot(dx, dy) || 1;
-          const t = (m - i) / Math.max(1, e - i), taper = Math.pow(Math.sin(Math.PI * t), .6);
-          const wob = .45 + 1.1 * brnd(j * 101 + m * 3) * .5 + .55 * (Math.sin(m * .37 + j) * .5 + .5);
-          const hw = base * .5 * taper * wob, nx = -dy / dl * hw, ny = dx / dl * hw;
-          L.push(f1(q[m][0] + nx) + "," + f1(q[m][1] + ny)); R.unshift(f1(q[m][0] - nx) + "," + f1(q[m][1] - ny));
+          const t = (m - i) / Math.max(1, e - i), off = o0 + (o1 - o0) * t, taper = Math.pow(Math.sin(Math.PI * t), .55);
+          const hw = wide * .5 * taper * (.6 + .8 * brnd(lane * 131 + m)), cx = drift[m][0] + nrm[m][0] * off, cy = drift[m][1] + nrm[m][1] * off;
+          L.push(f1(cx + nrm[m][0] * hw) + "," + f1(cy + nrm[m][1] * hw)); R.unshift(f1(cx - nrm[m][0] * hw) + "," + f1(cy - nrm[m][1] * hw));
         }
-        html += `<path d="M${L.join("L")}L${R.join("L")}Z" fill="${c}"/>`;
-        i = e + 1 + Math.floor(brnd(j * 17 + i) * 4);
+        html += `<path d="M${L.join("L")}L${R.join("L")}Z" fill="${c}" opacity="${(.7 + brnd(k * 3 + lane) * .3).toFixed(2)}"/>`;
+        i = e + (brnd(lane * 41 + k) < .35 ? -1 : 1 + Math.floor(brnd(lane * 43 + k) * 3));
       }
-      return `<g opacity="${(.72 + brnd(j * 3) * .28).toFixed(2)}">${html}</g>`;
-    }).join("");
+    }
+    brush.querySelector(".bs").innerHTML = html;
   };
   drawBrush(); addEventListener("resize", drawBrush); document.fonts && document.fonts.ready.then(drawBrush);
   if (!still) {
