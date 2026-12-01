@@ -574,7 +574,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     const root = document.documentElement, after = document.querySelector(".after"), cv = document.querySelector(".wipe"), ctx = cv.getContext("2d");
     root.classList.add("wipe-on");
     // réglages choisis par Julien dans la page « Réglage transition »
-    const st = {p: [.3, 1.25, .5, 1], dIn: 350, dHold: 80, dOut: 600, tex: 25, wA: 0, wF: 1, wB: 100, wS: 20, cut: 10, fps12: false}, slow = 1;   // ligne de Julien du 1/12, 17 h 32
+    const st = {p: [.42, 0, .58, 1], dIn: 350, dHold: 80, dOut: 600, tex: 100, wA: 0, wF: 1, wB: 100, wS: 35, cut: 45, fps12: false}, slow = 1;   // ligne de Julien du 1/12, 17 h 32
     const bez = (x1, y1, x2, y2) => { const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
       const X = t => ((ax * t + bx) * t + cx) * t, Y = t => ((ay * t + by) * t + cy) * t, dX = t => (3 * ax * t + 2 * bx) * t + cx;
       return x => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x; for (let i = 0; i < 8; i++) { const e = X(t) - x, d = dX(t); if (Math.abs(e) < 1e-5) break; if (Math.abs(d) < 1e-6) break; t -= e / d; }
