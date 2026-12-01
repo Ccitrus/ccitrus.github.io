@@ -56,6 +56,7 @@ main{padding-top:clamp(40px,8vh,90px)}
 @media(max-width:1250px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
 .card{display:block;align-self:start}
+.card.slide{will-change:transform,opacity;transform-origin:50% 100%}
 .card.wide{grid-column:span 2}
 .frame{position:relative;background:var(--tile);overflow:hidden;border-radius:10px}
 /* halo façon LED de télé : une image minuscule de la vidéo en cours, floutée en JS puis agrandie derrière la vidéo
@@ -293,7 +294,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   const GLOW = {"werenoi-baccha24":[60,36],"sapace-invaderz-reel":[36,36],"shenseea-baccha23-reel":[60,36],"cdb23-ampil-ampoule":[36,31],"spice-baccha24":[60,36],"offset-baccha24":[60,36],"intro-live-baccha24":[42,11],"exkalidur-reels":[36,36],"sdm-baccha23":[60,36]};
   const GFPS = 6, GCOLS = 10, GW = 20, GP = 8;   // GP : marge du halo autour de l'image, en mini-pixels
   const HALO = !/sanshalo/.test(location.search);   // ?sanshalo dans l'adresse : galerie sans halo (pour tester)
-  const BUILD = "01/12 13:29";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
+  const BUILD = "01/12 13:31";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
   const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -415,6 +416,31 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     });
   };
   layout(); addEventListener("resize", layout); document.fonts && document.fonts.ready.then(layout);
+  // vidéos qui montent du bas une par une, dans le désordre : chaque carte a son propre retard,
+  // sa vitesse et une petite dérive gauche/droite. L'animation suit le scroll (et repart en arrière en remontant).
+  if (!still) {
+    const cards = [...grid.querySelectorAll(".card")];
+    const rnd = k => { const x = Math.sin(k * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); };
+    const fx = cards.map((c, i) => ({ c, off: .04 + rnd(i + 1) * .32, len: .42 + rnd(i + 7) * .22, dx: (rnd(i + 13) - .5) * 70, rot: (rnd(i + 21) - .5) * 4 }));
+    cards.forEach(c => c.classList.add("slide"));
+    let sRaf = 0;
+    const slideFx = () => {
+      sRaf = 0;
+      const vh = innerHeight;
+      for (const f of fx) {
+        const r = f.c.getBoundingClientRect(), t = r.top - (f.ty || 0);
+        if (t > vh * 1.4 && f.done === 0) continue;
+        const p = Math.min(1, Math.max(0, (vh * (1 - f.off) - t) / (vh * f.len)));
+        if (p === f.done) continue; f.done = p;
+        const e = 1 - Math.pow(1 - p, 3), k = 1 - e;
+        f.ty = 140 * k;
+        f.c.style.transform = k ? `translate3d(${(f.dx * k).toFixed(1)}px,${f.ty.toFixed(1)}px,0) scale(${(.84 + .16 * e).toFixed(4)}) rotate(${(f.rot * k).toFixed(2)}deg)` : "";
+        f.c.style.opacity = Math.min(1, e * 1.8).toFixed(3);
+      }
+    };
+    const sReq = () => { if (!sRaf) sRaf = requestAnimationFrame(slideFx); };
+    addEventListener("scroll", sReq, {passive: true}); addEventListener("resize", sReq); slideFx();
+  }
 
   // apparitions, fondus verre masqués sur l'intro et sur l'appel final
   const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); }), {threshold: .25});
