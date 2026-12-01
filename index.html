@@ -12,7 +12,7 @@
 /* Landing page événementiel : intro plein écran (couloir de vignettes), vidéos, à propos, appel à l'action, footer.
    Menu en pastilles fin, caché sur l'intro, qui n'apparaît qu'à partir des vidéos.
    Couleurs : blanc papier / quasi noir, des gris, pas d'accent (vert anglais testé le 29/11, retiré pour l'instant). */
-:root{color-scheme:light;--bg:#ffffff;--ink:#111;--mute:#8a8a8a;--tile:#f1f1f1;--chip:#f0f0f0;--body:#4a4a4a;--line:#e6e6e6}
+:root{color-scheme:light;--bg:#f3ede2;--ink:#141210;--mute:#6b6458;--tile:#e7dfd1;--chip:#ebe3d6;--body:#47423a;--line:#dcd3c3;--say:#1d2f6f}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip}   /* le halo déborde des vidéos : la page ne doit pas s'élargir */
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -22,10 +22,8 @@ a{color:inherit;text-decoration:none}
 
 /* cadre irrégulier façon sticker (comme le « SAY » de la vidéo Shenseea) : fond sombre aux bords tordus
    + un double décalé multicolore derrière */
-.tag{position:relative;display:inline-block;padding:.12em .34em .16em;color:#fff;isolation:isolate;transform:rotate(var(--rot,-2deg))}
-.tag::before,.tag::after{content:"";position:absolute;inset:0;clip-path:var(--shape,polygon(1% 12%,97% 0,100% 90%,3% 100%));z-index:-1}
-.tag::before{background:#111}
-.tag::after{z-index:-2;transform:translate(.07em,.09em);background:linear-gradient(100deg,#ffd400,#7dff5a 28%,#2ee6ff 50%,#ff2d6f 74%,#ff7a1a)}
+.tag{position:relative;display:inline-block;padding:.06em .3em .1em;color:#fff;isolation:isolate;transform:rotate(var(--rot,-2deg))}
+.tag::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:var(--shape,polygon(1% 12%,97% 0,100% 90%,3% 100%));background:var(--say)}
 #h-temo .tag{--rot:1.6deg;--shape:polygon(0 4%,98% 12%,100% 100%,2% 91%)}
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(2.4vw,16px,env(safe-area-inset-right,0px)) 0 max(2.4vw,16px,env(safe-area-inset-left,0px))}
 
@@ -119,12 +117,15 @@ main{padding-top:clamp(40px,8vh,90px)}
 .foot-hero .pill{background:#f4f4f4;color:#111;box-shadow:0 14px 34px -16px rgba(0,0,0,.8)}
 .foot-hero .pill .p-go{background:rgba(0,0,0,.08)}
 /* boutons au cadre irrégulier (même principe que les titres) */
-.pill.wonk{position:relative;isolation:isolate;background:none;box-shadow:none;border-radius:0;overflow:visible;--wbg:#161616;--shape:polygon(1.5% 10%,98.5% 0,100% 86%,2.5% 100%)}
-.pill.wonk::before,.pill.wonk::after{content:"";position:absolute;inset:0;clip-path:var(--shape);z-index:-1}
-.pill.wonk::before{background:var(--wbg)}
-.pill.wonk::after{z-index:-2;transform:translate(4px,5px);background:linear-gradient(100deg,#ffd400,#7dff5a 28%,#2ee6ff 50%,#ff2d6f 74%,#ff7a1a)}
+.pill.wonk{position:relative;isolation:isolate;width:auto;height:auto;padding:13px 26px 14px;gap:10px;justify-content:center;background:none;color:#fff;box-shadow:none;border-radius:0;overflow:visible;--wbg:var(--say);--shape:polygon(1.5% 12%,98.5% 0,100% 86%,2.5% 100%)}
+.pill.wonk::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:var(--shape);background:var(--wbg);transition:transform .25s ease}
 .pill.wonk:hover{box-shadow:none}
-.foot-hero .pill.wonk{--wbg:#f4f4f4;--shape:polygon(0 4%,97.5% 11%,100% 100%,1.5% 90%)}
+.pill.wonk:hover::before{transform:rotate(-1deg) scale(1.03)}
+.pill.wonk .p-txt{flex:none}
+.pill.wonk .p-ico{display:none}
+.pill.wonk .p-go{width:auto;height:auto;background:none;margin-right:-4px}
+.foot-hero .pill.wonk{--wbg:var(--bg);color:var(--ink);--shape:polygon(0 4%,97.5% 11%,100% 100%,1.5% 90%)}
+.foot-hero .pill.wonk .p-go{background:none}
 .pill.wonk .pfx{clip-path:var(--shape)}
 .foot-hero .pill:focus-visible{outline-color:#fff}
 .foot-grid{margin-top:40px}
@@ -334,7 +335,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   const GLOW = {"werenoi-baccha24":[60,36],"sapace-invaderz-reel":[36,36],"shenseea-baccha23-reel":[60,36],"cdb23-ampil-ampoule":[36,31],"spice-baccha24":[60,36],"offset-baccha24":[60,36],"intro-live-baccha24":[42,11],"exkalidur-reels":[36,36],"sdm-baccha23":[60,36],"cdb-official":[60,36],"ginger-celibataire":[60,25],"ginger-couple":[60,25],"ginger-goumin":[60,25],"ginger-situationship":[60,25],"ginger-2ans":[36,11],"ginger-love-story":[60,36],"uncle-dee-ginger":[60,11],"ginger-popart":[60,36]};
   const GFPS = 6, GCOLS = 10, GW = 20, GP = 8;   // GP : marge du halo autour de l'image, en mini-pixels
   const HALO = !/sanshalo/.test(location.search);   // ?sanshalo dans l'adresse : galerie sans halo (pour tester)
-  const BUILD = "01/12 14:41";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
+  const BUILD = "01/12 14:49";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
   const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
