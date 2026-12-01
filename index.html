@@ -192,15 +192,8 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   #videos{padding-top:clamp(48px,8vh,96px)}
 }
 @media(prefers-reduced-transparency:reduce){.glass,.glass-top{display:none}}
-/* passage accueil -> vidéos : l'accueil reste en place, des bandes de traits de pastel recouvrent l'écran
-   puis se retirent en dévoilant les vidéos (lié au scroll, dans les deux sens) */
+/* passage accueil -> vidéos : coups de pinceau joués d'un bloc au premier geste vers le bas (voir script) */
 .wipe{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:30;pointer-events:none;display:none}
-html.wipe-on .wipe{display:block}
-html.wipe-on .hero-pin{height:175vh;height:175svh}
-html.wipe-on .hero{position:sticky;top:0}
-html.wipe-on .after{position:relative;z-index:1;margin-top:-50vh;margin-top:-50svh;background:var(--bg)}
-html.wipe-on.pre .after{visibility:hidden}
-html.wipe-on.post .hero{visibility:hidden}
 
 @media(max-width:900px){.about{grid-template-columns:1fr;gap:28px}.about img{max-width:240px}}
 @media(max-width:760px){
@@ -574,64 +567,85 @@ html.wipe-on.post .hero{visibility:hidden}
   drawArrow();
   const aTick = () => { aI = (aI + 1) % 4; aSvg.forEach(([svg], j) => { svg.querySelector(".bs").innerHTML = aFrames[j][aI]; }); };
   if (!still) new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!aT) aT = setInterval(aTick, 120); } else { clearInterval(aT); aT = 0; } }).observe(arrow);
-  // transition en bandes de pastel entre l'accueil et les vidéos
+  // transition accueil -> vidéos : au premier geste vers le bas (molette, glissé, flèche, clavier), de grands coups de
+  // pinceau horizontaux (alternés gauche/droite pour garder le regard au centre) recouvrent l'écran, la page saute
+  // directement sur les vidéos, puis les coups se retirent. Pas lié au scroll : l'animation se joue d'un bloc.
   if (!still) {
-    const root = document.documentElement, pin = document.querySelector(".hero-pin"), heroEl = document.getElementById("accueil"), wsvg = document.querySelector(".wipe");
-    root.classList.add("wipe-on", "pre");
-    const C = 26, cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
-    let bands = [], lastW = 0, lastH = 0, s1 = 1, uLen = 1, raf = 0;
-    const WAVE = [[-.14,-.2],[.1,-.26,.18,.2,.42,.15],[.66,.1,.74,-.16,1.14,-.04]];
-    const ctx = wsvg.getContext("2d"); let bw = 0, dpr = 1, dirty = true;
+    const root = document.documentElement, after = document.querySelector(".after"), cv = document.querySelector(".wipe"), ctx = cv.getContext("2d");
+    root.classList.add("wipe-on");
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
+    let bands = [], W = 0, H = 0, dpr = 1, busy = false, quietT = 0, blockWheel = false;
     const build = () => {
-      const W = innerWidth, H = Math.round(wsvg.getBoundingClientRect().height) || innerHeight;
-      if (bands.length && Math.abs(W - lastW) < 2 && Math.abs(H - lastH) < 140) return;
-      lastW = W; lastH = H; dpr = Math.min(2, devicePixelRatio || 1);
-      wsvg.width = Math.round(W * dpr); wsvg.height = Math.round(H * dpr);
-      const target = W < 761 ? 115 : 165, K = Math.ceil(1.7 * H / target) + 1, sp = 1.7 / (K - 1), w = sp * H * 1.22, L = Math.max(8, Math.round(w / 11)), lw = w / L;
-      bw = w * 1.04; bands = [];
+      W = innerWidth; H = innerHeight; dpr = Math.min(2, devicePixelRatio || 1);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      const K = W < 761 ? 6 : 7, bh = H / K * 1.75, N = 90; bands = [];
       for (let b = 0; b < K; b++) {
-        const y0 = -.35 + b * sp, sd = 1000 + b * 97, pts = [];
-        let a0 = [WAVE[0][0] * W, (WAVE[0][1] + y0) * H]; pts.push(a0);
-        WAVE.slice(1).forEach(c => { const a1 = [c[0] * W, (c[1] + y0) * H], a2 = [c[2] * W, (c[3] + y0) * H], a3 = [c[4] * W, (c[5] + y0) * H];
-          for (let i = 1; i <= 60; i++) { const t = i / 60, u = 1 - t; pts.push([u*u*u*a0[0] + 3*u*u*t*a1[0] + 3*u*t*t*a2[0] + t*t*t*a3[0], u*u*u*a0[1] + 3*u*u*t*a1[1] + 3*u*t*t*a2[1] + t*t*t*a3[1]]); } a0 = a3; });
-        const n = pts.length, nrm = pts.map((pt, m) => { const a = pts[Math.max(0, m - 1)], c = pts[Math.min(n - 1, m + 1)], dx = c[0] - a[0], dy = c[1] - a[1], dl = Math.hypot(dx, dy) || 1; return [-dy / dl, dx / dl]; });
-        const ch = [];
-        for (let k = 0; k < C; k++) { const i0 = Math.floor(k * (n - 1) / C), i1 = Math.min(n - 1, Math.ceil((k + 1) * (n - 1) / C) + 1), bp = new Path2D();
-          bp.moveTo(pts[i0][0], pts[i0][1]); for (let m = i0 + 1; m <= i1; m++) bp.lineTo(pts[m][0], pts[m][1]); ch.push({back: bp, cols: new Map()}); }
-        for (let lane = 0; lane < L; lane++) {
-          const base = -w / 2 + (lane + .5) * lw; let i = Math.floor(brnd(lane * 5 + sd) * 6), q = 0;
-          while (i < n - 2) {
-            q++; const r = brnd(lane * 977 + q * 13 + sd), len = 4 + Math.floor(r * r * 16), e = Math.min(n - 1, i + len);
-            const col = BC[Math.floor(brnd(lane * 31 + q * 7 + sd) * BC.length)];
-            const o0 = base + (brnd(lane * 53 + q * 11 + sd) - .5) * lw * 1.2, o1 = o0 + (brnd(lane * 71 + q * 17 + sd) - .5) * lw;
-            const wide = lw * (1.5 + brnd(lane * 19 + q * 3 + sd) * 1.2), Lp = [], Rp = [];
-            for (let m = i; m <= e; m++) { const t = (m - i) / Math.max(1, e - i), off = o0 + (o1 - o0) * t, hw = wide * .5 * Math.pow(Math.sin(Math.PI * t), .55) * (.65 + .7 * brnd(lane * 131 + m + sd));
-              const cx = pts[m][0] + nrm[m][0] * off, cy = pts[m][1] + nrm[m][1] * off;
-              Lp.push([cx + nrm[m][0] * hw, cy + nrm[m][1] * hw]); Rp.unshift([cx - nrm[m][0] * hw, cy - nrm[m][1] * hw]); }
-            const slot = ch[Math.min(C - 1, Math.floor(i / (n - 1) * C))].cols; if (!slot.has(col)) slot.set(col, new Path2D());
-            const P = slot.get(col), all = Lp.concat(Rp); P.moveTo(all[0][0], all[0][1]); for (let m = 1; m < all.length; m++) P.lineTo(all[m][0], all[m][1]); P.closePath();
-            i = e + (brnd(lane * 41 + q + sd) < .3 ? -1 : 1 + Math.floor(brnd(lane * 43 + q + sd) * 2));
-          }
+        const sd = 500 + b * 131, yc = (b + .5) * H / K, amp = H / K * .22 * (brnd(sd) - .5), dir = b % 2 ? -1 : 1;
+        // trajet légèrement courbe qui dépasse largement des deux bords (trait long)
+        const pts = [], nrm = [];
+        for (let i = 0; i <= N; i++) { const t = i / N, x = dir > 0 ? -.18 * W + t * 1.36 * W : 1.18 * W - t * 1.36 * W; pts.push([x, yc + amp * Math.sin(t * Math.PI * 1.3 + brnd(sd + 1) * 3) + (t - .5) * H * .05 * dir]); }
+        for (let i = 0; i <= N; i++) { const a = pts[Math.max(0, i - 1)], c = pts[Math.min(N, i + 1)], dx = c[0] - a[0], dy = c[1] - a[1], dl = Math.hypot(dx, dy) || 1; nrm.push([-dy / dl, dx / dl]); }
+        // poils du pinceau : rubans longs dans le sens du trait, ceux du bord commencent plus tard et finissent plus tôt
+        // -> le coup de pinceau s'affine en pointe au début et à la fin, et ses bords restent nets
+        const L = 13, lanes = [];
+        for (let l = 0; l < L; l++) {
+          const e = Math.abs((l + .5) / L * 2 - 1), off = ((l + .5) / L - .5) * bh, hw = bh / L * (.95 + brnd(sd + l * 7) * .35);
+          const s0 = .02 + e * e * .16 + brnd(sd + l * 3) * .05, s1 = .98 - e * e * .16 - brnd(sd + l * 5) * .05;
+          lanes.push({off, hw, s0, s1, col: BC[Math.floor(brnd(sd + l * 11) * BC.length)], wob: brnd(sd + l * 13) * 6});
         }
-        bands.push({d: brnd(b * 7 + 3) * .3, ch, v: new Array(C).fill(false)});
+        bands.push({pts, nrm, lanes, d: b / K});
       }
-      dirty = true;
     };
-    const paint = () => { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, lastW, lastH);
-      ctx.strokeStyle = "#0b0b0b"; ctx.lineWidth = bw; ctx.lineCap = "round"; ctx.lineJoin = "round";
-      for (const b of bands) for (let k = 0; k < C; k++) if (b.v[k]) ctx.stroke(b.ch[k].back);
-      for (const b of bands) for (let k = 0; k < C; k++) if (b.v[k]) for (const [col, P] of b.ch[k].cols) { ctx.fillStyle = col; ctx.fill(P); } };
-    const measure = () => { s1 = Math.max(1, pin.offsetHeight - heroEl.offsetHeight); uLen = Math.max(1, innerHeight * .5); };
-    const upd = () => { raf = 0; const y = scrollY;
-      root.classList.toggle("pre", y < s1); root.classList.toggle("post", y >= s1);
-      const c0 = s1 * .06, cov = cl((y - c0) / (s1 * .97 - c0)), unc = cl((y - s1) / uLen);
-      for (const b of bands) { const a = cl((cov - b.d) / .7), u = cl((unc - b.d * .8) / .76);
-        for (let k = 0; k < C; k++) { const on = k / C < a && k / C >= u; if (on !== b.v[k]) { b.v[k] = on; dirty = true; } } }
-      if (dirty) { dirty = false; paint(); } };
-    const req = () => { if (!raf) raf = requestAnimationFrame(upd); };
-    build(); measure(); upd();
-    addEventListener("scroll", req, {passive: true});
-    addEventListener("resize", () => { build(); measure(); upd(); });
+    // dessine chaque ruban entre les positions a et z (0..1 le long du trait)
+    const paint = (cover, uncover) => {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      const N = 90;
+      for (const b of bands) {
+        const head = ease(cl((cover - b.d * .45) / .55)), tail = ease(cl((uncover - b.d * .45) / .55));
+        if (head <= tail) continue;
+        for (const ln of b.lanes) {
+          const a = Math.max(ln.s0, tail * 1.05 - .02), z = Math.min(ln.s1, ln.s0 + (ln.s1 - ln.s0) * head * 1.02);
+          if (z <= a) continue;
+          const i0 = Math.floor(a * N), i1 = Math.ceil(z * N), Lp = [], Rp = [];
+          for (let i = i0; i <= i1; i++) {
+            const t = (i / N - ln.s0) / (ln.s1 - ln.s0), tip = Math.pow(cl(Math.min(t, 1 - t) / .12), .6);   // pointe aux deux bouts du ruban
+            const win = Math.pow(cl(Math.min(i / N - a, z - i / N) / .05), .5), w = ln.hw * (.55 + .45 * tip) * (.15 + .85 * win) * (1 + .12 * Math.sin(i * .45 + ln.wob)), o = ln.off, p = b.pts[i], n = b.nrm[i];
+            Lp.push([p[0] + n[0] * (o + w), p[1] + n[1] * (o + w)]); Rp.unshift([p[0] + n[0] * (o - w), p[1] + n[1] * (o - w)]);
+          }
+          const all = Lp.concat(Rp); ctx.beginPath(); ctx.moveTo(all[0][0], all[0][1]); for (let m = 1; m < all.length; m++) ctx.lineTo(all[m][0], all[m][1]);
+          ctx.closePath(); ctx.fillStyle = ln.col; ctx.fill();
+        }
+      }
+    };
+    const anim = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = now => { const p = cl((now - t0) / ms); fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+    const go = async () => {
+      if (busy) return; busy = true; blockWheel = true;
+      build(); cv.style.display = "block";
+      await anim(760, p => paint(p, 0));
+      root.style.scrollBehavior = "auto"; scrollTo(0, after.offsetTop); root.style.scrollBehavior = "";
+      await new Promise(r => setTimeout(r, 120));
+      await anim(720, p => paint(1, p));
+      cv.style.display = ""; busy = false;
+    };
+    const onHeroZone = () => scrollY < after.offsetTop - 4;
+    // molette : on bloque tant que l'animation tourne, et ensuite jusqu'à ce que l'inertie du trackpad se calme
+    addEventListener("wheel", e => {
+      if (blockWheel) { e.preventDefault(); clearTimeout(quietT); quietT = setTimeout(() => { if (!busy) blockWheel = false; else quietT = setTimeout(() => blockWheel = busy, 200); }, 160); return; }
+      if (e.deltaY > 4 && onHeroZone() && !e.ctrlKey) { e.preventDefault(); go(); clearTimeout(quietT); quietT = setTimeout(function q() { if (busy) quietT = setTimeout(q, 160); else blockWheel = false; }, 160); }
+    }, {passive: false});
+    // téléphone : un glissé vers le haut sur l'accueil déclenche l'animation (la page ne défile pas toute seule)
+    let ty = null;
+    addEventListener("touchstart", e => { ty = e.touches[0].clientY; }, {passive: true});
+    addEventListener("touchmove", e => {
+      if (busy) { e.preventDefault(); return; }
+      if (ty === null || !onHeroZone()) return;
+      const dy = ty - e.touches[0].clientY;
+      if (dy > 0) e.preventDefault();
+      if (dy > 18) { ty = null; go(); }
+    }, {passive: false});
+    addEventListener("keydown", e => { if (["ArrowDown", "PageDown", " "].includes(e.key) && onHeroZone() && !e.target.closest("input,textarea")) { e.preventDefault(); go(); } });
+    document.querySelector(".h-arrow").addEventListener("click", e => { e.preventDefault(); go(); });
+    addEventListener("resize", () => { if (!busy) build(); });
   }
   // défilement plus fluide à la molette (ordinateur) : la page glisse vers la position visée au lieu de sauter par crans
   if (!still && matchMedia("(pointer: fine)").matches) {
