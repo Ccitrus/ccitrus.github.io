@@ -7,7 +7,7 @@
 <meta name="description" content="Julien Vuattoux, réalisateur vidéo à Montpellier : aftermovies, teasers et reels pour festivals et événements. Du tournage à l'étalonnage.">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Luckiest+Guy&display=swap" rel="stylesheet">
 <style>
 /* Landing page événementiel : intro plein écran (couloir de vignettes), vidéos, à propos, appel à l'action, footer.
    Menu en pastilles fin, caché sur l'intro, qui n'apparaît qu'à partir des vidéos.
@@ -17,7 +17,8 @@
 html{scroll-behavior:smooth;overflow-x:clip}   /* le halo déborde des vidéos : la page ne doit pas s'élargir */
 body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
-.serif{font-family:"Newsreader",Georgia,serif;font-optical-sizing:auto;font-weight:400}
+/* titres : police grasse dessinée à la main (test du 1/12, à la place du Newsreader à empattements) */
+.serif{font-family:"Luckiest Guy","Host Grotesk",system-ui,sans-serif;font-weight:400;letter-spacing:.01em !important}
 .wrap{max-width:1320px;margin:0 auto;padding:0 max(2.4vw,16px,env(safe-area-inset-right,0px)) 0 max(2.4vw,16px,env(safe-area-inset-left,0px))}
 
 /* bouton sombre façon Melius : icône, texte, rond avec flèche */
@@ -33,7 +34,7 @@ a{color:inherit;text-decoration:none}
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,3.4vh,40px);padding:calc(env(safe-area-inset-top,0px) + 28px) 0 calc(env(safe-area-inset-bottom,0px) + 36px);text-align:center;overflow:hidden}
 .hero-head,.hero-intro,.hero .pill{position:relative;z-index:2}
 .hero-head{padding:0 16px}
-.hero-name{margin:0;font-size:clamp(50px,6.4vw,100px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.hero-name{margin:0;font-size:clamp(46px,6vw,96px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
 .hero-name span{white-space:nowrap}
 .hero-cv{position:relative;flex:none;width:100%;height:min(76vw,50vh)}
 .world{position:absolute;left:50%;top:50%;isolation:isolate}
@@ -89,7 +90,7 @@ main{padding-top:clamp(40px,8vh,90px)}
 .temo .sec-head{justify-content:center;text-align:center}
 .temo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin:28px 0 0;padding:0;list-style:none}
 .temo figure{margin:0;display:flex;flex-direction:column;gap:18px;padding-top:20px;border-top:1px solid var(--line)}
-.temo blockquote{margin:0;font-size:clamp(19px,1.6vw,22px);line-height:1.35;letter-spacing:-.01em}
+.temo blockquote{margin:0;font-size:clamp(17px,1.4vw,19px);line-height:1.5;color:#2a2a2a}
 .temo figcaption{font-size:14px;line-height:1.45;color:var(--mute)}
 .temo figcaption b{display:block;font-weight:500;color:var(--ink)}
 @media(max-width:760px){.temo-grid{grid-template-columns:1fr;gap:34px}.temo figure{text-align:center;align-items:center}}
@@ -111,7 +112,7 @@ main{padding-top:clamp(40px,8vh,90px)}
 .foot-hero .pill .p-go{background:rgba(0,0,0,.08)}
 .foot-hero .pill:focus-visible{outline-color:#fff}
 .foot-grid{margin-top:40px}
-.foot-cta{margin:0;font-size:clamp(42px,6.4vw,92px);line-height:1;letter-spacing:-.035em}
+.foot-cta{margin:0;font-size:clamp(38px,5.8vw,84px);line-height:1.02;letter-spacing:-.035em}
 .foot-cta .cta-sub{display:block;margin-top:clamp(30px,3.4vw,46px);font:400 16px/1.5 "Host Grotesk",system-ui,sans-serif;letter-spacing:0;color:var(--body)}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;padding:44px 0 36px;border-top:1px solid var(--line)}
 .fg h3{margin:0 0 12px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
@@ -120,7 +121,7 @@ main{padding-top:clamp(40px,8vh,90px)}
 .fg-name{margin:0 0 8px;font-size:28px;line-height:1.1;letter-spacing:-.025em}
 .fg-brand p{margin:0;color:var(--body)}
 .fg-soon span{color:var(--mute)}
-.fg-word{margin:6px 0 0;font-size:min(13.4vw,190px);line-height:.9;letter-spacing:-.05em;white-space:nowrap;text-align:center;overflow:hidden}
+.fg-word{margin:6px 0 0;font-size:min(9.4vw,150px);line-height:.9;letter-spacing:-.05em;white-space:nowrap;text-align:center;overflow:hidden}
 .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:22px;padding:18px 0 calc(env(safe-area-inset-bottom,0px) + 26px);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 .foot-row a:hover{color:var(--ink)}
 .reveal{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
@@ -157,7 +158,7 @@ body.nav-on .topnav{opacity:1;visibility:visible;transform:translate(-50%,0);tra
 body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glass-top{opacity:0}
 @media(min-width:761px){.glass{height:96px}.glass-top{height:72px}
   .hero{justify-content:flex-start;gap:clamp(12px,2.2vh,28px);padding-top:calc(28px + 7vh);height:100vh;height:100svh;min-height:640px;box-sizing:border-box}
-  .hero-name{font-size:clamp(56px,6.2vw,112px);line-height:.98}
+  .hero-name{font-size:clamp(54px,5.8vw,104px);line-height:1}
   .hero-name span:first-child{display:block}
   .hero-cv{height:min(76vw,34vh)}
   .hero-intro{margin-top:-22px}
@@ -219,9 +220,9 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   <section class="temo" id="temoignages" aria-labelledby="h-temo">
     <div class="sec-head reveal"><h2 id="h-temo" class="serif">Ils en parlent</h2></div>
     <ul class="temo-grid">
-      <li class="reveal"><figure><blockquote class="serif">« Je travaille régulièrement avec Julien pour la création de snack content pour la marque Ford. Rapide et créatif, c'est le monteur vidéaste qu'il vous faut. »</blockquote><figcaption><b>Nadia Smail</b>Responsable marketing Ford, Groupe GRIM</figcaption></figure></li>
-      <li class="reveal d2"><figure><blockquote class="serif">« J'ai pu travailler avec Julien pendant 2 ans. Réactif et créatif, il a une bonne logique dans la création artistique et m'a aidé à gagner en efficacité. »</blockquote><figcaption><b>Cyrille Beaudry</b>Fondateur, Moved By Design</figcaption></figure></li>
-      <li class="reveal d2"><figure><blockquote class="serif">« J'ai commandé une vidéo à Julien. Très professionnel du début à la fin, avec les résultats que j'attendais. »</blockquote><figcaption><b>Yan Holtz</b>Fondateur, DataViz Universe</figcaption></figure></li>
+      <li class="reveal"><figure><blockquote>« Je travaille régulièrement avec Julien pour la création de snack content pour la marque Ford. Rapide et créatif, c'est le monteur vidéaste qu'il vous faut. »</blockquote><figcaption><b>Nadia Smail</b>Responsable marketing Ford, Groupe GRIM</figcaption></figure></li>
+      <li class="reveal d2"><figure><blockquote>« J'ai pu travailler avec Julien pendant 2 ans. Réactif et créatif, il a une bonne logique dans la création artistique et m'a aidé à gagner en efficacité. »</blockquote><figcaption><b>Cyrille Beaudry</b>Fondateur, Moved By Design</figcaption></figure></li>
+      <li class="reveal d2"><figure><blockquote>« J'ai commandé une vidéo à Julien. Très professionnel du début à la fin, avec les résultats que j'attendais. »</blockquote><figcaption><b>Yan Holtz</b>Fondateur, DataViz Universe</figcaption></figure></li>
     </ul>
   </section>
 </main>
@@ -317,7 +318,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   const GLOW = {"werenoi-baccha24":[60,36],"sapace-invaderz-reel":[36,36],"shenseea-baccha23-reel":[60,36],"cdb23-ampil-ampoule":[36,31],"spice-baccha24":[60,36],"offset-baccha24":[60,36],"intro-live-baccha24":[42,11],"exkalidur-reels":[36,36],"sdm-baccha23":[60,36],"cdb-official":[60,36],"ginger-celibataire":[60,25],"ginger-couple":[60,25],"ginger-goumin":[60,25],"ginger-situationship":[60,25],"ginger-2ans":[36,11],"ginger-love-story":[60,36],"uncle-dee-ginger":[60,11],"ginger-popart":[60,36]};
   const GFPS = 6, GCOLS = 10, GW = 20, GP = 8;   // GP : marge du halo autour de l'image, en mini-pixels
   const HALO = !/sanshalo/.test(location.search);   // ?sanshalo dans l'adresse : galerie sans halo (pour tester)
-  const BUILD = "01/12 14:19";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
+  const BUILD = "01/12 14:29";   // affiché avec ?debug, pour vérifier qu'on voit bien la dernière version
   const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -479,13 +480,13 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   const brnd = k => { const x = Math.sin(k * 91.17 + 12.3) * 24634.6345; return x - Math.floor(x); };
   // traits de pastel le long d'une courbe (format BR) : plein de petits coups pointus, chacun de sa couleur,
   // décalés à gauche ou à droite, avec coupures et chevauchements ; un masque les révèle en se dessinant
-  const pastel = (svg, curve, W, H, sw, band, lanes, seed) => {
+  const pastel = (svg, curve, W, H, sw, band, lanes, seed, jit = 0) => {
     const path = (j, amp) => { let k = 0; const P = (x, y) => { k++; return `${(x * W + (brnd(j * 31 + k + seed) - .5) * amp).toFixed(1)},${(y * H + (brnd(j * 57 + k + seed) - .5) * amp).toFixed(1)}`; };
       return "M" + P(...curve[0]) + curve.slice(1).map(c => " C" + P(c[0], c[1]) + " " + P(c[2], c[3]) + " " + P(c[4], c[5])).join(""); };
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     svg.querySelector(".bm").setAttribute("d", path(0, 0));
     svg.querySelector(".bm").setAttribute("stroke-width", (band * 3).toFixed(1));
-    const pts = (j, amp) => { let k = 0; const J = (x, y) => { k++; return [x * W + (brnd(j * 31 + k + seed) - .5) * amp, y * H + (brnd(j * 57 + k + seed) - .5) * amp]; };
+    const pts = (j, amp) => { let k = 0; const J = (x, y) => { k++; const jx = jit ? (brnd(j * 7 + k * 3 + jit * 977) - .5) * band * .9 : 0, jy = jit ? (brnd(j * 11 + k * 5 + jit * 613) - .5) * band * .9 : 0; return [x * W + (brnd(j * 31 + k + seed) - .5) * amp + jx, y * H + (brnd(j * 57 + k + seed) - .5) * amp + jy]; };
       const P = [J(...curve[0])], out = [];
       curve.slice(1).forEach(c => { const a0 = P[P.length - 1], a1 = J(c[0], c[1]), a2 = J(c[2], c[3]), a3 = J(c[4], c[5]); P.push(a3);
         for (let i = 1; i <= 70; i++) { const t = i / 70, u = 1 - t; out.push([u*u*u*a0[0] + 3*u*u*t*a1[0] + 3*u*t*t*a2[0] + t*t*t*a3[0], u*u*u*a0[1] + 3*u*u*t*a1[1] + 3*u*t*t*a2[1] + t*t*t*a3[1]]); } });
@@ -504,14 +505,16 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
         const wide = sw * (.4 + brnd(lane * 19 + k * 3 + seed) * .75), L = [], R = [];
         for (let m = i; m <= e; m++) {
           const t = (m - i) / Math.max(1, e - i), off = o0 + (o1 - o0) * t, taper = Math.pow(Math.sin(Math.PI * t), .55);
-          const hw = wide * .5 * taper * (.6 + .8 * brnd(lane * 131 + m + seed)), cx = drift[m][0] + nrm[m][0] * off, cy = drift[m][1] + nrm[m][1] * off;
+          const hw = wide * .5 * taper * (.6 + .8 * brnd(lane * 131 + m + seed + jit * 37)), cx = drift[m][0] + nrm[m][0] * off, cy = drift[m][1] + nrm[m][1] * off;
           L.push(f1(cx + nrm[m][0] * hw) + "," + f1(cy + nrm[m][1] * hw)); R.unshift(f1(cx - nrm[m][0] * hw) + "," + f1(cy - nrm[m][1] * hw));
         }
         html += `<path d="M${L.join("L")}L${R.join("L")}Z" fill="${c}" opacity="${(.7 + brnd(k * 3 + lane + seed) * .3).toFixed(2)}"/>`;
         i = e + (brnd(lane * 41 + k + seed) < .35 ? -1 : 1 + Math.floor(brnd(lane * 43 + k + seed) * 3));
       }
     }
+    if (jit) return html;
     svg.querySelector(".bs").innerHTML = html;
+    return html;
   };
   const drawBrush = () => {
     const w = ctaT.offsetWidth, h = ctaT.offsetHeight, px = Math.max(10, Math.min(w * .07, (innerWidth - w) / 2 - 10)), py = Math.max(18, h * .26), W = w + px * 2, H = h + py * 2;
@@ -521,8 +524,30 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
   // bouton d'accueil : une vague de traits qui traverse le bouton au survol
   const PB = [[-.04,.62],[.10,.05,.24,.02,.33,.48],[.42,.96,.56,1.0,.64,.52],[.72,.02,.86,.0,.93,.42],[.98,.75,1.02,.6,1.05,.35]];
   const heroBtn = document.querySelector(".pill-fx"), pfx = heroBtn.querySelector(".pfx");
-  const drawBtn = () => { const W = heroBtn.offsetWidth, H = heroBtn.offsetHeight; if (W) pastel(pfx, PB, W, H, 2.6, H * .16, 14, 400); };
-  drawBtn(); addEventListener("resize", drawBtn);
+  // au survol, les traits « tremblent » : on alterne 4 versions un peu décalées du dessin (effet ligne fragile, dessin animé)
+  let btnFrames = [], boilT = 0, boilI = 0;
+  const drawBtn = () => { const W = heroBtn.offsetWidth, H = heroBtn.offsetHeight; if (!W) return;
+    btnFrames = [pastel(pfx, PB, W, H, 2.6, H * .16, 14, 400)]; for (let f = 1; f < 4; f++) btnFrames.push(pastel(pfx, PB, W, H, 2.6, H * .16, 14, 400, f)); };
+  drawBtn(); addEventListener("resize", drawBtn); document.fonts && document.fonts.ready.then(drawBtn);
+  const boilOn = () => { if (still || boilT) return; boilT = setInterval(() => { boilI = (boilI + 1) % btnFrames.length; pfx.querySelector(".bs").innerHTML = btnFrames[boilI]; }, 110); };
+  const boilOff = () => { clearInterval(boilT); boilT = 0; setTimeout(() => { if (!boilT) { boilI = 0; pfx.querySelector(".bs").innerHTML = btnFrames[0] || ""; } }, 500); };
+  heroBtn.addEventListener("pointerenter", boilOn); heroBtn.addEventListener("pointerleave", boilOff);
+  heroBtn.addEventListener("focus", boilOn); heroBtn.addEventListener("blur", boilOff);
+  heroBtn.addEventListener("touchstart", () => { boilOn(); setTimeout(boilOff, 900); }, {passive: true});
+  // défilement plus fluide à la molette (ordinateur) : la page glisse vers la position visée au lieu de sauter par crans
+  if (!still && matchMedia("(pointer: fine)").matches) {
+    let target = scrollY, cur = scrollY, run = false;
+    const maxY = () => document.documentElement.scrollHeight - innerHeight;
+    const step = () => { cur += (target - cur) * .12; if (Math.abs(target - cur) < .5) { cur = target; run = false; } scrollTo({top: cur, behavior: "instant"}); if (run) requestAnimationFrame(step); };
+    addEventListener("wheel", e => {
+      if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      if (!run) { cur = scrollY; target = scrollY; }
+      target = Math.max(0, Math.min(maxY(), target + e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1)));
+      if (!run) { run = true; requestAnimationFrame(step); }
+    }, {passive: false});
+    addEventListener("scroll", () => { if (!run) { cur = target = scrollY; } }, {passive: true});
+  }
   drawBrush(); addEventListener("resize", drawBrush); document.fonts && document.fonts.ready.then(drawBrush);
   if (!still) {
     let ctaRaf = 0;
