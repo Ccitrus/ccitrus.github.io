@@ -582,6 +582,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     const root = document.documentElement, after = document.querySelector(".after"), cv = document.querySelector(".wipe"), ctx = cv.getContext("2d");
     root.classList.add("wipe-on");
     // réglages choisis par Julien dans la page « Réglage transition »
+    const NP = 700;   // points par gribouillis
     const st = {p: [.42, 0, .58, 1], dIn: 350, dHold: 80, dOut: 600, tex: 100, wA: 0, wF: 1, wB: 100, wS: 35, cut: 45, fps12: false}, slow = 1;   // ligne de Julien du 1/12, 17 h 32
     const bez = (x1, y1, x2, y2) => { const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
       const X = t => ((ax * t + bx) * t + cx) * t, Y = t => ((ay * t + by) * t + cy) * t, dX = t => (3 * ax * t + 2 * bx) * t + cx;
@@ -593,41 +594,45 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     const cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
     let bands = [], W = 0, H = 0, dpr = 1;
     const build = () => { W = innerWidth; H = innerHeight; dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      const x = st.tex / 100 * 1.08, K = W < 761 ? 9 : 11, bh = H / K * 1.75, N = 90; bands = [];
-      for (let b = 0; b < K; b++) { const sd = 500 + b * 131, yc = (b + .5) * H / K, amp = H / K * .22 * (BRND(sd) - .5), dir = b % 2 ? -1 : 1, pts = [], nrm = [];
-        for (let i = 0; i <= N; i++) { const t = i / N, px = dir > 0 ? -.18 * W + t * 1.36 * W : 1.18 * W - t * 1.36 * W; pts.push([px, yc + amp * Math.sin(t * Math.PI * 1.3 + BRND(sd + 1) * 3) + (t - .5) * H * .05 * dir]); }
+      const x = st.tex / 100 * 1.08, K = 2, D = Math.hypot(W, H), bh = D * .14, N = NP; bands = [];
+      // gribouillis 1 (« rouge ») : part d'en haut à gauche et descend vers le bas à droite ; gribouillis 2 (« vert ») :
+        // part d'en haut à droite et descend vers le bas à gauche. Chacun va et vient en zigzag en travers de sa direction.
+        for (let b = 0; b < K; b++) { const sd = 500 + b * 131, dir = b ? -1 : 1, S = [b ? 1.05 * W : -.05 * W, -.4 * H], E = [b ? .05 * W : .95 * W, 1.4 * H],
+          tx = E[0] - S[0], ty = E[1] - S[1], tl = Math.hypot(tx, ty), qx = -ty / tl, qy = tx / tl, A = D * .4, T = Math.max(6, Math.round(tl / (bh * .5))), yc = H / 2, pts = [], nrm = [];
+        for (let i = 0; i <= N; i++) { const u = i / N, sw = Math.sin(Math.PI * u * T + Math.PI / 2), zz = Math.sign(sw) * Math.pow(Math.abs(sw), .7), n1 = (BRND(sd + Math.floor(u * T + .5)) - .5) * .3, k = A * zz * (1 + n1) * dir;
+          pts.push([S[0] + tx * u + qx * k, S[1] + ty * u + qy * k]); }
         for (let i = 0; i <= N; i++) { const a = pts[Math.max(0, i - 1)], c = pts[Math.min(N, i + 1)], dx = c[0] - a[0], dy = c[1] - a[1], dl = Math.hypot(dx, dy) || 1; nrm.push([-dy / dl, dx / dl]); }
         const L = 34, lanes = [];
         for (let l = 0; l < L; l++) { const e = Math.abs((l + .5) / L * 2 - 1), off = ((l + .5) / L - .5) * bh, hw = bh / L * (.95 + BRND(sd + l * 7) * .35), r = BRND(sd + l * 17);
           const lt = r < .18 * x ? 1 - .28 * x + BRND(sd + l * 19) * .1 * x : r > 1 - .14 * x ? 1 + .14 * x : 1 - .1 * x + BRND(sd + l * 23) * .16 * x;
-          lanes.push({off, hw, s0: .005 + BRND(sd + l * 3) * .02, s1: .98 - e * e * .16 - BRND(sd + l * 5) * .05, col: grad(cl((yc + off) / H + (BRND(sd + l * 11) - .5) * .1), lt), wob: BRND(sd + l * 13) * 6, jz: BRND(sd + l * 37) - .5, ph: BRND(sd + l * 29) * 6.28, fq: .7 + BRND(sd + l * 31) * .8}); }
+          lanes.push({off, hw, s0: .005 + BRND(sd + l * 3) * .02, s1: .995 - e * e * .03 - BRND(sd + l * 5) * .04, tl: .004 + Math.pow(BRND(sd + l * 59), 2) * .05, tw: BRND(sd + l * 61) < .4 ? .05 + BRND(sd + l * 67) * .2 : .45 + BRND(sd + l * 67) * .55, wl: .002 + BRND(sd + l * 71) * .02, lt, col: grad(cl((yc + off) / H + (BRND(sd + l * 11) - .5) * .1), lt), wob: BRND(sd + l * 13) * 6, jz: BRND(sd + l * 37) - .5, ph: BRND(sd + l * 29) * 6.28, fq: .7 + BRND(sd + l * 31) * .8}); }
         // cassures (comme le coup de crayon de « Un projet vidéo en tête ? ») : chaque poil est coupé en petits coups
         // de longueurs variées, légèrement décalés de côté, effilés aux deux bouts, avec chevauchements et petits trous
         const c = st.cut / 100;
-        lanes.forEach((ln, l) => { ln.segs = []; if (!c) { ln.segs.push({i0: 0, i1: N, o0: 0, o1: 0, ws: 1}); return; }
+        lanes.forEach((ln, l) => { ln.pal = Array.from({length: 25}, (_, q) => grad(q / 24, ln.lt)); ln.segs = []; if (!c) { ln.segs.push({i0: 0, i1: N, o0: 0, o1: 0, ws: 1}); return; }
           let i = Math.floor(BRND(sd + l * 5 + 7) * 4) - 3 - N, k = 0;
           while (i < 2 * N) { k++; const r = BRND(sd * 3 + l * 977 + k * 13), len = 3 + Math.floor(r * r * N * Math.pow(1.05 - c, 1.6)), e = i + len;
             const o0 = (BRND(sd + l * 53 + k * 11) - .5) * ln.hw * 1.6 * c, o1 = o0 + (BRND(sd + l * 71 + k * 17) - .5) * ln.hw * c;
-            ln.segs.push({i0: i, i1: e, o0, o1, ws: .75 + BRND(sd + l * 19 + k * 3) * .6 * c + .25 * (1 - c)});
+            ln.segs.push({i0: i, i1: e, cj: (BRND(sd + l * 83 + k) - .5) * .08, o0, o1, ws: .75 + BRND(sd + l * 19 + k * 3) * .6 * c + .25 * (1 - c)});
             i = e + (BRND(sd + l * 41 + k) < .35 ? -1 : 1 + Math.floor(BRND(sd + l * 43 + k) * 2.5 * c)); } });
-        bands.push({pts, nrm, lanes, yc, pk: .45 + BRND(sd + 9) * 1.1, d: b / K, ph: BRND(sd + 2) * 6.28, v1: .7 + BRND(sd + 4) * .6, v2: .7 + BRND(sd + 6) * .6, wy: st.wA / 100 * H / K * .6}); } };
+        bands.push({pts, nrm, lanes, yc, bh, pk: .45 + BRND(sd + 9) * 1.1, d: b * .35, ph: BRND(sd + 2) * 6.28, v1: .7 + BRND(sd + 4) * .6, v2: .7 + BRND(sd + 6) * .6, wy: st.wA / 100 * H / K * .6}); } };
     let tnow = 0, t0play = 0;   // temps écoulé (s) : fait avancer les ondulations si le wiggle est animé
     let ease = bez(...st.p);
-    const paint = (cover, uncover, hf = 0) => { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); const N = 90;
+    const paint = (cover, uncover, hf = 0) => { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); const N = NP;
       tnow = (performance.now() - t0play) / 1000 / slow; if (st.fps12) tnow = Math.floor(tnow * 12) / 12; const sp = st.wS / 100 * 22;
       for (const b of bands) { const head = Math.max(hf * b.pk, ease(cl((cover - b.d * .45) / .55))), tail = ease(cl((uncover - b.d * .45) / .55)); if (head <= tail) continue;
         // fond de peinture sous les poils : bouche les trous laissés par les cassures (début du coup bien rempli)
-        { const a0 = Math.max(0, Math.floor((tail * 1.05 - .02) * N)), z0 = Math.min(N, Math.ceil((.02 + .9 * Math.min(head, 1.1)) * N)), hb = H / bands.length * .8, Lb = [], Rb = [];
-          if (z0 - a0 > 1) { for (let i = a0; i <= z0; i++) { const s = i / N * st.wF * 2 * Math.PI, p0 = b.pts[i], n = b.nrm[i], y = p0[1] + b.wy * (.65 * Math.sin(s + b.ph) + .35 * Math.sin(s * 2.3 + b.ph * 1.7)), hw = hb * Math.pow(cl(Math.min(i - a0, z0 - i) / 6), .5);
-            Lb.push([p0[0] + n[0] * hw, y + n[1] * hw]); Rb.unshift([p0[0] - n[0] * hw, y - n[1] * hw]); }
-            const al = Lb.concat(Rb); ctx.beginPath(); ctx.moveTo(al[0][0], al[0][1]); for (let m = 1; m < al.length; m++) ctx.lineTo(al[m][0], al[m][1]); ctx.closePath(); ctx.fillStyle = grad(cl(b.yc / H), .9); ctx.fill(); } }
-        for (const ln of b.lanes) { const a = Math.max(ln.s0, tail * 1.05 - .02), z = Math.min(ln.s1, ln.s0 + (ln.s1 - ln.s0) * Math.min(head, 1.2) * 1.02 + ln.jz * .09 * Math.min(1, head * 5) * (1 - Math.min(1, head))); if (z <= a) continue;
-          const A = Math.floor(a * N), Z = Math.min(N, Math.ceil(z * N)), cc = st.cut / 100, fl = ln.segs.length > 1 ? ((tnow * sp * 6 * (.85 + ln.fq * .2)) % N + N) % N : 0;
+        { const a0 = Math.max(0, Math.floor((tail * 1.05 - .02) * N)), z0 = Math.min(N, Math.ceil((.005 + .97 * Math.min(head, 1.05)) * N)), hb = b.bh * .44;
+          for (let c0 = a0; c0 < z0; c0 += 24) { const c1 = Math.min(z0, c0 + 25), Lb = [], Rb = [];
+            for (let i = c0; i <= c1; i++) { const p0 = b.pts[i], n = b.nrm[i], hw = hb * Math.pow(cl(Math.min(i - a0, z0 - i) / 8), .5); Lb.push([p0[0] + n[0] * hw, p0[1] + n[1] * hw]); Rb.unshift([p0[0] - n[0] * hw, p0[1] - n[1] * hw]); }
+            const al = Lb.concat(Rb); ctx.beginPath(); ctx.moveTo(al[0][0], al[0][1]); for (let m = 1; m < al.length; m++) ctx.lineTo(al[m][0], al[m][1]); ctx.closePath(); ctx.fillStyle = grad(cl(b.pts[Math.round((c0 + c1) / 2)][1] / H), .9); ctx.fill(); } }
+        for (const ln of b.lanes) { const a = Math.max(ln.s0, tail * 1.05 - .02), z = Math.min(ln.s1, ln.s0 + (ln.s1 - ln.s0) * Math.min(head, 1.2) * 1.02 + ln.jz * .03 * Math.min(1, head * 5) * (1 - Math.min(1, head))); if (z <= a) continue;
+          const A = Math.floor(a * N), Z = Math.min(N, Math.ceil(z * N)), cc = st.cut / 100, fl = ln.segs.length > 1 ? ((tnow * sp * 6 * N / 90 * (.85 + ln.fq * .2)) % N + N) % N : 0;
           for (const sg of ln.segs) { const g0 = sg.i0 + fl, g1 = sg.i1 + fl, i0 = Math.max(A, Math.ceil(g0)), i1 = Math.min(Z, Math.floor(g1)); if (i1 - i0 < 1) continue; const Lp = [], Rp = [];
-          for (let i = i0; i <= i1; i++) { const ts = (i - g0) / Math.max(1, g1 - g0), segT = cc ? Math.pow(Math.max(.02, Math.sin(Math.PI * ts)), .55 * cc) : 1; const t = (i / N - ln.s0) / (ln.s1 - ln.s0), tip = Math.pow(cl(Math.min(t, 1 - t) / .12), .6), win = Math.pow(cl(Math.min(i / N - a, z - i / N) / .05), .5);
-            const w = ln.hw * sg.ws * segT * (1 + .6 * cc) * (.55 + .45 * tip) * (.15 + .85 * win) * (1 + .12 * Math.sin(i * .45 + ln.wob)), p0 = b.pts[i], s = i / N * st.wF * 2 * Math.PI, p = [p0[0], p0[1] + b.wy * (.65 * Math.sin(s + b.ph) + .35 * Math.sin(s * 2.3 + b.ph * 1.7) + 0)], n = b.nrm[i], o = ln.off + sg.o0 + (sg.o1 - sg.o0) * ts + st.wB / 100 * ln.hw * 3 * Math.sin(i / N * st.wF * ln.fq * 2 * Math.PI + ln.ph);
+          for (let i = i0; i <= i1; i++) { const ts = (i - g0) / Math.max(1, g1 - g0), segT = cc ? Math.pow(Math.max(.02, Math.sin(Math.PI * ts)), .55 * cc) : 1; const t = (i / N - ln.s0) / (ln.s1 - ln.s0), tip = Math.pow(cl(Math.min(t / .004, (1 - t) / ln.tl)), .6), win = Math.pow(cl(Math.min((i / N - a) / .004, (z - i / N) / ln.wl)), .5);
+            const w = ln.hw * sg.ws * segT * (1 + .6 * cc) * (ln.tw + (1 - ln.tw) * tip) * (ln.tw * .5 + (1 - ln.tw * .5) * win) * (1 + .12 * Math.sin(i * .45 + ln.wob)), p0 = b.pts[i], s = i / N * st.wF * 2 * Math.PI, p = [p0[0], p0[1] + b.wy * (.65 * Math.sin(s + b.ph) + .35 * Math.sin(s * 2.3 + b.ph * 1.7) + 0)], n = b.nrm[i], o = ln.off + sg.o0 + (sg.o1 - sg.o0) * ts + st.wB / 100 * ln.hw * 3 * Math.sin(i / N * st.wF * ln.fq * 2 * Math.PI + ln.ph);
             Lp.push([p[0] + n[0] * (o + w), p[1] + n[1] * (o + w)]); Rp.unshift([p[0] + n[0] * (o - w), p[1] + n[1] * (o - w)]); }
-          const all = Lp.concat(Rp); ctx.beginPath(); ctx.moveTo(all[0][0], all[0][1]); for (let m = 1; m < all.length; m++) ctx.lineTo(all[m][0], all[m][1]); ctx.closePath(); ctx.fillStyle = ln.col; ctx.fill(); } } } };
+          const all = Lp.concat(Rp); ctx.beginPath(); ctx.moveTo(all[0][0], all[0][1]); for (let m = 1; m < all.length; m++) ctx.lineTo(all[m][0], all[m][1]); ctx.closePath(); const ym = b.pts[Math.max(0, Math.min(N, Math.round((i0 + i1) / 2)))][1] / H + (sg.cj || 0); ctx.fillStyle = ln.pal[Math.round(cl(ym) * 24)]; ctx.fill(); } } } };
     let busy = false, quietT = 0, blockWheel = false;
     const anim = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = now => { let p = cl((now - t0) / ms); if (st.fps12) { const s12 = 1000 / 12 / ms; p = p >= 1 ? 1 : Math.floor(p / s12) * s12; } fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
     // aperçu : pendant le geste, le début des coups de pinceau apparaît (jusqu'à PEEK), puis l'animation complète enchaîne
@@ -659,8 +664,8 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       if (blockWheel) { e.preventDefault(); clearTimeout(quietT); quietT = setTimeout(() => { if (!busy) blockWheel = false; else quietT = setTimeout(() => blockWheel = busy, 200); }, 160); return; }
       if (!onHeroZone() || e.ctrlKey) return;
       if (e.deltaY > 0) { e.preventDefault(); acc += e.deltaY * (e.deltaMode === 1 ? 32 : 1); clearTimeout(accT);
-        if (acc > 200) { acc = 0; go(); clearTimeout(quietT); quietT = setTimeout(function q() { if (busy) quietT = setTimeout(q, 160); else blockWheel = false; }, 160); }
-        else { showPeek(PEEK * acc / 200); accT = setTimeout(() => { acc = 0; dropPeek(); }, 260); } }
+        if (acc > 300) { acc = 0; go(); clearTimeout(quietT); quietT = setTimeout(function q() { if (busy) quietT = setTimeout(q, 160); else blockWheel = false; }, 160); }
+        else { showPeek(PEEK * acc / 300); accT = setTimeout(() => { acc = 0; dropPeek(); }, 260); } }
     }, {passive: false});
     // téléphone : en glissant vers le haut, le début apparaît sous le doigt ; au-delà de 75 px l'animation complète part,
     // si on lâche avant, ça se retire
@@ -670,8 +675,8 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       if (busy) { e.preventDefault(); return; }
       if (ty === null || !onHeroZone()) return;
       const dy = ty - e.touches[0].clientY;
-      if (dy > 0) { e.preventDefault(); showPeek(PEEK * Math.min(1, dy / 140)); }
-      if (dy > 140) { ty = null; hapPend = true; hapted = true; go(); }
+      if (dy > 0) { e.preventDefault(); showPeek(PEEK * Math.min(1, dy / 200)); }
+      if (dy > 200) { ty = null; hapPend = true; hapted = true; go(); }
     }, {passive: false});
     addEventListener("touchend", () => { ty = null; if (hapPend) { hapPend = false; hapt(); } dropPeek(); }, {passive: true});
     addEventListener("keydown", e => { if (["ArrowDown", "PageDown", " "].includes(e.key) && onHeroZone() && !e.target.closest("input,textarea")) { e.preventDefault(); go(); } });
