@@ -605,9 +605,9 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
         bands.push({pts, nrm, lanes, yc, d: b / K, ph: BRND(sd + 2) * 6.28, v1: .7 + BRND(sd + 4) * .6, v2: .7 + BRND(sd + 6) * .6, wy: st.wA / 100 * H / K * .6}); } };
     let tnow = 0, t0play = 0;   // temps écoulé (s) : fait avancer les ondulations si le wiggle est animé
     let ease = bez(...st.p);
-    const paint = (cover, uncover) => { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); const N = 90;
+    const paint = (cover, uncover, hf = 0) => { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); const N = 90;
       tnow = (performance.now() - t0play) / 1000 / slow; if (st.fps12) tnow = Math.floor(tnow * 12) / 12; const sp = st.wS / 100 * 22;
-      for (const b of bands) { const head = ease(cl((cover - b.d * .45) / .55)), tail = ease(cl((uncover - b.d * .45) / .55)); if (head <= tail) continue;
+      for (const b of bands) { const head = Math.max(hf, ease(cl((cover - b.d * .45) / .55))), tail = ease(cl((uncover - b.d * .45) / .55)); if (head <= tail) continue;
         // fond de peinture sous les poils : bouche les trous laissés par les cassures (début du coup bien rempli)
         { const a0 = Math.max(0, Math.floor((tail * 1.05 - .02) * N)), z0 = Math.min(N, Math.ceil((.02 + .9 * Math.min(head, 1.1)) * N)), hb = H / bands.length * .8, Lb = [], Rb = [];
           if (z0 - a0 > 1) { for (let i = a0; i <= z0; i++) { const s = i / N * st.wF * 2 * Math.PI, p0 = b.pts[i], n = b.nrm[i], y = p0[1] + b.wy * (.65 * Math.sin(s + b.ph) + .35 * Math.sin(s * 2.3 + b.ph * 1.7)), hw = hb * Math.pow(cl(Math.min(i - a0, z0 - i) / 6), .5);
@@ -622,31 +622,43 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
           const all = Lp.concat(Rp); ctx.beginPath(); ctx.moveTo(all[0][0], all[0][1]); for (let m = 1; m < all.length; m++) ctx.lineTo(all[m][0], all[m][1]); ctx.closePath(); ctx.fillStyle = ln.col; ctx.fill(); } } } };
     let busy = false, quietT = 0, blockWheel = false;
     const anim = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = now => { let p = cl((now - t0) / ms); if (st.fps12) { const s12 = 1000 / 12 / ms; p = p >= 1 ? 1 : Math.floor(p / s12) * s12; } fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+    // aperçu : pendant le geste, le début des coups de pinceau apparaît (jusqu'à PEEK), puis l'animation complète enchaîne
+    const PEEK = .3; let peek = 0, peekRaf = 0, built = false;
+    const showPeek = v => { if (busy) return; if (!built) { build(); built = true; t0play = performance.now(); } peek = v; cv.style.display = v > 0 ? "block" : ""; paint(0, 0, v); };
+    const dropPeek = () => { if (busy || peek <= 0) return; cancelAnimationFrame(peekRaf); const v0 = peek, t0 = performance.now();
+      const f = now => { if (busy) return; const k = cl((now - t0) / 220); showPeek(v0 * (1 - k)); if (k < 1) peekRaf = requestAnimationFrame(f); else built = false; }; peekRaf = requestAnimationFrame(f); };
     const go = async () => {
-      if (busy) return; busy = true; blockWheel = true;
-      build(); cv.style.display = "block"; t0play = performance.now();
-      await anim(st.dIn, p => paint(p, 0));
+      if (busy) return; busy = true; blockWheel = true; cancelAnimationFrame(peekRaf);
+      if (!built) { build(); t0play = performance.now(); } built = false; cv.style.display = "block";
+      const c0 = peek; peek = 0;
+      await anim(st.dIn, p => paint(p, 0, c0));
       root.style.scrollBehavior = "auto"; scrollTo(0, after.offsetTop); root.style.scrollBehavior = "";
       await new Promise(r => setTimeout(r, st.dHold));
       await anim(st.dOut, p => paint(1, p));
       ctx.clearRect(0, 0, W, H); cv.style.display = ""; busy = false;
     };
     const onHeroZone = () => scrollY < after.offsetTop - 4;
-    // molette : on bloque tant que l'animation tourne, et ensuite jusqu'à ce que l'inertie du trackpad se calme
+    // molette / trackpad : on cumule le défilement ; le début apparaît, et à 110 px l'animation part. Si on s'arrête avant, ça se retire.
+    let acc = 0, accT = 0;
     addEventListener("wheel", e => {
       if (blockWheel) { e.preventDefault(); clearTimeout(quietT); quietT = setTimeout(() => { if (!busy) blockWheel = false; else quietT = setTimeout(() => blockWheel = busy, 200); }, 160); return; }
-      if (e.deltaY > 4 && onHeroZone() && !e.ctrlKey) { e.preventDefault(); go(); clearTimeout(quietT); quietT = setTimeout(function q() { if (busy) quietT = setTimeout(q, 160); else blockWheel = false; }, 160); }
+      if (!onHeroZone() || e.ctrlKey) return;
+      if (e.deltaY > 0) { e.preventDefault(); acc += e.deltaY * (e.deltaMode === 1 ? 32 : 1); clearTimeout(accT);
+        if (acc > 110) { acc = 0; go(); clearTimeout(quietT); quietT = setTimeout(function q() { if (busy) quietT = setTimeout(q, 160); else blockWheel = false; }, 160); }
+        else { showPeek(PEEK * acc / 110); accT = setTimeout(() => { acc = 0; dropPeek(); }, 260); } }
     }, {passive: false});
-    // téléphone : un glissé vers le haut sur l'accueil déclenche l'animation (la page ne défile pas toute seule)
+    // téléphone : en glissant vers le haut, le début apparaît sous le doigt ; au-delà de 75 px l'animation complète part,
+    // si on lâche avant, ça se retire
     let ty = null;
     addEventListener("touchstart", e => { ty = e.touches[0].clientY; }, {passive: true});
     addEventListener("touchmove", e => {
       if (busy) { e.preventDefault(); return; }
       if (ty === null || !onHeroZone()) return;
       const dy = ty - e.touches[0].clientY;
-      if (dy > 0) e.preventDefault();
-      if (dy > 75) { ty = null; go(); }   // glissé franc seulement (18 px déclenchait trop facilement)
+      if (dy > 0) { e.preventDefault(); showPeek(PEEK * Math.min(1, dy / 75)); }
+      if (dy > 75) { ty = null; go(); }
     }, {passive: false});
+    addEventListener("touchend", () => { ty = null; dropPeek(); }, {passive: true});
     addEventListener("keydown", e => { if (["ArrowDown", "PageDown", " "].includes(e.key) && onHeroZone() && !e.target.closest("input,textarea")) { e.preventDefault(); go(); } });
     document.querySelector(".h-arrow").addEventListener("click", e => { e.preventDefault(); go(); });
     addEventListener("resize", () => { if (!busy) build(); });
