@@ -577,8 +577,8 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     let bands = [], W = 0, H = 0, dpr = 1, busy = false, quietT = 0, blockWheel = false;
     // dégradé progressif du haut vers le bas (façon logo Baccha) : bleu -> violet -> rose -> orange, couleurs adoucies
     const GS = [[58,80,200],[110,80,210],[170,85,190],[225,100,150],[245,140,100]];
-    const grad = t => { const x = t * (GS.length - 1), i = Math.min(GS.length - 2, Math.floor(x)), f = x - i, a = GS[i], b = GS[i + 1];
-      return `rgb(${a.map((v, k) => Math.round(v + (b[k] - v) * f)).join(",")})`; };
+    const grad = (t, lt = 1) => { const x = t * (GS.length - 1), i = Math.min(GS.length - 2, Math.floor(x)), f = x - i, a = GS[i], b = GS[i + 1];
+      return `rgb(${a.map((v, k) => Math.min(255, Math.round((v + (b[k] - v) * f) * lt))).join(",")})`; };
     const build = () => {
       W = innerWidth; H = innerHeight; dpr = Math.min(2, devicePixelRatio || 1);
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
@@ -595,7 +595,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
         for (let l = 0; l < L; l++) {
           const e = Math.abs((l + .5) / L * 2 - 1), off = ((l + .5) / L - .5) * bh, hw = bh / L * (.95 + brnd(sd + l * 7) * .35);
           const s0 = .02 + e * e * .16 + brnd(sd + l * 3) * .05, s1 = .98 - e * e * .16 - brnd(sd + l * 5) * .05;
-          lanes.push({off, hw, s0, s1, col: grad(cl((yc + off) / H + (brnd(sd + l * 11) - .5) * .07)), wob: brnd(sd + l * 13) * 6});
+          lanes.push({off, hw, s0, s1, col: grad(cl((yc + off) / H + (brnd(sd + l * 11) - .5) * .1), brnd(sd + l * 17) < .18 ? .72 + brnd(sd + l * 19) * .1 : brnd(sd + l * 17) > .86 ? 1.14 : .9 + brnd(sd + l * 23) * .16), wob: brnd(sd + l * 13) * 6});
         }
         bands.push({pts, nrm, lanes, d: b / K});
       }
@@ -625,10 +625,10 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
     const go = async () => {
       if (busy) return; busy = true; blockWheel = true;
       build(); cv.style.display = "block";
-      await anim(460, p => paint(p, 0));
+      await anim(300, p => paint(p, 0));
       root.style.scrollBehavior = "auto"; scrollTo(0, after.offsetTop); root.style.scrollBehavior = "";
-      await new Promise(r => setTimeout(r, 50));
-      await anim(440, p => paint(1, p));
+      await new Promise(r => setTimeout(r, 30));
+      await anim(300, p => paint(1, p));
       cv.style.display = ""; busy = false;
     };
     const onHeroZone = () => scrollY < after.offsetTop - 4;
