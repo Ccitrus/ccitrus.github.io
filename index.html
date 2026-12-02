@@ -865,7 +865,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     // forme de la transition : la vague qui monte du bas (par défaut) ou les deux gribouillis en zigzag (adresse avec ?zigzag)
     const VAGUE = !/[?&]zigzag/.test(location.search), cfg = VAGUE ? stV : st;
     // distance de geste avant le déclenchement : avec la vague, il faut pousser jusqu'à ce que la peinture atteigne la moitié de l'écran
-    const GT = () => VAGUE ? Math.max(170, innerHeight * .27) : 200, GW = VAGUE ? 420 : 300;
+    const GT = () => VAGUE ? Math.max(140, innerHeight * .2) : 200, GW = VAGUE ? 260 : 300;
     const wp = VAGUE ? mkWave(cv, stV) : mkWipe(cv, st), cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
     let busy = false, quietT = 0, blockWheel = false;
     const anim = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = now => { let p = cl((now - t0) / ms); if (cfg.fps12) { const s12 = 1000 / 12 / ms; p = p >= 1 ? 1 : Math.floor(p / s12) * s12; } fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
@@ -913,17 +913,22 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     // si on lâche avant, ça se retire
     let ty = null;
     let tFirst = false;
-    addEventListener("touchstart", e => { ty = e.touches[0].clientY; tFirst = true; }, {passive: true});
+    let tv = 0, tLy = 0, tLt = 0;   // vitesse du doigt (px/ms), pour déclencher sur un geste rapide comme sur TikTok / Insta
+    addEventListener("touchstart", e => { ty = e.touches[0].clientY; tFirst = true; tv = 0; tLy = ty; tLt = performance.now(); }, {passive: true});
     addEventListener("touchmove", e => {
       if (busy) { e.preventDefault(); return; }
       if (ty === null || !onHeroZone()) return;
-      const dy = ty - e.touches[0].clientY;
+      const cy = e.touches[0].clientY, dy = ty - cy, now = performance.now();
+      if (now > tLt) { tv = tv * .4 + .6 * (tLy - cy) / (now - tLt); tLy = cy; tLt = now; }
       if (tFirst) { tFirst = false; if (dy < -2) { ty = null; return; } }   // geste vers le bas en haut de page : on laisse l'iPhone rafraîchir la page
       e.preventDefault();   // dès le premier mouvement, sinon l'iPhone lance son propre défilement et la page part de travers
       if (dy > 0) showPeek(Math.min(1, dy / GT())); else if (peek > 0) showPeek(0);
       if (dy > GT()) { ty = null; hapPend = true; hapted = true; go(); }
     }, {passive: false});
-    const tEnd = () => { ty = null; if (hapPend) { hapPend = false; hapt(); } dropPeek(); };
+    const tEnd = () => {
+      // lâché après un petit geste rapide vers le haut, ou à plus de la moitié du seuil : l'animation part quand même
+      if (ty !== null && !busy && onHeroZone() && peek > 0 && (tv > .25 || peek >= .45)) { ty = null; hapt(); go(); return; }
+      ty = null; if (hapPend) { hapPend = false; hapt(); } dropPeek(); };
     addEventListener("touchend", tEnd, {passive: true}); addEventListener("touchcancel", tEnd, {passive: true});
     addEventListener("keydown", e => { if (["ArrowDown", "PageDown", " "].includes(e.key) && onHeroZone() && !e.target.closest("input,textarea")) { e.preventDefault(); go(); } });
     document.querySelector(".h-arrow").addEventListener("click", e => { e.preventDefault(); go(); });
