@@ -195,6 +195,8 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
 /* pendant le glissé : fond noir qui prolonge l'accueil (pas de coupure blanche) et éléments qui glissent vers le haut à des vitesses différentes */
 .hero-pin{position:relative}
 html.lifting .hero-pin{z-index:3}
+html.hero-lock .hero-pin{touch-action:none}
+@media(max-width:760px){.after{padding-top:calc(env(safe-area-inset-top,0px) + 92px)}}
 html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:100%;height:70vh;background:#0b0b0b}
 .hero-head{translate:0 calc(var(--lf,0px) * -.6)}
 .hero-cv{translate:0 calc(var(--lf,0px) * -.35)}
@@ -858,7 +860,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     // forme de la transition : la vague qui monte du bas (par défaut) ou les deux gribouillis en zigzag (adresse avec ?zigzag)
     const VAGUE = !/[?&]zigzag/.test(location.search), cfg = VAGUE ? stV : st;
     // distance de geste avant le déclenchement : avec la vague, il faut pousser jusqu'à ce que la peinture atteigne la moitié de l'écran
-    const GT = () => VAGUE ? Math.max(200, innerHeight * .42) : 200, GW = VAGUE ? 600 : 300;
+    const GT = () => VAGUE ? Math.max(170, innerHeight * .27) : 200, GW = VAGUE ? 420 : 300;
     const wp = VAGUE ? mkWave(cv, stV) : mkWipe(cv, st), cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
     let busy = false, quietT = 0, blockWheel = false;
     const anim = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = now => { let p = cl((now - t0) / ms); if (cfg.fps12) { const s12 = 1000 / 12 / ms; p = p >= 1 ? 1 : Math.floor(p / s12) * s12; } fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
@@ -884,9 +886,15 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       root.style.scrollBehavior = "auto"; scrollTo(0, after.offsetTop); root.style.scrollBehavior = ""; lift(0);
       await new Promise(r => setTimeout(r, cfg.dHold));
       await anim(cfg.dOut, p => wp.paint(1, p));
-      wp.clear(); cv.style.display = ""; busy = false;
+      wp.clear(); cv.style.display = ""; busy = false; armed = false; lock();
     };
-    const onHeroZone = () => scrollY < after.offsetTop - 4;
+    // après l'arrivée sur les vidéos, le geste ne relance plus l'animation tant qu'on n'est pas remonté en haut de l'accueil
+    // (sinon un petit décalage de la barre d'adresse de l'iPhone suffisait à la relancer)
+    let armed = true;
+    const onHeroZone = () => armed && scrollY < after.offsetTop - 4;
+    // en haut de l'accueil, le doigt ne fait plus défiler la page nativement : c'est le geste qui pilote la peinture
+    const lock = () => root.classList.toggle("hero-lock", onHeroZone() && scrollY < 8);
+    addEventListener("scroll", () => { if (!armed && !busy && scrollY < innerHeight * .4) armed = true; lock(); }, {passive: true}); lock();
     // molette / trackpad : on cumule le défilement ; le début apparaît, et à 300 px l'animation part. Si on s'arrête avant, ça se retire.
     let acc = 0, accT = 0;
     addEventListener("wheel", e => {
@@ -904,10 +912,12 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       if (busy) { e.preventDefault(); return; }
       if (ty === null || !onHeroZone()) return;
       const dy = ty - e.touches[0].clientY;
-      if (dy > 0) { e.preventDefault(); showPeek(Math.min(1, dy / GT())); }
+      e.preventDefault();   // dès le premier mouvement, sinon l'iPhone lance son propre défilement et la page part de travers
+      if (dy > 0) showPeek(Math.min(1, dy / GT())); else if (peek > 0) showPeek(0);
       if (dy > GT()) { ty = null; hapPend = true; hapted = true; go(); }
     }, {passive: false});
-    addEventListener("touchend", () => { ty = null; if (hapPend) { hapPend = false; hapt(); } dropPeek(); }, {passive: true});
+    const tEnd = () => { ty = null; if (hapPend) { hapPend = false; hapt(); } dropPeek(); };
+    addEventListener("touchend", tEnd, {passive: true}); addEventListener("touchcancel", tEnd, {passive: true});
     addEventListener("keydown", e => { if (["ArrowDown", "PageDown", " "].includes(e.key) && onHeroZone() && !e.target.closest("input,textarea")) { e.preventDefault(); go(); } });
     document.querySelector(".h-arrow").addEventListener("click", e => { e.preventDefault(); go(); });
     addEventListener("resize", () => { if (!busy && built) build(); });
