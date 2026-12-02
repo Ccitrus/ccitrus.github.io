@@ -7,7 +7,7 @@
 <meta name="description" content="Julien Vuattoux, réalisateur vidéo à Montpellier : aftermovies, teasers et reels pour festivals et événements. Du tournage à l'étalonnage.">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Caveat:wght@400;500&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
 /* Landing page événementiel : intro plein écran (couloir de vignettes), vidéos, à propos, appel à l'action, footer.
    Menu en pastilles fin, caché sur l'intro, qui n'apparaît qu'à partir des vidéos.
@@ -104,16 +104,17 @@ main{padding-top:clamp(40px,8vh,90px)}
 /* témoignages (vrais retours, repris de l'ancien site) */
 .temo{max-width:1080px;margin:clamp(90px,14vh,160px) auto 0}
 .temo .sec-head{justify-content:center;text-align:center}
-.temo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin:28px 0 0;padding:0;list-style:none}
-.temo figure{margin:0;height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:clamp(24px,2.4vw,32px);border-radius:22px;color:#fff;background:var(--tc);box-shadow:0 18px 40px -22px var(--tc)}
-/* blocs de couleur repris du dégradé des coups de pinceau de la transition : bleu, violet, rose → orange */
-.temo li:nth-child(1) figure{--tc:#3a50c8;background:linear-gradient(150deg,#3a50c8,#5a4fd0)}
-.temo li:nth-child(2) figure{--tc:#8a45bf;background:linear-gradient(150deg,#7c48c8,#a8479f)}
-.temo li:nth-child(3) figure{--tc:#d4507e;background:linear-gradient(150deg,#c84b86,#dc6447)}
-.temo blockquote{margin:0;font-size:clamp(17px,1.4vw,19px);line-height:1.5;color:#fff}
-.temo figcaption{font-size:14px;line-height:1.45;color:rgba(255,255,255,.82)}
-.temo figcaption b{display:block;font-weight:600;color:#fff}
-@media(max-width:760px){.temo-grid{grid-template-columns:1fr;gap:18px}.temo figure{text-align:center;align-items:center}}
+.temo-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(22px,3vw,40px);margin:34px 0 0;padding:0;list-style:none}
+/* cartes façon post-it : blanches, légèrement de travers, citation manuscrite, photo en vignette */
+.temo li{width:min(100%,330px)}
+.temo li:nth-child(1) figure{transform:rotate(-1.6deg)}.temo li:nth-child(2) figure{transform:rotate(1.2deg) translateY(6px)}
+.temo figure{margin:0;height:100%;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:22px 24px 20px;background:#fff;border:1px solid #ececec;border-radius:16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.28),0 2px 6px -3px rgba(0,0,0,.08)}
+.temo .av{width:56px;height:56px;border-radius:12px;object-fit:cover;display:block;border:3px solid #fff;box-shadow:0 4px 12px -4px rgba(0,0,0,.35);transform:rotate(-4deg);background:#1d2f6f;color:#fff;font:500 18px/50px "Host Grotesk",system-ui,sans-serif;text-align:center}
+.temo li:nth-child(2) .av{transform:rotate(3deg)}
+.temo blockquote{margin:14px 0 0;font:400 22px/1.32 Caveat,"Segoe Print","Bradley Hand",cursive;color:#2a2a2a}
+.temo figcaption{font-size:12.5px;line-height:1.45;color:var(--mute)}
+.temo figcaption b{display:block;font-weight:500;font-size:15px;color:var(--ink)}
+@media(max-width:760px){.temo-grid{gap:26px}.temo figure{min-height:0}}
 
 /* appel à l'action + footer */
 .foot{margin-top:clamp(90px,14vh,160px)}
@@ -267,9 +268,8 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
   <section class="temo" id="temoignages" aria-labelledby="h-temo">
     <div class="sec-head reveal"><h2 id="h-temo" class="serif"><span class="tag">Ils en parlent</span></h2></div>
     <ul class="temo-grid">
-      <li class="reveal"><figure><blockquote>« Je travaille régulièrement avec Julien pour la création de snack content pour la marque Ford. Rapide et créatif, c'est le monteur vidéaste qu'il vous faut. »</blockquote><figcaption><b>Nadia Smail</b>Responsable marketing Ford, Groupe GRIM</figcaption></figure></li>
-      <li class="reveal d2"><figure><blockquote>« J'ai pu travailler avec Julien pendant 2 ans. Réactif et créatif, il a une bonne logique dans la création artistique et m'a aidé à gagner en efficacité. »</blockquote><figcaption><b>Cyrille Beaudry</b>Fondateur, Moved By Design</figcaption></figure></li>
-      <li class="reveal d2"><figure><blockquote>« J'ai commandé une vidéo à Julien. Très professionnel du début à la fin, avec les résultats que j'attendais. »</blockquote><figcaption><b>Yan Holtz</b>Fondateur, DataViz Universe</figcaption></figure></li>
+      <li class="reveal"><figure><div><span class="av" aria-hidden="true">NS</span><blockquote>Je travaille régulièrement avec Julien pour la création de snack content pour la marque Ford. Rapide et créatif, c'est le monteur vidéaste qu'il vous faut.</blockquote></div><figcaption><b>Nadia Smail</b>Responsable marketing Ford, Groupe GRIM</figcaption></figure></li>
+      <li class="reveal d2"><figure><div><img class="av" src="media/temo/cyrille-beaudry.jpg" alt="" width="56" height="56" loading="lazy"><blockquote>J'ai pu travailler avec Julien pendant 2 ans. Réactif et créatif, il a une bonne logique dans la création artistique et m'a aidé à gagner en efficacité.</blockquote></div><figcaption><b>Cyrille Beaudry</b>Fondateur, Moved By Design</figcaption></figure></li>
     </ul>
   </section>
 </main>
