@@ -860,7 +860,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       bw: 12.5, zeta: 55, ang: 30, amp: 100, dens: 100, rnd: 50, lag: 15, pkS: 80, seed: 0};
     // réglages de la vague : courbe, durées (ms), texture, poils, particules, cassures, épaisseur du pinceau (% de la diagonale),
     // inclinaison des coups (°) et sa variation, écart entre coups, étalement des départs, pente et irrégularité du front
-    const stV = {p: [.3, .2, .7, .9], dIn: 360, dHold: 0, dOut: 700, tex: 100, wB: 65, wS: 100, cut: 50, fps12: false,
+    const stV = {p: [.3, 1.25, .5, 1], dIn: 300, dHold: 0, dOut: 710, tex: 100, wB: 65, wS: 100, cut: 50, fps12: true,
       bw: 8, lean: 0, lvar: 0, dens: 130, spr: 45, wsl: 0, wir: 100, pkS: 190, seed: 0};
     // forme de la transition : la vague qui monte du bas (par défaut) ou les deux gribouillis en zigzag (adresse avec ?zigzag)
     const VAGUE = !/[?&]zigzag/.test(location.search), cfg = VAGUE ? stV : st;
