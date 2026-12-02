@@ -730,9 +730,118 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       if (uncover > 0) { sc.forEach(S => { S.eT = Math.max(0, S.hs - .2 * M); }); rev = 0; paint(1, uncover); } };
     return {build, paint, clear: () => ctx.clearRect(0, 0, W, H), setEase: () => { ease = bez(...st.p); }, get ease() { return ease; }, info: () => sc.map(S => ({n: S.n, N: S.N, bw: Math.round(S.bw)})), restart: () => { t0 = performance.now(); }};
   }
-  // transition accueil -> vidéos : au premier geste vers le bas (molette, glissé, flèche, clavier), deux gribouillis au
-  // pinceau traversent l'écran en zigzag et se croisent en X (le 1er part d'en haut à gauche vers le bas à droite, le 2e
-  // d'en haut à droite vers le bas à gauche), la page saute directement sur les vidéos, puis les coups se retirent.
+  // Moteur « vague » (partagé par le site et la page « Réglage transition »).
+  // Des coups de pinceau droits montent du bas de l'écran et l'engloutissent ; leurs départs sont décalés pour que
+  // le front soit irrégulier, comme une vague. Au retrait, la peinture continue de monter et sort par le haut.
+  function mkWave(cv, st) {
+    const ctx = cv.getContext("2d"), cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
+    const BRND = k => { const x = Math.sin(k * 91.17 + 12.3) * 24634.6345; return x - Math.floor(x); };
+    const bez = (x1, y1, x2, y2) => { const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+      const X = t => ((ax * t + bx) * t + cx) * t, Y = t => ((ay * t + by) * t + cy) * t, dX = t => (3 * ax * t + 2 * bx) * t + cx;
+      return x => { if (x <= 0) return 0; if (x >= 1) return 1; let t = x; for (let i = 0; i < 8; i++) { const e = X(t) - x, d = dX(t); if (Math.abs(e) < 1e-5 || Math.abs(d) < 1e-6) break; t -= e / d; }
+        if (t < 0 || t > 1) { let a = 0, b = 1; t = x; for (let i = 0; i < 30; i++) { X(t) < x ? a = t : b = t; t = (a + b) / 2; } } return Y(t); }; };
+    const GS = [[58,80,200],[110,80,210],[170,85,190],[225,100,150],[245,140,100]];
+    const rgb = (t, lt) => { const x = cl(t) * (GS.length - 1), i = Math.min(GS.length - 2, Math.floor(x)), f = x - i, a = GS[i], b = GS[i + 1]; return `rgb(${a.map((v, k) => Math.max(0, Math.min(255, Math.round((v + (b[k] - v) * f) * lt)))).join(",")})`; };
+    const M = 40, LN = 22, SV = [.86, .93, 1, 1.07, 1.14];
+    let W = 0, H = 0, dpr = 1, sc = [], t0 = 0, ease = bez(...st.p), Ds = .3, gr = null, cr = null, cx = null, pxi = 10;
+    const build = (w, h) => {
+      W = w; H = h; dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ease = bez(...st.p); t0 = performance.now();
+      if (!cr) { cr = document.createElement("canvas"); cx = cr.getContext("2d"); } cr.width = cv.width; cr.height = cv.height;
+      const D = Math.hypot(W, H), bw = D * st.bw / 100, x = st.tex / 100 * 1.08, c = st.cut / 100;
+      // inclinaison des coups (« / » pour une valeur positive), qui varie doucement d'un coup à son voisin
+      const th0 = st.lean * Math.PI / 180, tv = Math.abs(st.lvar) * Math.PI / 180, sd0 = 700 + st.seed * 977, ph = BRND(sd0) * 6.28;
+      Ds = cl(st.spr / 100) * .6;
+      const sp = bw * .56 * st.dens / 100, ext = H / 2 * Math.tan(Math.min(1.2, Math.abs(th0) + tv)) + bw * .6, x0 = -ext, x1 = W + ext, n = Math.max(2, Math.ceil((x1 - x0) / sp)) + 1;
+      // forme du front : un côté monte avant l'autre (pente) + un peu de hasard (irrégularité)
+      const s = st.wsl / 100, raw = []; for (let k = 0; k < n; k++) { const u = k / (n - 1); raw.push(Math.abs(s) * (s >= 0 ? 1 - u : u) + st.wir / 100 * BRND(sd0 + k * 13)); }
+      const rmin = Math.min(...raw), rr = Math.max(...raw) - rmin || 1;
+      sc = []; let qs = 0;
+      for (let k = 0; k < n; k++) { const sd = sd0 + k * 131, th = th0 + tv * Math.sin(k * .8 + ph), sn = Math.sin(th), cs = Math.cos(th);
+        const xm = x0 + k * (x1 - x0) / (n - 1) + (BRND(sd + 1) - .5) * .3 * sp;
+        // tracé droit : indice iB au bas de l'écran, iT en haut ; il dépasse de chaque côté pour que les pointes restent hors champ
+        const q = H / cs / (1.5 * M), iB = .2 * M, iT = iB + 1.5 * M, N = iT + .55 * M, bx = xm - H / 2 * Math.tan(th); qs += q;
+        const ux = sn, uy = -cs, S = {ox: bx - iB * q * ux, oy: H - iB * q * uy, dx: q * ux, dy: q * uy, nx: cs, ny: sn, N, iB, iT, bw, hP: -1e9, eT: 0,
+          hs: iB - .16 * M, he: iT + .21 * M, d: Ds * (raw[k] - rmin) / rr, cv: Math.floor(BRND(sd + 5) * SV.length), lanes: []};
+        S.pk = st.pkS / 100 * 1.5 * M * .26 * (1 - .45 * (Ds ? S.d / Ds : 0));
+        for (let l = 0; l < LN; l++) { const e = Math.abs((l + .5) / LN * 2 - 1), off = ((l + .5) / LN - .5) * bw, hw = bw / LN * (.95 + BRND(sd + l * 7) * .35), r = BRND(sd + l * 17);
+          const lt = r < .18 * x ? 1 - .28 * x + BRND(sd + l * 19) * .1 * x : r > 1 - .14 * x ? 1 + .14 * x : 1 - .1 * x + BRND(sd + l * 23) * .16 * x;
+          const ln = {off, hw, s0: (.01 + BRND(sd + l * 3) * .05) * M, s1: N - (e * e * .1 + BRND(sd + l * 5) * .12) * M, tl: (.02 + Math.pow(BRND(sd + l * 59), 2) * .5) * M, tw: BRND(sd + l * 61) < .4 ? .05 + BRND(sd + l * 67) * .2 : .45 + BRND(sd + l * 67) * .55,
+            wl: (.03 + BRND(sd + l * 71) * .3) * M, jz: (BRND(sd + l * 37) - .5) * M * .22, jt: (BRND(sd + l * 39) - .5) * M * .3, wob: BRND(sd + l * 13) * 6, wa: 1.5 * (1 - .75 * e * e), ph: BRND(sd + l * 29) * 6.28, fq: .7 + BRND(sd + l * 31) * .8, segs: []};
+          ln.pal = SV.map(v => Array.from({length: 33}, (_, q2) => rgb(q2 / 32, lt * (1 + (v - 1) * (.4 + .6 * x)))));   // couleur selon la hauteur à l'écran
+          if (!c) ln.segs.push({i0: -N, i1: 2 * N, o0: 0, o1: 0, ws: 1, cj: 0});
+          else { let i = Math.floor(BRND(sd + l * 5 + 7) * 4) - 3 - N, kk = 0;
+            while (i < 2 * N) { kk++; const r2 = BRND(sd * 3 + l * 977 + kk * 13), len = 2 + Math.floor(r2 * r2 * M * .9 * Math.pow(1.05 - c, 1.6)), e2 = i + len;
+              const o0 = (BRND(sd + l * 53 + kk * 11) - .5) * hw * 1.6 * c, o1 = o0 + (BRND(sd + l * 71 + kk * 17) - .5) * hw * c;
+              ln.segs.push({i0: i, i1: e2, cj: (BRND(sd + l * 83 + kk) - .5) * .08, o0, o1, ws: .75 + BRND(sd + l * 19 + kk * 3) * .6 * c + .25 * (1 - c)});
+              i = e2 + (BRND(sd + l * 41 + kk) < .35 ? -1 : 1 + Math.floor(BRND(sd + l * 43 + kk) * 2.5 * c)); } }
+          S.lanes.push(ln); }
+        sc.push(S); }
+      // au retrait, les départs sont lissés entre voisins : pas de coup isolé qui traîne derrière les autres
+      for (let k = 0; k < n; k++) { let a = 0, wsum = 0; for (let j = -2; j <= 2; j++) { const i = k + j; if (i < 0 || i >= n) continue; const wj = 3 - Math.abs(j); a += sc[i].d * wj; wsum += wj; } sc[k].dr = a / wsum; }
+      pxi = qs / n;
+      // ordre : mélangé, pour que les coups se chevauchent sans motif régulier
+      for (let i = sc.length - 1; i > 0; i--) { const j = Math.floor(BRND(sd0 + i * 3) * (i + 1)); [sc[i], sc[j]] = [sc[j], sc[i]]; }
+      gr = ctx.createLinearGradient(0, 0, 0, H); GS.forEach((g2, q2) => gr.addColorStop(q2 / (GS.length - 1), rgb(q2 / (GS.length - 1), .88)));
+      sc.dirty = true;
+    };
+    const pw = (v, e) => v >= 1 ? 1 : v <= 0 ? 0 : Math.pow(v, e);
+    const BL = new Float64Array(4096), BR = new Float64Array(4096); let bn = 0, g = ctx;
+    const put = (x, y, nx, ny, a, b) => { if (bn < 4094) { BL[bn] = x + nx * a; BL[bn + 1] = y + ny * a; BR[bn] = x + nx * b; BR[bn + 1] = y + ny * b; bn += 2; } };
+    const fillPoly = style => { if (bn < 4) return; g.beginPath(); g.moveTo(BL[0], BL[1]); for (let q = 2; q < bn; q += 2) g.lineTo(BL[q], BL[q + 1]); for (let q = bn - 2; q >= 0; q -= 2) g.lineTo(BR[q], BR[q + 1]); g.closePath(); g.fillStyle = style; g.fill(); };
+    // chaque coup part à son heure mais tous arrivent en haut ensemble : ceux partis tard montent un peu plus vite
+    const prog = (S, e) => cl((e - S.d) / (1 - S.d));
+    // fond de peinture sous les poils (bouche les trous), un peu en retrait de la tête pour que le front reste effrangé
+    const drawBases = () => { g.beginPath(); let any = false;
+      for (const S of sc) { const z = Math.min(S.N, S.hI - .08 * M), hb = S.bw * .46; if (z <= 0) continue; bn = 0;
+        for (let f = 0; ; f = Math.min(z, f + 2)) { const w = hb * pw((z - f) / (M * .12), .5); put(S.ox + S.dx * f, S.oy + S.dy * f, S.nx, S.ny, w, -w); if (f >= z) break; }
+        if (bn < 4) continue; g.moveTo(BL[0], BL[1]); for (let q = 2; q < bn; q += 2) g.lineTo(BL[q], BL[q + 1]); for (let q = bn - 2; q >= 0; q -= 2) g.lineTo(BR[q], BR[q + 1]); g.closePath(); any = true; }
+      if (any) { g.fillStyle = gr; g.fill(); } };
+    const addPoly = () => { if (bn < 4) return; g.moveTo(BL[0], BL[1]); for (let q = 2; q < bn; q += 2) g.lineTo(BL[q], BL[q + 1]); for (let q = bn - 2; q >= 0; q -= 2) g.lineTo(BR[q], BR[q + 1]); g.closePath(); };
+    // un petit coup de poil (cassure), coupé à la tête Z du poil
+    const seg = (S, ln, sg, fl, A, Z, cc, wob, wf, ws0) => { const g0 = sg.i0 + fl, g1 = sg.i1 + fl, p0 = Math.max(A, g0), p1 = Math.min(Z, g1); if (p1 - p0 < .05) return; bn = 0;
+      const gl = Math.max(1, g1 - g0), base = ln.hw * sg.ws * ws0, stp = gl < 4 ? .5 : 1;
+      for (let f = p0; ; f = Math.min(p1, f + stp)) { const ts = (f - g0) / gl, segT = cc ? pw(Math.max(.02, Math.sin(Math.PI * ts)), .4 * cc) : 1,
+          tip = pw(Math.min((f - ln.s0) / (M * .03), (ln.s1 - f) / ln.tl), .6), win = pw(Math.min((f - A) / (M * .03), (Z - f) / ln.wl), .5);
+        const o = ln.off + sg.o0 + (sg.o1 - sg.o0) * ts + wob * Math.sin(f * wf + ln.ph), w = base * segT * (ln.tw + (1 - ln.tw) * tip) * (ln.tw * .5 + (1 - ln.tw * .5) * win) * (1 + .12 * Math.sin(f * .45 + ln.wob));
+        put(S.ox + S.dx * f, S.oy + S.dy * f, S.nx, S.ny, o + w, o - w); if (f >= p1) break; }
+      const fm = Math.max(0, Math.min(S.N, (g0 + g1) / 2)); fillPoly(ln.pal[S.cv][Math.round(cl((S.oy + S.dy * fm) / H + sg.cj) * 32)]); };
+    // poils : live = false → les petits coups terminés (assez loin derrière la tête) partent dans la réserve, une fois pour toutes ;
+    // live = true → on redessine seulement ceux qui bougent encore, près de la tête
+    const drawLanes = (S, live, cc, fls, wB, ws0) => {
+      for (const ln of S.lanes) { const A = ln.s0, Z = Math.min(ln.s1, S.hI + ln.jz * Math.min(1, Math.max(0, S.hI - S.hs) / M)); if (Z <= A) continue;
+        const sg0 = ln.segs, ns = sg0.length, fl = ns > 1 ? ((fls * (.85 + ln.fq * .2)) % S.N + S.N) % S.N : 0, wob = wB * ln.hw * ln.wa, wf = .7 * ln.fq * Math.PI / M;
+        if (!live) { const lim = Z - ln.wl - .02 * M; while (ln.ci < ns && sg0[ln.ci].i1 + fl <= lim) seg(S, ln, sg0[ln.ci++], fl, A, Z, cc, wob, wf, ws0); }
+        else for (let si = ln.ci; si < ns; si++) { const sg = sg0[si]; if (sg.i0 + fl >= Z) break; seg(S, ln, sg, fl, A, Z, cc, wob, wf, ws0); } } };
+    // gomme du retrait : efface le coup de a à z (le bas part en premier) ; le front est effrangé par les poils (ajouté au tracé en cours)
+    const erase = (S, a, z) => { if (z <= a) return; const hb = S.bw * .56, zb = z - .14 * M, ab = Math.max(0, a - .2 * M);
+      if (zb > ab) { bn = 0; for (let f = ab; ; f = Math.min(zb, f + 2)) { const w = hb * pw((zb - f) / (M * .04), .5); put(S.ox + S.dx * f, S.oy + S.dy * f, S.nx, S.ny, w, -w); if (f >= zb) break; } addPoly(); }
+      for (const ln of S.lanes) { const sh = ln.jt * .9, lz = Math.min(S.N + M, z + sh), la = Math.max(0, a + sh - .06 * M), w0 = ln.hw * 1.9; if (lz <= la) continue;
+        bn = 0; for (let f = la; ; f = Math.min(lz, f + 1)) { const w = w0 * pw((lz - f) / (M * .08), .6); put(S.ox + S.dx * f, S.oy + S.dy * f, S.nx, S.ny, ln.off + w, ln.off - w); if (f >= lz) break; } addPoly(); } };
+    let rev = -1;
+    // cover : 0 → 1 (l'écran se couvre), uncover : 0 → 1 (la peinture sort par le haut), pv : 0 → 1 (aperçu pendant le geste)
+    const paint = (cover, uncover, pv = 0) => {
+      let tn = (performance.now() - t0) / 1000 / (st.tsc || 1); if (st.fps12) tn = Math.floor(tn * 12) / 12;
+      const cc = st.cut / 100, fls = st.wS / 100 * 210 / pxi * tn, wB = st.wB / 100, ws0 = 1 + .6 * cc;
+      if (uncover > 0 && rev >= 0 && uncover >= rev) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.globalCompositeOperation = "destination-out"; g = ctx; const e = ease(uncover);
+        ctx.beginPath(); for (const S of sc) { const p = cl((e - S.dr) / (1 - S.dr)), t1 = p >= 1 ? S.N + M : S.iB - .2 * M + (S.iT + .2 * M - S.iB + .2 * M) * p; if (t1 > S.eT) { erase(S, Math.max(0, S.eT - M * .14), Math.min(S.N, t1)); S.eT = t1; } }
+        ctx.fillStyle = "#000"; ctx.fill(); ctx.globalCompositeOperation = "source-over"; rev = uncover; return; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); g = ctx;
+      const e = ease(uncover > 0 ? 1 : cover);
+      for (const S of sc) { const h0 = S.hs + pw(pv, .6) * (S.iB - S.hs + S.pk); S.hI = h0 + (S.he - h0) * prog(S, e); }
+      drawBases();
+      // poils déjà terminés : peints une fois pour toutes dans une réserve (tout est recommencé si les têtes reculent)
+      let reset = sc.dirty; for (const S of sc) { if (S.hI < S.hP - 1e-6) reset = true; S.hP = S.hI; }
+      if (reset) { cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cr.width, cr.height); for (const S of sc) for (const ln of S.lanes) ln.ci = 0; sc.dirty = false; }
+      g = cx; g.setTransform(dpr, 0, 0, dpr, 0, 0); for (const S of sc) drawLanes(S, false, cc, fls, wB, ws0);
+      g = ctx; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(cr, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      for (const S of sc) drawLanes(S, true, cc, fls, wB, ws0);
+      rev = -1;
+      if (uncover > 0) { sc.forEach(S => { S.eT = S.iB - .2 * M; }); rev = 0; paint(1, uncover); } };
+    return {build, paint, clear: () => ctx.clearRect(0, 0, W, H), setEase: () => { ease = bez(...st.p); }, get ease() { return ease; }, info: () => ({n: sc.length, bw: Math.round(sc[0] ? sc[0].bw : 0)}), restart: () => { t0 = performance.now(); }};
+  }
+  // transition accueil -> vidéos : au premier geste vers le bas (molette, glissé, flèche, clavier), une vague de coups de
+  // pinceau droits monte du bas et engloutit l'écran (ou, avec ?zigzag, deux gribouillis qui se croisent en X), la page
+  // saute directement sur les vidéos, puis la peinture continue de monter et sort par le haut.
   // Pas lié au scroll : l'animation se joue d'un bloc.
   if (!still) {
     const root = document.documentElement, after = document.querySelector(".after"), cv = document.querySelector(".wipe");
@@ -742,9 +851,15 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     // rondeur des virages, décalage du 2e gribouillis, part du 1er coup visible pendant le geste
     const st = {p: [.3, .2, .7, .9], dIn: 400, dHold: 0, dOut: 550, tex: 100, wB: 100, wS: 35, cut: 75, fps12: false,
       bw: 12.5, zeta: 55, ang: 30, amp: 100, dens: 100, rnd: 50, lag: 15, pkS: 80, seed: 0};
-    const wp = mkWipe(cv, st), cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
+    // réglages de la vague : courbe, durées (ms), texture, poils, particules, cassures, épaisseur du pinceau (% de la diagonale),
+    // inclinaison des coups (°) et sa variation, écart entre coups, étalement des départs, pente et irrégularité du front
+    const stV = {p: [.3, .2, .7, .9], dIn: 500, dHold: 0, dOut: 550, tex: 100, wB: 100, wS: 35, cut: 45, fps12: false,
+      bw: 12.5, lean: 10, lvar: 5, dens: 100, spr: 45, wsl: 30, wir: 50, pkS: 80, seed: 0};
+    // forme de la transition : la vague qui monte du bas (par défaut) ou les deux gribouillis en zigzag (adresse avec ?zigzag)
+    const VAGUE = !/[?&]zigzag/.test(location.search), cfg = VAGUE ? stV : st;
+    const wp = VAGUE ? mkWave(cv, stV) : mkWipe(cv, st), cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
     let busy = false, quietT = 0, blockWheel = false;
-    const anim = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = now => { let p = cl((now - t0) / ms); if (st.fps12) { const s12 = 1000 / 12 / ms; p = p >= 1 ? 1 : Math.floor(p / s12) * s12; } fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+    const anim = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = now => { let p = cl((now - t0) / ms); if (cfg.fps12) { const s12 = 1000 / 12 / ms; p = p >= 1 ? 1 : Math.floor(p / s12) * s12; } fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
     // aperçu : pendant le geste, le début des deux gribouillis apparaît (peek de 0 à 1), puis l'animation complète enchaîne
     let peek = 0, peekRaf = 0, built = false;
     const build = () => wp.build(innerWidth, innerHeight);
@@ -763,10 +878,10 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       if (!built) build(); built = false; cv.style.display = "block";
       // le geste a déjà fait apparaître le début : l'animation repart de là, sans à-coup
       const c0 = peek; peek = 0; const l0 = c0 * innerHeight * .09; if (!hapted) hapt(); hapted = false;
-      await anim(st.dIn, p => { wp.paint(p, 0, c0); lift(l0 + (innerHeight * .22 - l0) * wp.ease(p)); });
+      await anim(cfg.dIn, p => { wp.paint(p, 0, c0); lift(l0 + (innerHeight * .22 - l0) * wp.ease(p)); });
       root.style.scrollBehavior = "auto"; scrollTo(0, after.offsetTop); root.style.scrollBehavior = ""; lift(0);
-      await new Promise(r => setTimeout(r, st.dHold));
-      await anim(st.dOut, p => wp.paint(1, p));
+      await new Promise(r => setTimeout(r, cfg.dHold));
+      await anim(cfg.dOut, p => wp.paint(1, p));
       wp.clear(); cv.style.display = ""; busy = false;
     };
     const onHeroZone = () => scrollY < after.offsetTop - 4;
