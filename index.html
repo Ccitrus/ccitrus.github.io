@@ -195,7 +195,6 @@ body:not(.nav-on) .glass-top,body.on-hero .glass,body.on-hero .glass-top,body.ct
 /* pendant le glissé : fond noir qui prolonge l'accueil (pas de coupure blanche) et éléments qui glissent vers le haut à des vitesses différentes */
 .hero-pin{position:relative}
 html.lifting .hero-pin{z-index:3}
-html.hero-lock .hero-pin{touch-action:none}
 @media(max-width:760px){.after{padding-top:calc(env(safe-area-inset-top,0px) + 48px)}}
 html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:100%;height:70vh;background:#0b0b0b}
 .hero-head{translate:0 calc(var(--lf,0px) * -.6)}
@@ -887,7 +886,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       // le geste a déjà fait apparaître le début : l'animation repart de là, sans à-coup
       const c0 = peek; peek = 0; const l0 = c0 * innerHeight * .09; if (!hapted) hapt(); hapted = false;
       await anim(cfg.dIn, p => { wp.paint(p, 0, c0); lift(l0 + (innerHeight * .22 - l0) * wp.ease(p)); });
-      root.style.scrollBehavior = "auto"; scrollTo(0, after.offsetTop); root.style.scrollBehavior = ""; lift(0);
+      root.style.scrollBehavior = "auto"; scrollTo(0, Math.max(after.offsetTop, document.getElementById("grid").getBoundingClientRect().top + scrollY - 14)); root.style.scrollBehavior = ""; lift(0);   // arrivée directement sur les premières vidéos
       await new Promise(r => setTimeout(r, cfg.dHold));
       await anim(cfg.dOut, p => wp.paint(1, p));
       wp.clear(); wp.free && wp.free(); cv.style.display = ""; busy = false; armed = false; lock();
@@ -911,11 +910,13 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     // téléphone : en glissant vers le haut, le début apparaît sous le doigt ; au-delà de 200 px l'animation complète part,
     // si on lâche avant, ça se retire
     let ty = null;
-    addEventListener("touchstart", e => { ty = e.touches[0].clientY; }, {passive: true});
+    let tFirst = false;
+    addEventListener("touchstart", e => { ty = e.touches[0].clientY; tFirst = true; }, {passive: true});
     addEventListener("touchmove", e => {
       if (busy) { e.preventDefault(); return; }
       if (ty === null || !onHeroZone()) return;
       const dy = ty - e.touches[0].clientY;
+      if (tFirst) { tFirst = false; if (dy < -2) { ty = null; return; } }   // geste vers le bas en haut de page : on laisse l'iPhone rafraîchir la page
       e.preventDefault();   // dès le premier mouvement, sinon l'iPhone lance son propre défilement et la page part de travers
       if (dy > 0) showPeek(Math.min(1, dy / GT())); else if (peek > 0) showPeek(0);
       if (dy > GT()) { ty = null; hapPend = true; hapted = true; go(); }
