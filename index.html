@@ -496,8 +496,10 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     let sRaf = 0;
     const slideFx = () => {
       sRaf = 0;
-      const vh = innerHeight;
-      for (const f of fx) {
+      const vh = innerHeight, ph = matchMedia("(max-width:760px)").matches;
+      for (const [i, f] of fx.entries()) {
+        // téléphone : les 6 premières vidéos (3 rangées) sont déjà en place à l'arrivée, la section paraît pleine
+        if (ph && i < 6) { if (f.done !== 1) { f.done = 1; f.ty = 0; f.c.style.transform = ""; f.c.style.opacity = "1"; } continue; }
         const r = f.c.getBoundingClientRect(), t = r.top - (f.ty || 0);
         if (t > vh * 1.4 && f.done === 0) continue;
         const p = Math.min(1, Math.max(0, (vh * (1 - f.off) - t) / (vh * f.len)));
@@ -886,7 +888,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       // le geste a déjà fait apparaître le début : l'animation repart de là, sans à-coup
       const c0 = peek; peek = 0; const l0 = c0 * innerHeight * .09; if (!hapted) hapt(); hapted = false;
       await anim(cfg.dIn, p => { wp.paint(p, 0, c0); lift(l0 + (innerHeight * .22 - l0) * wp.ease(p)); });
-      root.style.scrollBehavior = "auto"; scrollTo(0, Math.max(after.offsetTop, document.getElementById("grid").getBoundingClientRect().top + scrollY - 14)); root.style.scrollBehavior = ""; lift(0);   // arrivée directement sur les premières vidéos
+      root.style.scrollBehavior = "auto"; scrollTo(0, matchMedia("(max-width:760px)").matches ? Math.max(after.offsetTop, document.getElementById("grid").getBoundingClientRect().top + scrollY - 14) : after.offsetTop); root.style.scrollBehavior = ""; lift(0);   // téléphone : arrivée directement sur les premières vidéos
       await new Promise(r => setTimeout(r, cfg.dHold));
       await anim(cfg.dOut, p => wp.paint(1, p));
       wp.clear(); wp.free && wp.free(); cv.style.display = ""; busy = false; armed = false; lock();
