@@ -182,7 +182,7 @@ body.nav-on .topnav{opacity:1;visibility:visible;transform:translate(-50%,0);tra
 .glass-top i:nth-child(2){-webkit-backdrop-filter:blur(6px) saturate(1.5);backdrop-filter:blur(6px) saturate(1.5);mask:linear-gradient(to bottom,#000 0%,#000 25%,transparent 70%);-webkit-mask:linear-gradient(to bottom,#000 0%,#000 25%,transparent 70%)}
 .glass-top i:nth-child(3){-webkit-backdrop-filter:blur(14px) saturate(1.8) hue-rotate(-12deg);backdrop-filter:blur(14px) saturate(1.8) hue-rotate(-12deg);mask:linear-gradient(to bottom,#000 0%,transparent 45%);-webkit-mask:linear-gradient(to bottom,#000 0%,transparent 45%)}
 .glass-top i:nth-child(4){background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 60%,transparent),transparent 65%),linear-gradient(90deg,rgba(255,0,80,.04),transparent 30%,transparent 70%,rgba(0,140,255,.04))}
-body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glass-top{opacity:0}
+body:not(.nav-on) .glass-top,body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glass-top{opacity:0}
 @media(min-width:761px){.glass{height:96px}.glass-top{height:72px}
   .hero{justify-content:flex-start;gap:clamp(12px,2.2vh,28px);padding-top:calc(28px + 7vh);height:100vh;height:100svh;min-height:640px;box-sizing:border-box}
   .hero-name{font-size:clamp(54px,5.8vw,104px);line-height:1}
@@ -196,7 +196,7 @@ body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glas
 .hero-pin{position:relative}
 html.lifting .hero-pin{z-index:3}
 html.hero-lock .hero-pin{touch-action:none}
-@media(max-width:760px){.after{padding-top:calc(env(safe-area-inset-top,0px) + 92px)}}
+@media(max-width:760px){.after{padding-top:calc(env(safe-area-inset-top,0px) + 48px)}}
 html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:100%;height:70vh;background:#0b0b0b}
 .hero-head{translate:0 calc(var(--lf,0px) * -.6)}
 .hero-cv{translate:0 calc(var(--lf,0px) * -.35)}
@@ -247,7 +247,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
 <div class="after">
 <main class="wrap">
   <section class="sec" id="videos" aria-labelledby="h-videos">
-    <div class="sec-head reveal"><h2 id="h-videos" class="serif"><span class="tag">Événementiel</span></h2><p>Aftermovies, reels et habillage live pour festivals et événements.</p></div>
+    <div class="sec-head reveal"><h2 id="h-videos" class="serif"><span class="tag">Mes réalisations</span></h2><p>Aftermovies, reels et habillage live pour festivals et événements.</p></div>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -745,10 +745,12 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     const GS = [[58,80,200],[110,80,210],[170,85,190],[225,100,150],[245,140,100]];
     const rgb = (t, lt) => { const x = cl(t) * (GS.length - 1), i = Math.min(GS.length - 2, Math.floor(x)), f = x - i, a = GS[i], b = GS[i + 1]; return `rgb(${a.map((v, k) => Math.max(0, Math.min(255, Math.round((v + (b[k] - v) * f) * lt)))).join(",")})`; };
     const M = 40, LN = 22, SV = [.86, .93, 1, 1.07, 1.14];
-    let W = 0, H = 0, dpr = 1, sc = [], t0 = 0, ease = bez(...st.p), Ds = .3, gr = null, cr = null, cx = null, pxi = 10;
+    let W = 0, H = 0, dpr = 1, sc = [], t0 = 0, ease = bez(...st.p), Ds = .3, gr = null, useC = false, cr = null, cx = null, pxi = 10;
     const build = (w, h) => {
       W = w; H = h; dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ease = bez(...st.p); t0 = performance.now();
       if (!cr) { cr = document.createElement("canvas"); cx = cr.getContext("2d"); } cr.width = cv.width; cr.height = cv.height;
+      // l'iPhone limite la mémoire des canvas : si la réserve n'a pas pu être créée, on peint tout en direct (sinon les poils disparaissent)
+      useC = false; try { if (cx) { cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = "#fff"; cx.fillRect(0, 0, 1, 1); useC = cx.getImageData(0, 0, 1, 1).data[3] > 0; cx.clearRect(0, 0, 1, 1); } } catch (e) { useC = false; }
       const D = Math.hypot(W, H), bw = D * st.bw / 100, x = st.tex / 100 * 1.08, c = st.cut / 100;
       // inclinaison des coups (« / » pour une valeur positive), qui varie doucement d'un coup à son voisin
       const th0 = st.lean * Math.PI / 180, tv = Math.abs(st.lvar) * Math.PI / 180, sd0 = 700 + st.seed * 977, ph = BRND(sd0) * 6.28;
@@ -833,13 +835,15 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       drawBases();
       // poils déjà terminés : peints une fois pour toutes dans une réserve (tout est recommencé si les têtes reculent)
       let reset = sc.dirty; for (const S of sc) { if (S.hI < S.hP - 1e-6) reset = true; S.hP = S.hI; }
-      if (reset) { cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cr.width, cr.height); for (const S of sc) for (const ln of S.lanes) ln.ci = 0; sc.dirty = false; }
-      g = cx; g.setTransform(dpr, 0, 0, dpr, 0, 0); for (const S of sc) drawLanes(S, false, cc, fls, wB, ws0);
-      g = ctx; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(cr, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (reset) { if (useC) { cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cr.width, cr.height); } for (const S of sc) for (const ln of S.lanes) ln.ci = 0; sc.dirty = false; }
+      if (useC) { g = cx; g.setTransform(dpr, 0, 0, dpr, 0, 0); for (const S of sc) drawLanes(S, false, cc, fls, wB, ws0);
+        g = ctx; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(cr, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
       for (const S of sc) drawLanes(S, true, cc, fls, wB, ws0);
       rev = -1;
       if (uncover > 0) { sc.forEach(S => { S.eT = S.iB - .2 * M; }); rev = 0; paint(1, uncover); } };
-    return {build, paint, clear: () => ctx.clearRect(0, 0, W, H), setEase: () => { ease = bez(...st.p); }, get ease() { return ease; }, info: () => ({n: sc.length, bw: Math.round(sc[0] ? sc[0].bw : 0)}), restart: () => { t0 = performance.now(); }};
+    // libère la mémoire des canvas quand la transition est finie (build les recrée)
+    const free = () => { cv.width = cv.height = 0; if (cr) cr.width = cr.height = 0; };
+    return {build, paint, free, clear: () => ctx.clearRect(0, 0, W, H), setEase: () => { ease = bez(...st.p); }, get ease() { return ease; }, info: () => ({n: sc.length, cache: useC, bw: Math.round(sc[0] ? sc[0].bw : 0)}), restart: () => { t0 = performance.now(); }};
   }
   // transition accueil -> vidéos : au premier geste vers le bas (molette, glissé, flèche, clavier), une vague de coups de
   // pinceau droits monte du bas et engloutit l'écran (ou, avec ?zigzag, deux gribouillis qui se croisent en X), la page
@@ -876,7 +880,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     let hapted = false, hapPend = false;   // iPhone : la vibration ne passe qu'au lâcher du doigt (geste « utilisateur »)
     const showPeek = v => { if (busy) return; if (!built) { build(); built = true; } peek = v; cv.style.display = v > 0 ? "block" : ""; wp.paint(0, 0, v); lift(v * innerHeight * .09); };
     const dropPeek = () => { if (busy || peek <= 0) return; cancelAnimationFrame(peekRaf); const v0 = peek, t0 = performance.now();
-      const f = now => { if (busy) return; const k = cl((now - t0) / 220); showPeek(v0 * (1 - k)); if (k < 1) peekRaf = requestAnimationFrame(f); else built = false; }; peekRaf = requestAnimationFrame(f); };
+      const f = now => { if (busy) return; const k = cl((now - t0) / 220); showPeek(v0 * (1 - k)); if (k < 1) peekRaf = requestAnimationFrame(f); else { built = false; wp.free && wp.free(); } }; peekRaf = requestAnimationFrame(f); };
     const go = async () => {
       if (busy) return; busy = true; blockWheel = true; cancelAnimationFrame(peekRaf);
       if (!built) build(); built = false; cv.style.display = "block";
@@ -886,7 +890,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       root.style.scrollBehavior = "auto"; scrollTo(0, after.offsetTop); root.style.scrollBehavior = ""; lift(0);
       await new Promise(r => setTimeout(r, cfg.dHold));
       await anim(cfg.dOut, p => wp.paint(1, p));
-      wp.clear(); cv.style.display = ""; busy = false; armed = false; lock();
+      wp.clear(); wp.free && wp.free(); cv.style.display = ""; busy = false; armed = false; lock();
     };
     // après l'arrivée sur les vidéos, le geste ne relance plus l'animation tant qu'on n'est pas remonté en haut de l'accueil
     // (sinon un petit décalage de la barre d'adresse de l'iPhone suffisait à la relancer)
