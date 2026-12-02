@@ -827,7 +827,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
         ctx.fillStyle = "#000"; ctx.fill(); ctx.globalCompositeOperation = "source-over"; rev = uncover; return; }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H); g = ctx;
       const e = ease(uncover > 0 ? 1 : cover);
-      for (const S of sc) { const h0 = S.hs + pw(pv, .6) * (S.iB - S.hs + S.pk); S.hI = h0 + (S.he - h0) * prog(S, e); }
+      for (const S of sc) { const h0 = S.hs + pw(pv, .8) * (S.iB - S.hs + S.pk); S.hI = h0 + (S.he - h0) * prog(S, e); }
       drawBases();
       // poils déjà terminés : peints une fois pour toutes dans une réserve (tout est recommencé si les têtes reculent)
       let reset = sc.dirty; for (const S of sc) { if (S.hI < S.hP - 1e-6) reset = true; S.hP = S.hI; }
@@ -853,10 +853,12 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       bw: 12.5, zeta: 55, ang: 30, amp: 100, dens: 100, rnd: 50, lag: 15, pkS: 80, seed: 0};
     // réglages de la vague : courbe, durées (ms), texture, poils, particules, cassures, épaisseur du pinceau (% de la diagonale),
     // inclinaison des coups (°) et sa variation, écart entre coups, étalement des départs, pente et irrégularité du front
-    const stV = {p: [.3, .2, .7, .9], dIn: 500, dHold: 0, dOut: 550, tex: 100, wB: 100, wS: 35, cut: 45, fps12: false,
-      bw: 12.5, lean: 10, lvar: 5, dens: 100, spr: 45, wsl: 30, wir: 50, pkS: 80, seed: 0};
+    const stV = {p: [.3, .2, .7, .9], dIn: 360, dHold: 0, dOut: 700, tex: 100, wB: 65, wS: 100, cut: 50, fps12: false,
+      bw: 8, lean: 0, lvar: 0, dens: 130, spr: 45, wsl: 0, wir: 100, pkS: 190, seed: 0};
     // forme de la transition : la vague qui monte du bas (par défaut) ou les deux gribouillis en zigzag (adresse avec ?zigzag)
     const VAGUE = !/[?&]zigzag/.test(location.search), cfg = VAGUE ? stV : st;
+    // distance de geste avant le déclenchement : avec la vague, il faut pousser jusqu'à ce que la peinture atteigne la moitié de l'écran
+    const GT = () => VAGUE ? Math.max(200, innerHeight * .42) : 200, GW = VAGUE ? 600 : 300;
     const wp = VAGUE ? mkWave(cv, stV) : mkWipe(cv, st), cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
     let busy = false, quietT = 0, blockWheel = false;
     const anim = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = now => { let p = cl((now - t0) / ms); if (cfg.fps12) { const s12 = 1000 / 12 / ms; p = p >= 1 ? 1 : Math.floor(p / s12) * s12; } fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
@@ -891,8 +893,8 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       if (blockWheel) { e.preventDefault(); clearTimeout(quietT); quietT = setTimeout(() => { if (!busy) blockWheel = false; else quietT = setTimeout(() => blockWheel = busy, 200); }, 160); return; }
       if (!onHeroZone() || e.ctrlKey) return;
       if (e.deltaY > 0) { e.preventDefault(); acc += e.deltaY * (e.deltaMode === 1 ? 32 : 1); clearTimeout(accT);
-        if (acc > 300) { acc = 0; go(); clearTimeout(quietT); quietT = setTimeout(function q() { if (busy) quietT = setTimeout(q, 160); else blockWheel = false; }, 160); }
-        else { showPeek(acc / 300); accT = setTimeout(() => { acc = 0; dropPeek(); }, 260); } }
+        if (acc > GW) { acc = 0; go(); clearTimeout(quietT); quietT = setTimeout(function q() { if (busy) quietT = setTimeout(q, 160); else blockWheel = false; }, 160); }
+        else { showPeek(acc / GW); accT = setTimeout(() => { acc = 0; dropPeek(); }, 260); } }
     }, {passive: false});
     // téléphone : en glissant vers le haut, le début apparaît sous le doigt ; au-delà de 200 px l'animation complète part,
     // si on lâche avant, ça se retire
@@ -902,8 +904,8 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       if (busy) { e.preventDefault(); return; }
       if (ty === null || !onHeroZone()) return;
       const dy = ty - e.touches[0].clientY;
-      if (dy > 0) { e.preventDefault(); showPeek(Math.min(1, dy / 200)); }
-      if (dy > 200) { ty = null; hapPend = true; hapted = true; go(); }
+      if (dy > 0) { e.preventDefault(); showPeek(Math.min(1, dy / GT())); }
+      if (dy > GT()) { ty = null; hapPend = true; hapted = true; go(); }
     }, {passive: false});
     addEventListener("touchend", () => { ty = null; if (hapPend) { hapPend = false; hapt(); } dropPeek(); }, {passive: true});
     addEventListener("keydown", e => { if (["ArrowDown", "PageDown", " "].includes(e.key) && onHeroZone() && !e.target.closest("input,textarea")) { e.preventDefault(); go(); } });
