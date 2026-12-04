@@ -9,7 +9,7 @@
 <title>{{ t }}</title>
 <meta name="description" content="{{ d | strip_html | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
-{%- if page.noindex %}
+{%- if page.noindex or page.layout == 'article' and page.en_ligne != true %}
 <meta name="robots" content="noindex">
 {%- endif %}
 <meta property="og:type" content="{% if page.layout == 'article' %}article{% else %}website{% endif %}">
