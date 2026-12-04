@@ -88,6 +88,7 @@ main{padding-top:clamp(40px,8vh,90px)}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 22px}
 .sec-head h2{margin:0;font-size:clamp(36px,4.2vw,60px);line-height:1;letter-spacing:-.035em}
 .sec-head p{margin:0;color:var(--body);max-width:40ch;text-align:right}
+@media(min-width:761px){.no-dk{display:none}}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);column-gap:18px;grid-auto-rows:4px;grid-auto-flow:row dense}
 @media(max-width:1250px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
@@ -263,7 +264,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
 <div class="after">
 <main class="wrap">
   <section class="sec" id="videos" aria-labelledby="h-videos">
-    <div class="sec-head reveal"><h2 id="h-videos" class="serif"><span class="tag">Mes réalisations</span></h2><p>Aftermovies, reels et habillage live pour festivals et événements.</p></div>
+    <div class="sec-head reveal"><h2 id="h-videos" class="serif"><span class="tag">Mes réalisations</span></h2><p class="no-dk">Aftermovies, reels et habillage live pour festivals et événements.</p></div>
     <div class="grid" id="grid"></div>
   </section>
 
