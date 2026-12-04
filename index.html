@@ -318,7 +318,6 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     </div>
     <div class="fg fg-soon">
       <h3>Bientôt</h3>
-      <span>Automobile</span>
       <span>Instagram</span>
     </div>
   </div>
@@ -346,36 +345,26 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
 <script>
 {
   // ▼ La seule partie à modifier pour ajouter / retirer une vidéo
-  // c : "Événementiel" (affiché sur cette page) ou "Automobile" (gardé pour la future page automobile)
+  // c : "Événementiel" (affiché sur cette page)
   const VIDEOS = [
-    {f:"porsche911-julien-vuattoux", t:"Porsche 911", c:"Automobile", w:720, h:1292},
     {f:"shenseea-baccha23-reel", t:"Shenseea, Baccha Festival", c:"Événementiel", w:720, h:1280},
     {f:"ginger-popart", t:"Ginger Party x Pop Art", c:"Événementiel", w:720, h:1280},
     {f:"offset-baccha24", t:"Offset, Baccha Festival", c:"Événementiel", w:720, h:1280},
-    {f:"jlr-sv", t:"Range Rover SV", c:"Automobile", w:720, h:1280},
     {f:"sapace-invaderz-reel", t:"Space Invaderz", c:"Événementiel", w:720, h:1280},
     {f:"ginger-celibataire", t:"Ginger Party, Célibataire", c:"Événementiel", w:720, h:900},
-    {f:"beziers", t:"Béziers", c:"Automobile", w:1280, h:720},
-    {f:"volvo-le-logo", t:"Volvo, le logo", c:"Automobile", w:720, h:1280},
     {f:"werenoi-baccha24", t:"Werenoi, Baccha Festival", c:"Événementiel", w:720, h:1280},
     {f:"uncle-dee-ginger", t:"Uncle Dee, Ginger Party", c:"Événementiel", w:1280, h:720},
-    {f:"p7", t:"P7+", c:"Automobile", w:720, h:1280},
     {f:"cdb23-ampil-ampoule", t:"Ampil, ampoule", c:"Événementiel", w:720, h:1106},
     {f:"ginger-love-story", t:"Ginger Party, Love Story", c:"Événementiel", w:720, h:1280},
     {f:"spice-baccha24", t:"Spice, Baccha Festival", c:"Événementiel", w:720, h:1280},
     {f:"ginger-couple", t:"Ginger Party, En couple", c:"Événementiel", w:720, h:900},
-    {f:"trophy", t:"Trophy", c:"Automobile", w:720, h:1280},
-    {f:"outlander-elec-v2", t:"Outlander électrique", c:"Automobile", w:720, h:1280},
     {f:"cdb-official", t:"Carnaval de Bordeaux, annonce", c:"Événementiel", w:720, h:1278},
     {f:"intro-live-baccha24", t:"Baccha Festival, intro live", c:"Événementiel", w:1280, h:720},
     {f:"ginger-goumin", t:"Ginger Party, Goumin", c:"Événementiel", w:720, h:900},
     {f:"exkalidur-reels", t:"Exkalidur", c:"Événementiel", w:720, h:1280},
     {f:"ginger-2ans", t:"Ginger Party, 2 ans", c:"Événementiel", w:1280, h:720},
-    {f:"fordia", t:"Ford IA", c:"Automobile", w:720, h:1288},
-    {f:"f450gs", t:"F 450 GS", c:"Automobile", w:720, h:1280},
     {f:"sdm-baccha23", t:"SDM, Baccha Festival", c:"Événementiel", w:720, h:1280},
     {f:"ginger-situationship", t:"Ginger Party, Situationship", c:"Événementiel", w:720, h:900},
-    {f:"72h-v1", t:"Les 72H de l'occasion", c:"Automobile", w:720, h:1280}
   ];
   const EVENT = VIDEOS.filter(v => v.c === "Événementiel");
   // halo lumineux : pour chaque vidéo, une planche de mini-images (20 px de large, 6 par seconde) dans media/glow/
