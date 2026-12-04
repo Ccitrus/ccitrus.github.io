@@ -1,13 +1,14 @@
 ---
 layout: null
 ---
+{%- assign posts = site.posts | where: "en_ligne", true -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>{{ "/" | absolute_url }}</loc><lastmod>2026-12-04</lastmod></url>
-{%- if site.posts.size > 0 %}
-  <url><loc>{{ "/blog/" | absolute_url }}</loc><lastmod>{{ site.posts.first.date | date: "%Y-%m-%d" }}</lastmod></url>
+{%- if posts.size > 0 %}
+  <url><loc>{{ "/blog/" | absolute_url }}</loc><lastmod>{{ posts.first.date | date: "%Y-%m-%d" }}</lastmod></url>
 {%- endif %}
-{%- for post in site.posts %}
+{%- for post in posts %}
   <url><loc>{{ post.url | absolute_url }}</loc><lastmod>{{ post.last_modified_at | default: post.date | date: "%Y-%m-%d" }}</lastmod></url>
 {%- endfor %}
 </urlset>
