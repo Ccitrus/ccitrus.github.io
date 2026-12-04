@@ -101,6 +101,8 @@ main{padding-top:clamp(40px,8vh,90px)}
 .halo .card{position:relative}
 .halo .frame,.halo .cap{position:relative;z-index:1}
 .glow{position:absolute;top:0;z-index:0;pointer-events:none;opacity:.95}
+/* bords du halo fondus, sinon on voit la limite du rectangle */
+.glow{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 13%,#000 87%,transparent),linear-gradient(to right,transparent,#000 13%,#000 87%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 13%,#000 87%,transparent),linear-gradient(to right,transparent,#000 13%,#000 87%,transparent);mask-composite:intersect}
 .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cap{padding:8px 2px 0;font-size:12px}
 .cap b{font:400 13px/1.35 "Gloria Hallelujah","Segoe Print","Bradley Hand",cursive;color:var(--mute)}
@@ -189,19 +191,19 @@ body.nav-on .topnav{opacity:1;visibility:visible;transform:translate(-50%,0);tra
 
 /* fondus verre en haut et en bas de l'écran (vignette), masqués sur l'intro et sur l'appel final */
 .glass,.glass-top{position:fixed;left:0;right:0;z-index:9;pointer-events:none;transition:opacity .5s}
-.glass{bottom:0;height:120px}
-.glass-top{top:0;height:calc(env(safe-area-inset-top,0px) + 84px)}
+.glass{bottom:0;height:150px}
+.glass-top{top:0;height:calc(env(safe-area-inset-top,0px) + 110px)}
 .glass i,.glass-top i{position:absolute;inset:0}
-.glass i:nth-child(1){-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);mask:linear-gradient(to top,#000 0%,#000 30%,transparent 100%);-webkit-mask:linear-gradient(to top,#000 0%,#000 30%,transparent 100%)}
-.glass i:nth-child(2){-webkit-backdrop-filter:blur(6px) saturate(1.5);backdrop-filter:blur(6px) saturate(1.5);mask:linear-gradient(to top,#000 0%,#000 25%,transparent 70%);-webkit-mask:linear-gradient(to top,#000 0%,#000 25%,transparent 70%)}
-.glass i:nth-child(3){-webkit-backdrop-filter:blur(14px) saturate(1.8) hue-rotate(-12deg);backdrop-filter:blur(14px) saturate(1.8) hue-rotate(-12deg);mask:linear-gradient(to top,#000 0%,transparent 45%);-webkit-mask:linear-gradient(to top,#000 0%,transparent 45%)}
-.glass i:nth-child(4){background:linear-gradient(to top,color-mix(in srgb,var(--bg) 55%,transparent),transparent 60%),linear-gradient(90deg,rgba(255,0,80,.045),transparent 30%,transparent 70%,rgba(0,140,255,.045))}
-.glass-top i:nth-child(1){-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);mask:linear-gradient(to bottom,#000 0%,#000 30%,transparent 100%);-webkit-mask:linear-gradient(to bottom,#000 0%,#000 30%,transparent 100%)}
-.glass-top i:nth-child(2){-webkit-backdrop-filter:blur(6px) saturate(1.5);backdrop-filter:blur(6px) saturate(1.5);mask:linear-gradient(to bottom,#000 0%,#000 25%,transparent 70%);-webkit-mask:linear-gradient(to bottom,#000 0%,#000 25%,transparent 70%)}
-.glass-top i:nth-child(3){-webkit-backdrop-filter:blur(14px) saturate(1.8) hue-rotate(-12deg);backdrop-filter:blur(14px) saturate(1.8) hue-rotate(-12deg);mask:linear-gradient(to bottom,#000 0%,transparent 45%);-webkit-mask:linear-gradient(to bottom,#000 0%,transparent 45%)}
-.glass-top i:nth-child(4){background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 60%,transparent),transparent 65%),linear-gradient(90deg,rgba(255,0,80,.04),transparent 30%,transparent 70%,rgba(0,140,255,.04))}
+.glass i:nth-child(1){-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);mask:linear-gradient(to top,rgba(0,0,0,1.000) 0.0%,rgba(0,0,0,0.957) 12.5%,rgba(0,0,0,0.844) 25.0%,rgba(0,0,0,0.684) 37.5%,rgba(0,0,0,0.500) 50.0%,rgba(0,0,0,0.316) 62.5%,rgba(0,0,0,0.156) 75.0%,rgba(0,0,0,0.043) 87.5%,rgba(0,0,0,0.000) 100.0%);-webkit-mask:linear-gradient(to top,rgba(0,0,0,1.000) 0.0%,rgba(0,0,0,0.957) 12.5%,rgba(0,0,0,0.844) 25.0%,rgba(0,0,0,0.684) 37.5%,rgba(0,0,0,0.500) 50.0%,rgba(0,0,0,0.316) 62.5%,rgba(0,0,0,0.156) 75.0%,rgba(0,0,0,0.043) 87.5%,rgba(0,0,0,0.000) 100.0%)}
+.glass i:nth-child(2){-webkit-backdrop-filter:blur(6px) saturate(1.5);backdrop-filter:blur(6px) saturate(1.5);mask:linear-gradient(to top,rgba(0,0,0,1.000) 0.0%,rgba(0,0,0,0.957) 10.0%,rgba(0,0,0,0.844) 20.0%,rgba(0,0,0,0.684) 30.0%,rgba(0,0,0,0.500) 40.0%,rgba(0,0,0,0.316) 50.0%,rgba(0,0,0,0.156) 60.0%,rgba(0,0,0,0.043) 70.0%,rgba(0,0,0,0.000) 80.0%);-webkit-mask:linear-gradient(to top,rgba(0,0,0,1.000) 0.0%,rgba(0,0,0,0.957) 10.0%,rgba(0,0,0,0.844) 20.0%,rgba(0,0,0,0.684) 30.0%,rgba(0,0,0,0.500) 40.0%,rgba(0,0,0,0.316) 50.0%,rgba(0,0,0,0.156) 60.0%,rgba(0,0,0,0.043) 70.0%,rgba(0,0,0,0.000) 80.0%)}
+.glass i:nth-child(3){-webkit-backdrop-filter:blur(14px) saturate(1.8) hue-rotate(-12deg);backdrop-filter:blur(14px) saturate(1.8) hue-rotate(-12deg);mask:linear-gradient(to top,rgba(0,0,0,1.000) 0.0%,rgba(0,0,0,0.957) 6.9%,rgba(0,0,0,0.844) 13.8%,rgba(0,0,0,0.684) 20.6%,rgba(0,0,0,0.500) 27.5%,rgba(0,0,0,0.316) 34.4%,rgba(0,0,0,0.156) 41.2%,rgba(0,0,0,0.043) 48.1%,rgba(0,0,0,0.000) 55.0%);-webkit-mask:linear-gradient(to top,rgba(0,0,0,1.000) 0.0%,rgba(0,0,0,0.957) 6.9%,rgba(0,0,0,0.844) 13.8%,rgba(0,0,0,0.684) 20.6%,rgba(0,0,0,0.500) 27.5%,rgba(0,0,0,0.316) 34.4%,rgba(0,0,0,0.156) 41.2%,rgba(0,0,0,0.043) 48.1%,rgba(0,0,0,0.000) 55.0%)}
+.glass i:nth-child(4){background:linear-gradient(to top,color-mix(in srgb,var(--bg) 55%,transparent),color-mix(in srgb,var(--bg) 27%,transparent) 30%,color-mix(in srgb,var(--bg) 6%,transparent) 60%,transparent 85%),linear-gradient(90deg,rgba(255,0,80,.04),transparent 30%,transparent 70%,rgba(0,140,255,.04))}
+.glass-top i:nth-child(1){-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);mask:linear-gradient(to bottom,rgba(0,0,0,1.000) 0.0%,rgba(0,0,0,0.957) 12.5%,rgba(0,0,0,0.844) 25.0%,rgba(0,0,0,0.684) 37.5%,rgba(0,0,0,0.500) 50.0%,rgba(0,0,0,0.316) 62.5%,rgba(0,0,0,0.156) 75.0%,rgba(0,0,0,0.043) 87.5%,rgba(0,0,0,0.000) 100.0%);-webkit-mask:linear-gradient(to bottom,rgba(0,0,0,1.000) 0.0%,rgba(0,0,0,0.957) 12.5%,rgba(0,0,0,0.844) 25.0%,rgba(0,0,0,0.684) 37.5%,rgba(0,0,0,0.500) 50.0%,rgba(0,0,0,0.316) 62.5%,rgba(0,0,0,0.156) 75.0%,rgba(0,0,0,0.043) 87.5%,rgba(0,0,0,0.000) 100.0%)}
+.glass-top i:nth-child(2){-webkit-backdrop-filter:blur(6px) saturate(1.5);backdrop-filter:blur(6px) saturate(1.5);mask:linear-gradient(to bottom,rgba(0,0,0,1.000) 0.0%,rgba(0,0,0,0.957) 10.0%,rgba(0,0,0,0.844) 20.0%,rgba(0,0,0,0.684) 30.0%,rgba(0,0,0,0.500) 40.0%,rgba(0,0,0,0.316) 50.0%,rgba(0,0,0,0.156) 60.0%,rgba(0,0,0,0.043) 70.0%,rgba(0,0,0,0.000) 80.0%);-webkit-mask:linear-gradient(to bottom,rgba(0,0,0,1.000) 0.0%,rgba(0,0,0,0.957) 10.0%,rgba(0,0,0,0.844) 20.0%,rgba(0,0,0,0.684) 30.0%,rgba(0,0,0,0.500) 40.0%,rgba(0,0,0,0.316) 50.0%,rgba(0,0,0,0.156) 60.0%,rgba(0,0,0,0.043) 70.0%,rgba(0,0,0,0.000) 80.0%)}
+.glass-top i:nth-child(3){-webkit-backdrop-filter:blur(14px) saturate(1.8) hue-rotate(-12deg);backdrop-filter:blur(14px) saturate(1.8) hue-rotate(-12deg);mask:linear-gradient(to bottom,rgba(0,0,0,1.000) 0.0%,rgba(0,0,0,0.957) 6.9%,rgba(0,0,0,0.844) 13.8%,rgba(0,0,0,0.684) 20.6%,rgba(0,0,0,0.500) 27.5%,rgba(0,0,0,0.316) 34.4%,rgba(0,0,0,0.156) 41.2%,rgba(0,0,0,0.043) 48.1%,rgba(0,0,0,0.000) 55.0%);-webkit-mask:linear-gradient(to bottom,rgba(0,0,0,1.000) 0.0%,rgba(0,0,0,0.957) 6.9%,rgba(0,0,0,0.844) 13.8%,rgba(0,0,0,0.684) 20.6%,rgba(0,0,0,0.500) 27.5%,rgba(0,0,0,0.316) 34.4%,rgba(0,0,0,0.156) 41.2%,rgba(0,0,0,0.043) 48.1%,rgba(0,0,0,0.000) 55.0%)}
+.glass-top i:nth-child(4){background:linear-gradient(to bottom,color-mix(in srgb,var(--bg) 60%,transparent),color-mix(in srgb,var(--bg) 30%,transparent) 30%,color-mix(in srgb,var(--bg) 7%,transparent) 60%,transparent 85%),linear-gradient(90deg,rgba(255,0,80,.04),transparent 30%,transparent 70%,rgba(0,140,255,.04))}
 body:not(.nav-on) .glass-top,body.on-hero .glass,body.on-hero .glass-top,body.cta-on .glass,body.cta-on .glass-top{opacity:0}
-@media(min-width:761px){.glass{height:96px}.glass-top{height:72px}
+@media(min-width:761px){.glass{height:130px}.glass-top{height:100px}
   .hero{justify-content:flex-start;gap:clamp(12px,2.2vh,28px);padding-top:calc(28px + 7vh);height:100vh;height:100svh;min-height:640px;box-sizing:border-box}
   .hero-name{font-size:clamp(54px,5.8vw,104px);line-height:1}
   .hero-name span:first-child{display:block}
@@ -347,14 +349,15 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
   // c : "Événementiel" (affiché sur cette page) ou "Automobile" (gardé pour la future page automobile)
   const VIDEOS = [
     {f:"porsche911-julien-vuattoux", t:"Porsche 911", c:"Automobile", w:720, h:1292},
-    {f:"werenoi-baccha24", t:"Werenoi, Baccha Festival", c:"Événementiel", w:720, h:1280},
+    {f:"shenseea-baccha23-reel", t:"Shenseea, Baccha Festival", c:"Événementiel", w:720, h:1280},
     {f:"ginger-popart", t:"Ginger Party x Pop Art", c:"Événementiel", w:720, h:1280},
+    {f:"offset-baccha24", t:"Offset, Baccha Festival", c:"Événementiel", w:720, h:1280},
     {f:"jlr-sv", t:"Range Rover SV", c:"Automobile", w:720, h:1280},
     {f:"sapace-invaderz-reel", t:"Space Invaderz", c:"Événementiel", w:720, h:1280},
     {f:"ginger-celibataire", t:"Ginger Party, Célibataire", c:"Événementiel", w:720, h:900},
     {f:"beziers", t:"Béziers", c:"Automobile", w:1280, h:720},
     {f:"volvo-le-logo", t:"Volvo, le logo", c:"Automobile", w:720, h:1280},
-    {f:"shenseea-baccha23-reel", t:"Shenseea, Baccha Festival", c:"Événementiel", w:720, h:1280},
+    {f:"werenoi-baccha24", t:"Werenoi, Baccha Festival", c:"Événementiel", w:720, h:1280},
     {f:"uncle-dee-ginger", t:"Uncle Dee, Ginger Party", c:"Événementiel", w:1280, h:720},
     {f:"p7", t:"P7+", c:"Automobile", w:720, h:1280},
     {f:"cdb23-ampil-ampoule", t:"Ampil, ampoule", c:"Événementiel", w:720, h:1106},
@@ -363,7 +366,6 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     {f:"ginger-couple", t:"Ginger Party, En couple", c:"Événementiel", w:720, h:900},
     {f:"trophy", t:"Trophy", c:"Automobile", w:720, h:1280},
     {f:"outlander-elec-v2", t:"Outlander électrique", c:"Automobile", w:720, h:1280},
-    {f:"offset-baccha24", t:"Offset, Baccha Festival", c:"Événementiel", w:720, h:1280},
     {f:"cdb-official", t:"Carnaval de Bordeaux, annonce", c:"Événementiel", w:720, h:1278},
     {f:"intro-live-baccha24", t:"Baccha Festival, intro live", c:"Événementiel", w:1280, h:720},
     {f:"ginger-goumin", t:"Ginger Party, Goumin", c:"Événementiel", w:720, h:900},
