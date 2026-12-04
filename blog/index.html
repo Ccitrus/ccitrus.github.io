@@ -1,0 +1,25 @@
+---
+layout: base
+title: Blog vidéo, tournage et événementiel à Montpellier
+description: Conseils et coulisses d'un réalisateur vidéo à Montpellier, sur les aftermovies, les teasers, les reels et la vidéo automobile.
+---
+{%- assign mois = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," -%}
+<main>
+<a class="back" href="/">← Retour au site</a>
+<h1><span class="tag">Blog</span></h1>
+<p class="lead">Coulisses et conseils vidéo, depuis Montpellier : aftermovies, teasers, reels et automobile.</p>
+{%- if site.posts.size > 0 %}
+<ul class="list">
+{%- for post in site.posts %}
+{%- assign m = post.date | date: "%-m" | minus: 1 %}
+  <li><a href="{{ post.url | relative_url }}">
+    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d" }} {{ mois[m] }} {{ post.date | date: "%Y" }}</time>
+    <h2>{{ post.title }}</h2>
+    <p>{{ post.description }}</p>
+  </a></li>
+{%- endfor %}
+</ul>
+{%- else %}
+<p class="meta">Premiers articles très bientôt.</p>
+{%- endif %}
+</main>

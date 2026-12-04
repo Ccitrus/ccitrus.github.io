@@ -1,0 +1,13 @@
+# Configuration du blog (Jekyll, intégré à GitHub Pages)
+title: Julien Vuattoux
+description: Réalisateur vidéo à Montpellier. Événementiel et automobile, du tournage à l'étalonnage.
+url: https://videastemontpellier.com
+lang: fr
+timezone: Europe/Paris
+permalink: /blog/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+exclude:
+  - README.md
+  - .pages.yml

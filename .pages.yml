@@ -1,0 +1,44 @@
+# Éditeur Pages CMS (https://app.pagescms.org) : écrire les articles sans toucher au code
+media:
+  input: media/blog
+  output: /media/blog
+content:
+  - name: articles
+    label: Articles du blog
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, published]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Titre (ce que Google affiche, environ 60 caractères)
+        type: string
+        required: true
+      - name: description
+        label: Résumé (sous le titre dans Google, environ 150 caractères)
+        type: text
+        required: true
+      - name: date
+        label: Date de publication
+        type: date
+        required: true
+      - name: image
+        label: Image de couverture (optionnelle)
+        type: image
+      - name: published
+        label: Publié (décocher = brouillon invisible sur le site)
+        type: boolean
+        default: false
+      - name: layout
+        type: string
+        hidden: true
+        default: article
+      - name: body
+        label: Texte de l'article
+        type: rich-text
