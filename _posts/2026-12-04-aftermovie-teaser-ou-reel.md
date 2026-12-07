@@ -4,6 +4,16 @@ title: "Aftermovie, teaser ou reel : quelle vidéo pour votre événement ?"
 description: "Aftermovie, teaser ou reel : à quoi sert chaque format, quelle durée viser et lequel choisir pour un festival, une soirée ou un lancement à Montpellier."
 date: 2026-12-04
 en_ligne: false
+fond: foule
+categorie: Événementiel
+tags:
+  - Aftermovie
+  - Teaser
+  - Reel
+temoin_nom: Nacho Rodriguez
+temoin_poste: ""
+temoin_photo: /media/blog/temoins/nacho-rodriguez.jpg
+temoignage: ""
 ---
 
 Vous organisez un festival, une soirée ou un lancement, et vous voulez une vidéo. Très vite, trois mots reviennent : aftermovie, teaser, reel. Ils ne servent pas à la même chose. Voici comment les distinguer, et comment choisir.

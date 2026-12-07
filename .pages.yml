@@ -33,6 +33,40 @@ content:
       - name: image
         label: Image de couverture (optionnelle)
         type: image
+      - name: fond
+        label: Image de fond en haut de l'article
+        type: select
+        default: foule
+        options:
+          values:
+            - value: foule
+              label: Foule
+            - value: cameraman
+              label: Cameraman
+            - value: montage
+              label: Poste de montage
+      - name: categorie
+        label: Sujet (affiché sous le titre, ex. Événementiel, Musique, Tournage)
+        type: string
+        default: Événementiel
+      - name: tags
+        label: Mots-clés (petites étiquettes sous le titre)
+        type: string
+        list: true
+      - name: temoin_nom
+        label: "Carte témoignage : nom (vide = pas de carte)"
+        type: string
+        default: Nacho Rodriguez
+      - name: temoin_poste
+        label: "Carte témoignage : poste ou entreprise"
+        type: string
+      - name: temoin_photo
+        label: "Carte témoignage : photo"
+        type: image
+        default: /media/blog/temoins/nacho-rodriguez.jpg
+      - name: temoignage
+        label: "Carte témoignage : citation (vide = carte cachée une fois en ligne)"
+        type: text
       - name: en_ligne
         label: En ligne (décoché = brouillon, visible seulement via son adresse, pour le prévisualiser)
         type: boolean

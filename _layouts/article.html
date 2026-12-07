@@ -3,26 +3,56 @@ layout: base
 ---
 {%- assign mois = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," -%}
 {%- assign m = page.date | date: "%-m" | minus: 1 -%}
-<main>
+{%- assign fond = page.fond | default: "foule" -%}
+{%- assign mots = content | strip_html | number_of_words -%}
+{%- assign minutes = mots | plus: 199 | divided_by: 200 | at_least: 1 -%}
+{%- assign citation = page.temoignage | strip -%}
+{%- if citation != "" or page.en_ligne != true -%}{%- assign carte = true -%}{%- else -%}{%- assign carte = false -%}{%- endif -%}
+{%- unless page.temoin_nom -%}{%- assign carte = false -%}{%- endunless -%}
+<div class="art-fond" style="background-image:url('/media/blog/fonds/{{ fond }}.jpg')" aria-hidden="true"></div>
+<div class="art">
 {%- unless page.en_ligne %}
-<p style="margin:0 0 24px;padding:10px 14px;background:#fff4c2;border-radius:10px;font-size:14px">Brouillon : cette page n'est pas listée sur le blog ni proposée à Google. Coche « En ligne » dans Pages CMS pour la publier.</p>
+<p class="art-alerte">Brouillon : cette page n'est pas listée sur le blog ni proposée à Google. Coche « En ligne » dans Pages CMS pour la publier.</p>
 {%- endunless %}
 {%- if content contains "À remplacer" %}
-<p style="margin:0 0 24px;padding:10px 14px;background:#ffd9d9;border-radius:10px;font-size:14px">Il reste des passages « [À remplacer…] » du modèle dans cet article : à compléter avant de cocher « En ligne ».</p>
+<p class="art-alerte art-alerte-rouge">Il reste des passages « [À remplacer…] » du modèle dans cet article : à compléter avant de cocher « En ligne ».</p>
 {%- endif %}
-<a class="back" href="/blog/">← Tous les articles</a>
-<article>
-<h1>{{ page.title }}</h1>
-<p class="meta">Par Julien Vuattoux · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d" }} {{ mois[m] }} {{ page.date | date: "%Y" }}</time></p>
+<a class="art-retour" href="/blog/">← Tous les articles</a>
+
+<header class="art-intro{% if carte %} avec-carte{% endif %}">
+  <div class="art-tete">
+    <h1>{{ page.title }}</h1>
+    {%- if page.tags.size > 0 %}
+    <ul class="art-tags">{% for t in page.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+    {%- endif %}
+    <h2 class="art-label">En bref</h2>
+    <p class="art-resume">{{ page.description }}</p>
+    <dl class="art-infos">
+      <div><dt>{{ page.categorie | default: "Événementiel" }}</dt><dd>Sujet</dd></div>
+      <div><dt>{{ minutes }} min</dt><dd>Lecture</dd></div>
+      <div><dt><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d" }} {{ mois[m] }} {{ page.date | date: "%Y" }}</time></dt><dd>Par Julien Vuattoux</dd></div>
+    </dl>
+  </div>
+  {%- if carte %}
+  <figure class="art-carte">
+    <span class="art-punaise" aria-hidden="true"></span>
+    {%- if page.temoin_photo %}<img src="{{ page.temoin_photo | relative_url }}" alt="" width="56" height="56">{% endif %}
+    <blockquote>{% if citation != "" %}{{ citation }}{% else %}<span class="art-vide">Témoignage à venir…</span>{% endif %}</blockquote>
+    <figcaption><strong>{{ page.temoin_nom }}</strong>{% if page.temoin_poste %}<span>{{ page.temoin_poste }}</span>{% endif %}</figcaption>
+  </figure>
+  {%- endif %}
+</header>
+
 {%- if page.image %}
-<img class="cover" src="{{ page.image | relative_url }}" alt="">
+<img class="art-couverture" src="{{ page.image | relative_url }}" alt="">
 {%- endif %}
-<div class="prose">
+
+<article class="prose art-texte">
 {{ content }}
-</div>
 </article>
-<aside class="cta">
-<p>Un projet vidéo en tête ?</p>
-<a href="mailto:julienvuat@gmail.com">Écrire un mail →</a>
-</aside>
-</main>
+</div>
+
+<section class="art-cta">
+  <p>Un projet vidéo en tête ?<br>On en parle.</p>
+  <a href="mailto:julienvuat@gmail.com">Écrire un mail</a>
+</section>
