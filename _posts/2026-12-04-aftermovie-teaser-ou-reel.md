@@ -8,7 +8,7 @@ fond: foule
 categorie: Événementiel
 ---
 
-Vous organisez une soirée, un festival ou un lancement, et vous voulez de la vidéo. Teaser, reel, aftermovie : on vous propose souvent les trois. Mais tout n'est pas utile, surtout à vos débuts. Voici mon avis.
+Vous organisez une soirée, un festival ou un lancement, et vous voulez de la vidéo. Teaser, reel, aftermovie : on vous propose souvent les trois. Mais faut-il vraiment tout faire ? Pas forcément, surtout à vos débuts. Voici mon avis de terrain.
 
 ## Le teaser ne sert à rien si…
 
@@ -17,7 +17,7 @@ Le teaser (ou trailer), c'est la vidéo qui sort avant l'événement. Il ne sert
 - n'êtes pas déjà connu localement ;
 - n'avez pas un gros budget à injecter en ads.
 
-Par contre, les reels et l'aftermovie sont nécessaires si vous n'avez pas coché ces deux cas.
+Les reels et l'aftermovie, eux, servent dans tous les cas. Et encore plus si vous démarrez.
 
 ## Le reel : montrer votre vibe
 
@@ -25,9 +25,15 @@ Le reel sert à bien comprendre la vibe que vous avez chez vous.
 
 Pas besoin de beaucoup de budget : des bouts de vidéos empilés les uns après les autres, un peu de musique sur le thème, et c'est good.
 
+- **Durée :** 7 à 30 secondes, en vertical.
+- **Quand :** avant, pendant et après l'événement. Plusieurs reels courts marchent mieux qu'un seul long.
+
 ## L'aftermovie : faire regretter de ne pas être venu
 
 L'aftermovie joue sur le fait que la personne qui n'est pas venue, ou qui a hésité, a raté la soirée du siècle. Et ça la pousse à pencher la balance pour venir la prochaine fois.
+
+- **Durée :** 1 à 3 minutes.
+- **Quand :** dans les 1 à 2 semaines après l'événement, tant que tout le monde en parle encore.
 
 Là, il faut mettre assez de budget. Et ces mêmes rushs peuvent servir à de futurs reels si votre vidéaste est bon : il reprend les rushs, fait un montage différent, ça donne une vidéo différente, et donc un reel différent.
 
@@ -42,7 +48,7 @@ Là, il faut mettre assez de budget. Et ces mêmes rushs peuvent servir à de fu
   <figcaption>Les visuels des trailers d’artistes du Baccha Festival 2024.</figcaption>
 </figure>
 
-**Le Tsara'Jab à Montpellier.** C'est un événement encore assez jeune. Aucun intérêt de faire des trailers. C'est du temps investi, de l'énergie et de l'argent, alors que personne ne vous connaît à vos débuts. Au contraire, il faut investir dans des choses simples : des reels pour montrer l'ambiance, et un vrai aftermovie pour faire regretter ceux qui ne sont pas venus.
+**Le Tsara'Jab à Montpellier.** C'est un événement encore assez jeune, qui se fait sa place. Pour une soirée à ce stade, un trailer, c'est du temps, de l'énergie et de l'argent pour une attente qui n'existe pas encore. Le plus efficace, c'est d'investir dans des choses simples : des reels pour montrer l'ambiance, et un vrai aftermovie pour faire regretter ceux qui ne sont pas venus. C'est comme ça qu'on construit la notoriété qui rendra un trailer utile plus tard.
 
 <figure class="art-capture">
   <img src="/media/blog/tsarajab-instagram.png" alt="Profil Instagram du Tsara’Jab à Montpellier : 113 publications, 553 abonnés" loading="lazy" width="1082" height="298">
@@ -55,10 +61,10 @@ Là, il faut mettre assez de budget. Et ces mêmes rushs peuvent servir à de fu
 |---|---|
 | Vous démarrez, petit budget | Reels + aftermovie |
 | Vous êtes déjà connu localement | Teaser + reels + aftermovie |
-| Vous avez un gros budget ads | Teaser sponsorisé + reels |
+| Vous avez un gros budget ads | Teaser sponsorisé + reels + aftermovie |
 
 ## En résumé
 
 Le teaser, c'est pour ceux qu'on attend déjà. Le reel montre votre vibe. L'aftermovie fait regretter de ne pas être venu, et c'est lui qui remplit la prochaine édition.
 
-Vous préparez un événement à Montpellier ou dans l'Hérault et vous hésitez ? Écrivez-moi, on en parle.
+Vous préparez un événement à Montpellier ou dans l'Hérault et vous hésitez ? Écrivez-moi, on en parle. ✌🏽
