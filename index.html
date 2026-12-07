@@ -195,6 +195,7 @@ body.nav-on .topnav{opacity:1;visibility:visible;transform:translate(-50%,0);tra
 .tn-links a.on .v{opacity:0}
 .tn-links a:focus-visible,.tn-logo:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(hover:hover){.tn-links a:not(.on):hover{background:rgba(0,0,0,.1)}}
+@media(max-width:430px){.tn-links svg{display:none}.tn-links a{padding:0 10px}.tn-logo{padding:0 6px 0 7px}}
 @media(prefers-reduced-transparency:reduce){.topnav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
 
 
@@ -320,6 +321,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       <a href="#accueil">Accueil</a>
       <a href="#videos">Vidéos</a>
       <a href="#a-propos">À propos</a>
+      <a href="/blog/">Blog</a>
       <a href="#cta">Contact</a>
     </nav>
     <div class="fg">
@@ -347,6 +349,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
   <div class="tn-links">
     <a href="#videos" data-s="videos">Vidéos<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.2 10h7.6"/><path class="v" d="M10 6.2v7.6"/></svg></a>
     <a href="#a-propos" data-s="a-propos">À propos<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.2 10h7.6"/><path class="v" d="M10 6.2v7.6"/></svg></a>
+    <a href="/blog/">Blog<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M7.5 12.5l5-5M8.5 7.5h4v4"/></svg></a>
     <a href="#cta" data-s="cta">Contact<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.2 10h7.6"/><path class="v" d="M10 6.2v7.6"/></svg></a>
   </div>
 </nav>
@@ -987,7 +990,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
   // menu : visible seulement à partir des vidéos, la pastille de la section à l'écran passe en noir.
   // Au clic sur une pastille, elle passe en noir tout de suite et le menu reste figé pendant le défilement
   // (sinon il se ré-animait en traversant les sections).
-  const navLinks = [...document.querySelectorAll(".tn-links a")], secs = navLinks.map(a => document.getElementById(a.dataset.s));
+  const navLinks = [...document.querySelectorAll(".tn-links a[data-s]")], secs = navLinks.map(a => document.getElementById(a.dataset.s));
   let lock = -1, lockT = 0;
   const setOn = cur => navLinks.forEach((a, i) => { a.classList.toggle("on", i === cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
   const onHero = () => {
