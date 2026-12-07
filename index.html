@@ -178,8 +178,8 @@ main{padding-top:clamp(40px,8vh,90px)}
 .fg-brand p{margin:0;color:var(--body)}
 .fg-soon span{color:var(--mute)}
 .fg-word{margin:6px 0 0;padding-bottom:.06em;font-size:min(9.4vw,150px);line-height:.95;letter-spacing:-.05em;white-space:nowrap;text-align:center;overflow:hidden;color:transparent;background:linear-gradient(180deg,rgba(244,244,244,.85) 0%,rgba(244,244,244,.3) 50%,rgba(244,244,244,0) 88%);-webkit-background-clip:text;background-clip:text}
-/* footer en noir, dans la continuité du panneau de contact */
-.foot-dark{position:relative;display:flow-root;background:#111;color:#f4f4f4;box-shadow:0 0 0 100vmax #111;clip-path:inset(0 -100vmax)}
+/* footer en noir, dans la continuité du panneau de contact (déborde de 4 px vers le haut pour cacher le raccord) */
+.foot-dark{position:relative;display:flow-root;background:#111;color:#f4f4f4;box-shadow:0 0 0 100vmax #111;clip-path:inset(-4px -100vmax 0)}
 .foot-dark .fg h3,.foot-dark .fg-soon span,.foot-dark .foot-row{color:rgba(255,255,255,.5)}
 .foot-dark .foot-row a:hover{color:#fff}
 .foot-dark a:focus-visible{outline-color:#fff}
