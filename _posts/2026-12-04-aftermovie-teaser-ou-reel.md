@@ -1,13 +1,15 @@
 ---
-layout: article
 title: "Aftermovie, teaser ou reel : quelle vidéo pour votre événement ?"
-description: "Teaser, reel ou aftermovie : lequel sert vraiment votre événement ? Mon avis de vidéaste à Montpellier, avec les exemples du Baccha Festival et d’une soirée qui démarre."
+description: >-
+  Teaser, reel ou aftermovie : lequel sert vraiment votre événement ? Mon avis
+  de vidéaste à Montpellier, avec les exemples du Baccha Festival et d’une
+  soirée qui démarre.
 date: 2026-12-04
-en_ligne: false
 fond: foule
 categorie: Événementiel
+en_ligne: true
+layout: article
 ---
-
 Vous organisez une soirée, un festival ou un lancement, et vous voulez de la vidéo. Teaser, reel, aftermovie : on vous propose souvent les trois. Mais faut-il vraiment tout faire ? Pas forcément, surtout à vos débuts. Voici mon avis de terrain.
 
 ## Le trailer pro : pas tout de suite si…
