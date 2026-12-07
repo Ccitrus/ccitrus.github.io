@@ -136,7 +136,8 @@ main{padding-top:clamp(40px,8vh,90px)}
 /* mobile : cartes côte à côte, on glisse au doigt ; la suivante dépasse pour montrer qu'il y en a d'autres */
 .temo-grid{flex-wrap:nowrap;justify-content:flex-start;gap:16px;margin:22px -16px 0;padding:12px 16px 26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .temo-grid::-webkit-scrollbar{display:none}
-.temo li{flex:0 0 80%;width:auto;scroll-snap-align:center}
+.temo li{flex:0 0 78%;width:auto;scroll-snap-align:start}
+.temo li.reveal{opacity:1;transform:none;filter:none}   /* sinon les cartes hors écran (à droite) restaient invisibles */
 .temo li:nth-child(n) figure{transform:none}}
 
 /* appel à l'action + footer */
@@ -176,7 +177,12 @@ main{padding-top:clamp(40px,8vh,90px)}
 .fg-name{margin:0 0 8px;font-size:28px;line-height:1.1;letter-spacing:-.025em}
 .fg-brand p{margin:0;color:var(--body)}
 .fg-soon span{color:var(--mute)}
-.fg-word{margin:6px 0 0;font-size:min(9.4vw,150px);line-height:.9;letter-spacing:-.05em;white-space:nowrap;text-align:center;overflow:hidden}
+.fg-word{margin:6px 0 0;padding-bottom:.06em;font-size:min(9.4vw,150px);line-height:.95;letter-spacing:-.05em;white-space:nowrap;text-align:center;overflow:hidden;color:transparent;background:linear-gradient(180deg,rgba(244,244,244,.85) 0%,rgba(244,244,244,.3) 50%,rgba(244,244,244,0) 88%);-webkit-background-clip:text;background-clip:text}
+/* footer en noir, dans la continuité du panneau de contact */
+.foot-dark{position:relative;display:flow-root;background:#111;color:#f4f4f4;box-shadow:0 0 0 100vmax #111;clip-path:inset(0 -100vmax)}
+.foot-dark .fg h3,.foot-dark .fg-soon span,.foot-dark .foot-row{color:rgba(255,255,255,.5)}
+.foot-dark .foot-row a:hover{color:#fff}
+.foot-dark a:focus-visible{outline-color:#fff}
 .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:22px;padding:18px 0 calc(env(safe-area-inset-bottom,0px) + 26px);font-size:13px;color:var(--mute)}
 .foot-row a:hover{color:var(--ink)}
 .reveal{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
@@ -190,7 +196,7 @@ main{padding-top:clamp(40px,8vh,90px)}
 body.nav-on .topnav{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
 .tn-logo{display:flex;align-items:center;padding:0 5px 0 4px}
 .tn-logo img{display:block;width:26px;height:26px}
-.fg-ico{display:block;width:44px;height:44px;margin:0 0 12px}
+.fg-ico{display:block;width:64px;height:64px;margin:0}
 .tn-links{display:flex;gap:3px}
 .tn-links a{display:flex;align-items:center;gap:6px;height:30px;padding:0 7px 0 11px;border-radius:10px;background:rgba(0,0,0,.055);font-size:14px;white-space:nowrap;transition:background .25s,color .25s}
 .tn-links a.on{background:var(--ink);color:var(--bg)}
@@ -241,7 +247,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
 @media(max-width:760px){
   /* sur téléphone, tout est centré */
   .sec-head,.sec-head p,.cap,.about,.foot-grid{text-align:center}
-  .fg-ico{margin:0 auto 12px}
+  .fg-ico{margin:0 auto}
   .sec-head p{margin-left:auto;margin-right:auto;max-width:34ch}
   .about{justify-items:center}
   .about img{max-width:200px}
@@ -315,10 +321,10 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       <span class="p-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
   </div>
+  <div class="foot-dark">
   <div class="foot-grid">
     <div class="fg fg-brand">
-      <img class="fg-ico" src="/favicon.svg?v=3" alt="" width="44" height="44">
-      <p>Réalisateur vidéo à Montpellier.<br>Aftermovies, teasers et reels.</p>
+      <img class="fg-ico" src="/media/pelote-anim.svg" alt="" width="64" height="64">
     </div>
     <nav class="fg" aria-label="Plan du site">
       <h3>Menu</h3>
@@ -342,6 +348,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
   <div class="foot-row">
     <span>© 2026 · Montpellier · <a href="mentions-legales.html">Mentions légales</a></span>
     <a href="#accueil">Haut de page ↑</a>
+  </div>
   </div>
 </footer>
 
