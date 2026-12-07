@@ -35,6 +35,13 @@ Là, il faut mettre assez de budget. Et ces mêmes rushs peuvent servir à de fu
 
 **Le Baccha Festival.** J'y ai travaillé à l'époque en tant que monteur et DA. On nous avait commandé plusieurs trailers des artistes qui allaient performer. Là, ça avait du sens : les artistes étaient déjà connus, et tout le monde en Martinique, et même aux Antilles, connaît le Baccha. Et chaque trailer d'artiste servait au final de reel, car il y en avait beaucoup. Un cercle vertueux.
 
+<figure class="art-galerie">
+  <img src="/media/blog/baccha/offset.jpg" alt="Visuel du Baccha Festival 2024 annonçant Offset" loading="lazy" width="640" height="800">
+  <img src="/media/blog/baccha/spice.jpg" alt="Visuel du Baccha Festival 2024 annonçant Spice" loading="lazy" width="640" height="800">
+  <img src="/media/blog/baccha/werenoi.jpg" alt="Visuel du Baccha Festival 2024 annonçant Werenoi" loading="lazy" width="640" height="800">
+  <figcaption>Les visuels des trailers d’artistes du Baccha Festival 2024.</figcaption>
+</figure>
+
 **Le Tsara'Jab à Montpellier.** C'est un événement encore assez jeune. Aucun intérêt de faire des trailers. C'est du temps investi, de l'énergie et de l'argent, alors que personne ne vous connaît à vos débuts. Au contraire, il faut investir dans des choses simples : des reels pour montrer l'ambiance, et un vrai aftermovie pour faire regretter ceux qui ne sont pas venus.
 
 ## Ce que je conseille
