@@ -119,7 +119,7 @@ main{padding-top:clamp(40px,8vh,90px)}
 /* témoignages (vrais retours, repris de l'ancien site) */
 .temo{max-width:1080px;margin:clamp(90px,14vh,160px) auto 0}
 .temo .sec-head{justify-content:center;text-align:center}
-.temo-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(22px,3vw,40px);margin:34px 0 0;padding:0;list-style:none}
+.temo-grid{display:flex;flex-wrap:wrap;justify-content:center;max-width:760px;margin-left:auto!important;margin-right:auto!important;gap:clamp(22px,3vw,40px);margin:34px 0 0;padding:0;list-style:none}
 /* cartes façon post-it : blanches, légèrement de travers, citation manuscrite, photo en vignette */
 .temo li{width:min(100%,330px)}
 .temo li:nth-child(1) figure{transform:rotate(-1.6deg)}.temo li:nth-child(2) figure{transform:rotate(1.2deg) translateY(6px)}
@@ -128,8 +128,9 @@ main{padding-top:clamp(40px,8vh,90px)}
 .temo li:nth-child(2) .av{transform:rotate(3deg)}
 .temo li:nth-child(3) figure{transform:rotate(-.8deg) translateY(-4px)}.temo li:nth-child(3) .av{transform:rotate(-2deg)}
 .temo blockquote{margin:16px 0 0;font:400 16px/1.6 "Gloria Hallelujah","Segoe Print","Bradley Hand",cursive;color:#2a2a2a}
-.temo figcaption{font:400 12.5px/1.45 "Gloria Hallelujah","Segoe Print","Bradley Hand",cursive;color:var(--mute)}
-.temo figcaption b{display:block;font:400 15px/1.4 "Gloria Hallelujah","Segoe Print","Bradley Hand",cursive;color:var(--mute)}
+.temo figcaption{font:400 13px/1.45 "Host Grotesk",system-ui,sans-serif;color:var(--mute)}
+.temo figcaption b{display:block;margin-bottom:2px;font:500 15px/1.4 "Host Grotesk",system-ui,sans-serif;color:var(--ink)}
+.temo li:nth-child(4) figure{transform:rotate(1.4deg) translateY(4px)}.temo li:nth-child(4) .av{transform:rotate(4deg)}
 @media(max-width:760px){.temo-grid{gap:26px}.temo figure{min-height:0}}
 
 /* appel à l'action + footer */
@@ -287,7 +288,8 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     <ul class="temo-grid">
       <li class="reveal"><figure><div><img class="av" src="media/temo/maxime-okoye.jpg" alt="" width="56" height="56" loading="lazy"><blockquote>Je travaille régulièrement avec Julien pour la création de snack content pour mes clients. Rapide et créatif.</blockquote></div><figcaption><b>Maxime Okoye</b>Fondateur, Web Hurleur</figcaption></figure></li>
       <li class="reveal d2"><figure><div><img class="av" src="media/temo/cyrille-beaudry.jpg" alt="" width="56" height="56" loading="lazy"><blockquote>J'ai pu travailler avec Julien pendant 2 ans. Réactif et créatif, il a une bonne logique dans la création artistique et m'a aidé à gagner en efficacité.</blockquote></div><figcaption><b>Cyrille Beaudry</b>Fondateur, Moved By Design</figcaption></figure></li>
-      <li class="reveal d3"><figure><div><img class="av" src="media/temo/nacho-rodriguez.jpg" alt="" width="56" height="56" loading="lazy"><blockquote></blockquote></div><figcaption><b>Nacho Rodriguez</b></figcaption></figure></li>
+      <li class="reveal d3"><figure><div><img class="av" src="media/temo/nacho-rodriguez.jpg" alt="" width="56" height="56" loading="lazy"><blockquote>Très pro, très efficace, parfaite maîtrise du monde de l’audiovisuel. Belle vision créative et très cool humainement. Un plaisir d’avoir taffé avec toi.</blockquote></div><figcaption><b>Nacho Rodriguez</b>Graphiste, spécialiste de l’univers sportif</figcaption></figure></li>
+      <li class="reveal d2"><figure><div><img class="av" src="media/temo/julien-zeh.jpg" alt="" width="56" height="56" loading="lazy"><blockquote>Julien a réalisé plusieurs vidéos pour Zeh Solution. Efficace, à l’écoute et toujours une bonne idée en plus. Je recommande.</blockquote></div><figcaption><b>Julien Zeh</b>Fondateur, Zeh Solution</figcaption></figure></li>
     </ul>
   </section>
 </main>
