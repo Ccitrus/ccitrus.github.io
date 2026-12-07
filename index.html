@@ -117,11 +117,12 @@ main{padding-top:clamp(40px,8vh,90px)}
 .about h3:first-of-type{margin-top:26px}
 
 /* témoignages (vrais retours, repris de l'ancien site) */
-.temo{max-width:1080px;margin:clamp(90px,14vh,160px) auto 0}
+.temo{max-width:1240px;margin:clamp(90px,14vh,160px) auto 0}
 .temo .sec-head{justify-content:center;text-align:center}
-.temo-grid{display:flex;flex-wrap:wrap;justify-content:center;max-width:760px;margin-left:auto!important;margin-right:auto!important;gap:clamp(22px,3vw,40px);margin:34px 0 0;padding:0;list-style:none}
+.temo-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(22px,3vw,40px);margin:34px 0 0;padding:0;list-style:none}
 /* cartes façon post-it : blanches, légèrement de travers, citation manuscrite, photo en vignette */
 .temo li{width:min(100%,330px)}
+@media(min-width:1000px){.temo-grid{flex-wrap:nowrap}.temo li{flex:1 1 0;min-width:0;width:auto}}
 .temo li:nth-child(1) figure{transform:rotate(-1.6deg)}.temo li:nth-child(2) figure{transform:rotate(1.2deg) translateY(6px)}
 .temo figure{margin:0;height:100%;min-height:300px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:22px 24px 20px;background:#fff;border:1px solid #ececec;border-radius:16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.28),0 2px 6px -3px rgba(0,0,0,.08)}
 .temo .av{width:56px;height:56px;border-radius:12px;object-fit:cover;display:block;border:3px solid #fff;box-shadow:0 4px 12px -4px rgba(0,0,0,.35);transform:rotate(-4deg);background:#1d2f6f;color:#fff;font:500 18px/50px "Host Grotesk",system-ui,sans-serif;text-align:center}
