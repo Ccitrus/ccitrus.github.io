@@ -886,7 +886,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     // distance de geste avant le déclenchement : avec la vague, il faut pousser jusqu'à ce que la peinture atteigne la moitié de l'écran
     const GT = () => VAGUE ? Math.max(140, innerHeight * .2) : 200, GW = VAGUE ? 260 : 300;
     const wp = VAGUE ? mkWave(cv, stV) : mkWipe(cv, st), cl = v => v < 0 ? 0 : v > 1 ? 1 : v;
-    let busy = false, quietT = 0, blockWheel = false;
+    let busy = false, wheelFreeAt = 0;
     const anim = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = now => { let p = cl((now - t0) / ms); if (cfg.fps12) { const s12 = 1000 / 12 / ms; p = p >= 1 ? 1 : Math.floor(p / s12) * s12; } fn(p); p < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
     // aperçu : pendant le geste, le début des deux gribouillis apparaît (peek de 0 à 1), puis l'animation complète enchaîne
     let peek = 0, peekRaf = 0, built = false;
@@ -902,7 +902,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     const dropPeek = () => { if (busy || peek <= 0) return; cancelAnimationFrame(peekRaf); const v0 = peek, t0 = performance.now();
       const f = now => { if (busy) return; const k = cl((now - t0) / 220); showPeek(v0 * (1 - k)); if (k < 1) peekRaf = requestAnimationFrame(f); else { built = false; wp.free && wp.free(); } }; peekRaf = requestAnimationFrame(f); };
     const go = async () => {
-      if (busy) return; busy = true; blockWheel = true; cancelAnimationFrame(peekRaf);
+      if (busy) return; busy = true; cancelAnimationFrame(peekRaf);
       if (!built) build(); built = false; cv.style.display = "block";
       // le geste a déjà fait apparaître le début : l'animation repart de là, sans à-coup
       const c0 = peek; peek = 0; const l0 = c0 * innerHeight * .09; if (!hapted) hapt(); hapted = false;
@@ -910,7 +910,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       root.style.scrollBehavior = "auto"; scrollTo(0, matchMedia("(max-width:760px)").matches ? Math.max(after.offsetTop, document.getElementById("grid").getBoundingClientRect().top + scrollY - 14) : after.offsetTop); root.style.scrollBehavior = ""; lift(0);   // téléphone : arrivée directement sur les premières vidéos
       await new Promise(r => setTimeout(r, cfg.dHold));
       await anim(cfg.dOut, p => wp.paint(1, p));
-      wp.clear(); wp.free && wp.free(); cv.style.display = ""; busy = false; armed = false; lock();
+      wp.clear(); wp.free && wp.free(); cv.style.display = ""; busy = false; wheelFreeAt = performance.now() + 300; armed = false; lock();
     };
     // après l'arrivée sur les vidéos, le geste ne relance plus l'animation tant qu'on n'est pas remonté en haut de l'accueil
     // (sinon un petit décalage de la barre d'adresse de l'iPhone suffisait à la relancer)
@@ -922,10 +922,12 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     // molette / trackpad : on cumule le défilement ; le début apparaît, et à 300 px l'animation part. Si on s'arrête avant, ça se retire.
     let acc = 0, accT = 0;
     addEventListener("wheel", e => {
-      if (blockWheel) { e.preventDefault(); clearTimeout(quietT); quietT = setTimeout(() => { if (!busy) blockWheel = false; else quietT = setTimeout(() => blockWheel = busy, 200); }, 160); return; }
+      // pendant l'animation, la molette est ignorée ; juste après, une courte pause (300 ms) avale l'élan du trackpad,
+      // puis le défilement repart même si on n'a pas lâché (avant, chaque cran prolongeait le blocage)
+      if (busy || performance.now() < wheelFreeAt) { e.preventDefault(); return; }
       if (!onHeroZone() || e.ctrlKey) return;
       if (e.deltaY > 0) { e.preventDefault(); acc += e.deltaY * (e.deltaMode === 1 ? 32 : 1); clearTimeout(accT);
-        if (acc > GW) { acc = 0; go(); clearTimeout(quietT); quietT = setTimeout(function q() { if (busy) quietT = setTimeout(q, 160); else blockWheel = false; }, 160); }
+        if (acc > GW) { acc = 0; go(); }
         else { showPeek(acc / GW); accT = setTimeout(() => { acc = 0; dropPeek(); }, 260); } }
     }, {passive: false});
     // téléphone : en glissant vers le haut, le début apparaît sous le doigt ; au-delà de 200 px l'animation complète part,
