@@ -33,6 +33,26 @@ content:
       - name: image
         label: Image de couverture (optionnelle)
         type: image
+      - name: fond
+        label: Image de fond en haut de l'article
+        type: select
+        default: foule
+        options:
+          values:
+            - value: foule
+              label: Foule
+            - value: cameraman
+              label: Cameraman
+            - value: montage
+              label: Poste de montage
+      - name: categorie
+        label: Sujet (affiché sous le titre, ex. Événementiel, Musique, Tournage)
+        type: string
+        default: Événementiel
+      - name: tags
+        label: Mots-clés (petites étiquettes sous le titre)
+        type: string
+        list: true
       - name: en_ligne
         label: En ligne (décoché = brouillon, visible seulement via son adresse, pour le prévisualiser)
         type: boolean
