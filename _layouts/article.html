@@ -6,9 +6,6 @@ layout: base
 {%- assign fond = page.fond | default: "foule" -%}
 {%- assign mots = content | strip_html | number_of_words -%}
 {%- assign minutes = mots | plus: 199 | divided_by: 200 | at_least: 1 -%}
-{%- assign citation = page.temoignage | strip -%}
-{%- if citation != "" or page.en_ligne != true -%}{%- assign carte = true -%}{%- else -%}{%- assign carte = false -%}{%- endif -%}
-{%- unless page.temoin_nom -%}{%- assign carte = false -%}{%- endunless -%}
 <div class="art-fond" style="background-image:url('/media/blog/fonds/{{ fond }}.jpg')" aria-hidden="true"></div>
 <div class="art">
 {%- unless page.en_ligne %}
@@ -19,7 +16,7 @@ layout: base
 {%- endif %}
 <a class="art-retour" href="/blog/">← Tous les articles</a>
 
-<header class="art-intro{% if carte %} avec-carte{% endif %}">
+<header class="art-intro avec-carte">
   <div class="art-tete">
     <h1>{{ page.title }}</h1>
     {%- if page.tags.size > 0 %}
@@ -33,14 +30,12 @@ layout: base
       <div><dt><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d" }} {{ mois[m] }} {{ page.date | date: "%Y" }}</time></dt><dd>Par Julien Vuattoux</dd></div>
     </dl>
   </div>
-  {%- if carte %}
   <figure class="art-carte">
     <span class="art-punaise" aria-hidden="true"></span>
-    {%- if page.temoin_photo %}<img src="{{ page.temoin_photo | relative_url }}" alt="" width="56" height="56">{% endif %}
-    <blockquote>{% if citation != "" %}{{ citation }}{% else %}<span class="art-vide">Témoignage à venir…</span>{% endif %}</blockquote>
-    <figcaption><strong>{{ page.temoin_nom }}</strong>{% if page.temoin_poste %}<span>{{ page.temoin_poste }}</span>{% endif %}</figcaption>
+    <img src="/media/blog/julien-carre.jpg" alt="Julien Vuattoux" width="56" height="56">
+    <blockquote>Je filme festivals, soirées et artistes à Montpellier. Ici, je partage ce que j’apprends sur le terrain.</blockquote>
+    <figcaption><strong>Julien Vuattoux</strong><span>Réalisateur vidéo à Montpellier</span></figcaption>
   </figure>
-  {%- endif %}
 </header>
 
 {%- if page.image %}

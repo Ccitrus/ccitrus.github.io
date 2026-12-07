@@ -10,10 +10,6 @@ tags:
   - Aftermovie
   - Teaser
   - Reel
-temoin_nom: Nacho Rodriguez
-temoin_poste: ""
-temoin_photo: /media/blog/temoins/nacho-rodriguez.jpg
-temoignage: ""
 ---
 
 Vous organisez un festival, une soirée ou un lancement, et vous voulez une vidéo. Très vite, trois mots reviennent : aftermovie, teaser, reel. Ils ne servent pas à la même chose. Voici comment les distinguer, et comment choisir.
