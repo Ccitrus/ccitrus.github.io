@@ -1,7 +1,7 @@
 ---
 layout: article
 title: "Aftermovie, teaser ou reel : quelle vidéo pour votre événement ?"
-description: "Teaser, reel ou aftermovie : lequel sert vraiment votre événement ? Mon avis de vidéaste à Montpellier, avec les exemples du Baccha Festival et d’un événement qui démarre."
+description: "Teaser, reel ou aftermovie : lequel sert vraiment votre événement ? Mon avis de vidéaste à Montpellier, avec les exemples du Baccha Festival et d’une soirée qui démarre."
 date: 2026-12-04
 en_ligne: false
 fond: foule
@@ -10,9 +10,11 @@ categorie: Événementiel
 
 Vous organisez une soirée, un festival ou un lancement, et vous voulez de la vidéo. Teaser, reel, aftermovie : on vous propose souvent les trois. Mais faut-il vraiment tout faire ? Pas forcément, surtout à vos débuts. Voici mon avis de terrain.
 
-## Le teaser ne sert à rien si…
+## Le trailer pro : pas tout de suite si…
 
-Le teaser (ou trailer), c'est la vidéo qui sort avant l'événement. Il ne sert à rien si vous :
+Le teaser (ou trailer), c'est la vidéo qui sort avant l'événement. Ici, je parle d'un trailer réalisé par un pro : tournage, montage soigné, motion design. Pas du petit teaser fait maison avec les images de votre dernière soirée, qui peut très bien faire le job pour annoncer une date.
+
+Ce trailer pro sera difficilement rentable si vous :
 
 - n'êtes pas déjà connu localement ;
 - n'avez pas un gros budget à injecter en ads.
@@ -48,23 +50,23 @@ Là, il faut mettre assez de budget. Et ces mêmes rushs peuvent servir à de fu
   <figcaption>Les visuels des trailers d’artistes du Baccha Festival 2024.</figcaption>
 </figure>
 
-**Le Tsara'Jab à Montpellier.** C'est un événement encore assez jeune, qui se fait sa place. Pour une soirée à ce stade, un trailer, c'est du temps, de l'énergie et de l'argent pour une attente qui n'existe pas encore. Le plus efficace, c'est d'investir dans des choses simples : des reels pour montrer l'ambiance, et un vrai aftermovie pour faire regretter ceux qui ne sont pas venus. C'est comme ça qu'on construit la notoriété qui rendra un trailer utile plus tard.
+**La Tsara'Jab à Montpellier.** C'est une soirée encore assez jeune, qui se fait sa place. À ce stade, un trailer pro, c'est du temps, de l'énergie et de l'argent pour une attente qui n'existe pas encore. Le plus efficace, c'est d'investir dans des choses simples : des reels pour montrer l'ambiance, et un vrai aftermovie pour faire regretter ceux qui ne sont pas venus. C'est comme ça qu'on construit la notoriété qui rendra un trailer pro rentable plus tard.
 
 <figure class="art-capture">
-  <img src="/media/blog/tsarajab-instagram.png" alt="Profil Instagram du Tsara’Jab à Montpellier : 113 publications, 553 abonnés" loading="lazy" width="1082" height="298">
-  <figcaption>Le compte Instagram du Tsara’Jab : un événement qui démarre, avec quelques centaines d’abonnés.</figcaption>
+  <img src="/media/blog/tsarajab-instagram.png" alt="Profil Instagram de la Tsara’Jab à Montpellier : 113 publications, 553 abonnés" loading="lazy" width="1082" height="298">
+  <figcaption>Le compte Instagram de la Tsara’Jab : une soirée qui démarre, avec quelques centaines d’abonnés.</figcaption>
 </figure>
 
 ## Ce que je conseille
 
 | Votre situation | Les vidéos à faire |
 |---|---|
-| Vous démarrez, petit budget | Reels + aftermovie |
-| Vous êtes déjà connu localement | Teaser + reels + aftermovie |
-| Vous avez un gros budget ads | Teaser sponsorisé + reels + aftermovie |
+| Vous démarrez, petit budget | Reels + aftermovie (+ teaser maison si besoin) |
+| Vous êtes déjà connu localement | Trailer pro + reels + aftermovie |
+| Vous avez un gros budget ads | Trailer pro sponsorisé + reels + aftermovie |
 
 ## En résumé
 
-Le teaser, c'est pour ceux qu'on attend déjà. Le reel montre votre vibe. L'aftermovie fait regretter de ne pas être venu, et c'est lui qui remplit la prochaine édition.
+Le trailer pro, c'est pour ceux qu'on attend déjà. Le reel montre votre vibe. L'aftermovie fait regretter de ne pas être venu, et c'est lui qui remplit la prochaine édition.
 
 Vous préparez un événement à Montpellier ou dans l'Hérault et vous hésitez ? Écrivez-moi, on en parle. ✌🏽
