@@ -169,7 +169,7 @@ main{padding-top:clamp(40px,8vh,90px)}
 .foot-grid{margin-top:40px}
 .foot-cta{margin:0;font-size:clamp(38px,5.8vw,84px);line-height:1.02;letter-spacing:-.035em}
 .foot-cta .cta-sub{display:block;margin-top:clamp(30px,3.4vw,46px);font:400 16px/1.5 "Host Grotesk",system-ui,sans-serif;letter-spacing:0;color:var(--body)}
-.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;padding:44px 0 36px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;padding:44px 0 36px}
 .fg h3{margin:0 0 12px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .fg a,.fg span{display:block;padding:3px 0;overflow-wrap:anywhere}
 .fg a:hover{opacity:.6}
@@ -177,7 +177,7 @@ main{padding-top:clamp(40px,8vh,90px)}
 .fg-brand p{margin:0;color:var(--body)}
 .fg-soon span{color:var(--mute)}
 .fg-word{margin:6px 0 0;font-size:min(9.4vw,150px);line-height:.9;letter-spacing:-.05em;white-space:nowrap;text-align:center;overflow:hidden}
-.foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:22px;padding:18px 0 calc(env(safe-area-inset-bottom,0px) + 26px);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:22px;padding:18px 0 calc(env(safe-area-inset-bottom,0px) + 26px);font-size:13px;color:var(--mute)}
 .foot-row a:hover{color:var(--ink)}
 .reveal{opacity:0;transform:translateY(28px);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
 .reveal.in{opacity:1;transform:none;filter:none}
@@ -185,7 +185,8 @@ main{padding-top:clamp(40px,8vh,90px)}
 .reveal.d3{transition-delay:.3s}
 
 /* menu en pastilles fin (d'après l'inspiration de Julien) : caché sur l'intro, il descend dès qu'on arrive aux vidéos */
-.topnav{position:fixed;z-index:12;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;display:flex;align-items:center;gap:3px;padding:4px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.28));-webkit-backdrop-filter:blur(16px) saturate(1.9);backdrop-filter:blur(16px) saturate(1.9);border:.5px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(0,0,0,.06),0 10px 28px -12px rgba(0,0,0,.3);opacity:0;visibility:hidden;transform:translate(-50%,-12px);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}
+.topnav{position:fixed;z-index:12;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;display:flex;align-items:center;gap:8px;opacity:0;visibility:hidden;transform:translate(-50%,-12px);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1),visibility 0s .5s}
+.tn-pill{display:flex;align-items:center;gap:3px;padding:4px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.28));-webkit-backdrop-filter:blur(16px) saturate(1.9);backdrop-filter:blur(16px) saturate(1.9);border:.5px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 .5px rgba(0,0,0,.06),0 10px 28px -12px rgba(0,0,0,.3);}
 body.nav-on .topnav{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
 .tn-logo{display:flex;align-items:center;padding:0 5px 0 4px}
 .tn-logo img{display:block;width:26px;height:26px}
@@ -198,7 +199,7 @@ body.nav-on .topnav{opacity:1;visibility:visible;transform:translate(-50%,0);tra
 .tn-links a:focus-visible,.tn-logo:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(hover:hover){.tn-links a:not(.on):hover{background:rgba(0,0,0,.1)}}
 @media(max-width:430px){.tn-links svg{display:none}.tn-links a{padding:0 10px}.tn-logo{padding:0 3px 0 2px}}
-@media(prefers-reduced-transparency:reduce){.topnav{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-transparency:reduce){.tn-pill{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
 
 
 /* fondus verre en haut et en bas de l'écran (vignette), masqués sur l'intro et sur l'appel final */
@@ -317,7 +318,6 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
   <div class="foot-grid">
     <div class="fg fg-brand">
       <img class="fg-ico" src="/favicon.svg?v=3" alt="" width="44" height="44">
-      <p class="fg-name serif">Julien Vuattoux</p>
       <p>Réalisateur vidéo à Montpellier.<br>Aftermovies, teasers et reels.</p>
     </div>
     <nav class="fg" aria-label="Plan du site">
@@ -340,7 +340,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
   </div>
   <p class="fg-word serif" aria-hidden="true">Julien Vuattoux</p>
   <div class="foot-row">
-    <span>© 2026 Julien Vuattoux · Montpellier · <a href="mentions-legales.html">Mentions légales</a></span>
+    <span>© 2026 · Montpellier · <a href="mentions-legales.html">Mentions légales</a></span>
     <a href="#accueil">Haut de page ↑</a>
   </div>
 </footer>
@@ -349,12 +349,18 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
 <canvas class="wipe" aria-hidden="true"></canvas>
 
 <nav class="topnav" aria-label="Menu">
-  <a class="tn-logo" href="#accueil" aria-label="Haut de page"><img src="/favicon.svg?v=3" alt="" width="26" height="26"></a>
-  <div class="tn-links">
-    <a href="#videos" data-s="videos">Vidéos<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.2 10h7.6"/><path class="v" d="M10 6.2v7.6"/></svg></a>
-    <a href="#a-propos" data-s="a-propos">À propos<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.2 10h7.6"/><path class="v" d="M10 6.2v7.6"/></svg></a>
-    <a href="/blog/">Blog<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M7.5 12.5l5-5M8.5 7.5h4v4"/></svg></a>
-    <a href="#cta" data-s="cta">Contact<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.2 10h7.6"/><path class="v" d="M10 6.2v7.6"/></svg></a>
+  <div class="tn-pill">
+    <a class="tn-logo" href="#accueil" aria-label="Haut de page"><img src="/favicon.svg?v=3" alt="" width="26" height="26"></a>
+    <div class="tn-links">
+      <a href="#videos" data-s="videos">Vidéos<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.2 10h7.6"/><path class="v" d="M10 6.2v7.6"/></svg></a>
+      <a href="#a-propos" data-s="a-propos">À propos<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.2 10h7.6"/><path class="v" d="M10 6.2v7.6"/></svg></a>
+      <a href="#cta" data-s="cta">Contact<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M6.2 10h7.6"/><path class="v" d="M10 6.2v7.6"/></svg></a>
+    </div>
+  </div>
+  <div class="tn-pill tn-side">
+    <div class="tn-links">
+      <a href="/blog/">Blog<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="M7.5 12.5l5-5M8.5 7.5h4v4"/></svg></a>
+    </div>
   </div>
 </nav>
 <div class="glass-top" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
