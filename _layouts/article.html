@@ -19,9 +19,6 @@ layout: base
 <header class="art-intro avec-carte">
   <div class="art-tete">
     <h1>{{ page.title }}</h1>
-    {%- if page.tags.size > 0 %}
-    <ul class="art-tags">{% for t in page.tags %}<li>{{ t }}</li>{% endfor %}</ul>
-    {%- endif %}
     <h2 class="art-label">En bref</h2>
     <p class="art-resume">{{ page.description }}</p>
     <dl class="art-infos">
@@ -48,6 +45,12 @@ layout: base
 </div>
 
 <section class="art-cta">
-  <p>Un projet vidéo en tête ?<br>On en parle.</p>
-  <a href="mailto:julienvuat@gmail.com">Écrire un mail</a>
+  <div class="art-cta-in">
+    <p>Un projet vidéo en tête ?<br>On en parle.</p>
+    <a class="art-btn" href="mailto:julienvuat@gmail.com">Écrire un mail<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+  <div class="art-pied">
+    <span>© {{ site.time | date: "%Y" }} <a href="/">Julien Vuattoux</a> · Montpellier · <a href="/blog/">Blog</a> · <a href="/mentions-legales.html">Mentions légales</a></span>
+    <a href="#">Haut de page ↑</a>
+  </div>
 </section>
