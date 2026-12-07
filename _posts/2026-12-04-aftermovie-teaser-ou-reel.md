@@ -1,7 +1,7 @@
 ---
 layout: article
 title: "Aftermovie, teaser ou reel : quelle vidéo pour votre événement ?"
-description: "Aftermovie, teaser ou reel : à quoi sert chaque format, quelle durée viser et lequel choisir pour un festival, une soirée ou un lancement à Montpellier."
+description: "Teaser, reel ou aftermovie : lequel sert vraiment votre événement ? Mon avis de vidéaste à Montpellier, avec les exemples du Baccha Festival et d’un événement qui démarre."
 date: 2026-12-04
 en_ligne: false
 fond: foule
@@ -12,46 +12,51 @@ tags:
   - Reel
 ---
 
-Vous organisez un festival, une soirée ou un lancement, et vous voulez une vidéo. Très vite, trois mots reviennent : aftermovie, teaser, reel. Ils ne servent pas à la même chose. Voici comment les distinguer, et comment choisir.
+Vous organisez un festival, une soirée ou un lancement, et vous voulez une vidéo. Très vite, trois mots reviennent : teaser, aftermovie, reel. Ils ne servent pas à la même chose, et surtout, ils ne sont pas tous utiles à tous les stades. Voici mon avis de terrain.
 
-## Le teaser : donner envie avant
+## Le teaser : utile seulement si on vous connaît déjà
 
-Le teaser sort **avant** l'événement. Son rôle : vendre des billets, faire monter l'attente.
+Le teaser (ou trailer) sort **avant** l'événement pour faire monter l'attente et vendre des billets. Sur le papier, c'est séduisant. En pratique, **il ne sert à rien** si vous :
 
-- **Durée :** 15 à 45 secondes.
-- **Contenu :** images de l'édition précédente, line-up, date et lieu bien lisibles.
-- **Quand le publier :** quelques semaines avant, puis en rappel juste avant l'ouverture de la billetterie.
+- n'êtes pas déjà connu localement ;
+- n'avez pas un gros budget à injecter en publicité.
 
-Pas encore d'images de votre événement ? On peut partir d'archives, d'un tournage court sur le lieu, ou de motion design.
+Un teaser, c'est du temps, de l'énergie et de l'argent. Si personne ne connaît encore votre événement, personne ne l'attend : il n'y a pas d'attente à faire monter.
 
-## L'aftermovie : raconter après
+**L'exemple du Baccha Festival.** J'y ai travaillé comme monteur et directeur artistique. On nous avait commandé plusieurs trailers, un par artiste programmé. Là, ça fonctionnait parfaitement : les artistes étaient déjà connus, et tout le monde en Martinique, et même aux Antilles, connaît le Baccha. Et comme il y avait beaucoup d'artistes, chaque trailer servait aussi de reel. Un vrai cercle vertueux.
 
-L'aftermovie sort **après** l'événement. Il fait revivre l'ambiance à ceux qui étaient là, et donne des regrets à ceux qui n'y étaient pas. C'est aussi la meilleure carte de visite pour la prochaine édition, les partenaires et les sponsors.
+## Le reel : montrer votre vibe
 
-- **Durée :** 1 à 3 minutes.
-- **Contenu :** l'arrivée du public, les moments forts sur scène, les visages, les détails du lieu, et une musique qui porte le tout.
-- **Délai :** l'idéal est de le publier pendant que l'événement est encore dans les têtes, dans les une à deux semaines.
-
-## Le reel : être vu sur les réseaux
-
-Le reel est un format **vertical et court**, pensé pour Instagram et TikTok. Il peut sortir avant, pendant ou après.
+Le reel est un format **vertical et court**, pensé pour Instagram et TikTok. Son rôle : faire comprendre en quelques secondes **la vibe** que l'on trouve chez vous.
 
 - **Durée :** 7 à 30 secondes.
-- **Contenu :** un seul moment fort, accroché dès la première seconde.
-- **Astuce :** plusieurs reels courts fonctionnent souvent mieux qu'un seul long. On peut en tirer plusieurs d'un même tournage.
+- **Contenu :** un moment fort, accroché dès la première seconde.
+- **Petit budget ?** Pas besoin de grand-chose : des bouts de vidéos enchaînés, une musique dans le thème, et c'est bon.
+
+## L'aftermovie : faire regretter de ne pas être venu
+
+L'aftermovie sort **après** l'événement. Il joue sur un ressort simple : la personne qui n'est pas venue, ou qui a hésité, doit sentir qu'elle a raté la soirée du siècle. Et pencher la balance pour venir la prochaine fois.
+
+- **Durée :** 1 à 3 minutes.
+- **Contenu :** l'arrivée du public, les moments forts, les visages, les détails du lieu, et une musique qui porte le tout.
+- **Budget :** c'est ici qu'il faut mettre le paquet. C'est la vidéo qui fait revenir les gens.
+
+Bonus : les mêmes rushs peuvent servir à vos futurs reels, si votre vidéaste est bon. Il reprend les images, fait un montage différent, et vous obtenez une nouvelle vidéo, donc un nouveau reel.
+
+**L'exemple d'un événement qui démarre.** Prenons le Tsara'Jab à Montpellier, un événement encore jeune. Faire des trailers n'aurait aucun intérêt : on investirait dans de l'attente que personne n'a encore. Mieux vaut des reels simples pendant la saison, et un vrai aftermovie pour donner envie de revenir.
 
 ## Lequel choisir ?
 
-| Votre objectif | Le format |
+| Votre situation | Ce que je conseille |
 |---|---|
-| Vendre des billets | Teaser + reels |
-| Garder un souvenir, convaincre des partenaires | Aftermovie |
-| Faire parler de vous sur les réseaux | Reels |
+| Vous démarrez, petit budget | Reels simples + aftermovie |
+| Vous êtes déjà connu localement | Teaser + reels + aftermovie |
+| Vous avez un gros budget pub | Teaser sponsorisé + reels |
 
-Le plus efficace reste souvent de **combiner** : un seul tournage, un aftermovie pour le site et les partenaires, et deux ou trois reels verticaux pour les réseaux. Il suffit de le prévoir dès le départ, pour filmer aussi en vertical les moments clés.
+Dans tous les cas, prévoyez dès le départ de tirer plusieurs vidéos d'un même tournage : un aftermovie, puis plusieurs reels montés autrement.
 
 ## En résumé
 
-Le teaser donne envie, l'aftermovie raconte, le reel fait voir. Posez-vous une question avant tout : qu'est-ce que cette vidéo doit provoquer chez la personne qui la regarde ?
+Le teaser ne sert que si l'on vous attend déjà. Le reel montre votre vibe. L'aftermovie fait regretter de ne pas être venu, et c'est lui qui remplit la prochaine édition. Si vous débutez : reels + aftermovie, et gardez le teaser pour plus tard.
 
 Vous préparez un événement à Montpellier ou dans l'Hérault et vous hésitez sur le format ? Écrivez-moi, on en parle.
