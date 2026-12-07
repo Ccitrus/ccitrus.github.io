@@ -44,6 +44,11 @@ Là, il faut mettre assez de budget. Et ces mêmes rushs peuvent servir à de fu
 
 **Le Tsara'Jab à Montpellier.** C'est un événement encore assez jeune. Aucun intérêt de faire des trailers. C'est du temps investi, de l'énergie et de l'argent, alors que personne ne vous connaît à vos débuts. Au contraire, il faut investir dans des choses simples : des reels pour montrer l'ambiance, et un vrai aftermovie pour faire regretter ceux qui ne sont pas venus.
 
+<figure class="art-capture">
+  <img src="/media/blog/tsarajab-instagram.png" alt="Profil Instagram du Tsara’Jab à Montpellier : 113 publications, 553 abonnés" loading="lazy" width="1082" height="298">
+  <figcaption>Le compte Instagram du Tsara’Jab : un événement qui démarre, avec quelques centaines d’abonnés.</figcaption>
+</figure>
+
 ## Ce que je conseille
 
 | Votre situation | Les vidéos à faire |
