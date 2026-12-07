@@ -90,18 +90,27 @@ body:has(.art){overflow-x:hidden}
 .art-carte span:not(.art-punaise){color:var(--mute);font-size:13px}
 .art-couverture{display:block;width:100%;max-height:560px;object-fit:cover;border-radius:20px;margin:40px 0 0}
 .art-texte{max-width:700px;padding:24px 0 0;font-size:17px}
-.art-cta{margin:96px 0 0;padding:120px max(5vw,20px);background:#121212;color:#fff;text-align:center}
-.art-cta p{margin:0 auto 28px;max-width:720px;font:800 clamp(30px,5vw,48px)/1.1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
-.art-cta a{display:inline-block;padding:14px 28px;background:#fff;color:#111;border-radius:99px;text-decoration:none;font-weight:500}
-.art-cta a:hover{background:#e9e9e9}
-body:has(.art) footer{border-top:0}
+.art-cta{margin:96px 0 0;padding:0 max(5vw,20px);background:#121212;color:#fff;text-align:center;display:flex;flex-direction:column;min-height:80vh}
+.art-cta-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 0 80px}
+.art-cta p{margin:0 auto 32px;max-width:720px;font:800 clamp(30px,5vw,48px)/1.1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
+/* bouton au cadre irrégulier, comme « Écrire un mail » sur la landing */
+.art-btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;padding:13px 26px 14px;color:#111;text-decoration:none;font-size:15px;font-weight:500}
+.art-btn::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(0 4%,97.5% 11%,100% 100%,1.5% 90%);background:#fff;transition:transform .25s ease}
+.art-btn:hover::before{transform:rotate(-1deg) scale(1.03)}
+.art-btn svg{width:18px;height:18px;margin-right:-4px}
+.art-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.art-pied{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;max-width:1240px;width:100%;margin:0 auto;padding:18px 0 calc(env(safe-area-inset-bottom,0px) + 26px);border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:rgba(255,255,255,.6);text-align:left}
+.art-pied a{color:inherit;text-decoration:none}
+.art-pied a:hover{color:#fff}
+body:has(.art) footer{display:none}
 @media (max-width:860px){
 .art-fond{height:420px}
 .art-intro{margin-top:170px;padding:24px}
 .art-intro.avec-carte{grid-template-columns:1fr}
 .art-carte{transform:none}
 .art-infos{gap:16px 32px}
-.art-cta{padding:80px 20px}
+.art-cta-in{padding:80px 0 60px}
+.art-pied{flex-direction:column;justify-content:center;text-align:center}
 }
 </style>
 {%- if page.layout == 'article' %}
