@@ -7,6 +7,8 @@ content:
     label: Articles du blog
     type: collection
     path: _posts
+    create:
+      label: Nouvel article
     filename: "{year}-{month}-{day}-{primary}.md"
     view:
       fields: [title, date, en_ligne]
@@ -40,5 +42,26 @@ content:
         hidden: true
         default: article
       - name: body
-        label: Texte de l'article
+        label: "Texte de l'article (pré-rempli avec le modèle, remplace chaque [À remplacer…])"
         type: rich-text
+        # Modèle d'article : texte proposé à chaque nouvel article
+        default: |
+          <p>[À remplacer : 2-3 phrases d'intro. Pose le problème du lecteur avec ses mots (« Vous organisez… et vous voulez… »), puis promets ce que l'article va lui apporter. Mets le mot-clé principal dans la 1re phrase.]</p>
+          <h2>[À remplacer : 1re partie, un sous-titre qui contient une question ou un mot-clé]</h2>
+          <p>[À remplacer : explique en 2-4 phrases. Une idée par paragraphe.]</p>
+          <ul>
+          <li><strong>[Point clé] :</strong> [détail]</li>
+          <li><strong>[Point clé] :</strong> [détail]</li>
+          </ul>
+          <h2>[À remplacer : 2e partie]</h2>
+          <p>[À remplacer : ajoute ici un VRAI exemple de tes tournages (Baccha Festival, Ginger Party…) : ce que tu as filmé, le problème rencontré, comment tu l'as réglé. C'est ce qui rend l'article crédible.]</p>
+          <h2>[À remplacer : 3e partie]</h2>
+          <p>[À remplacer : conseils concrets que le lecteur peut appliquer.]</p>
+          <h2>Questions fréquentes</h2>
+          <h3>[À remplacer : une question qu'un client te pose souvent ?]</h3>
+          <p>[À remplacer : réponse courte, 2-3 phrases.]</p>
+          <h3>[À remplacer : une 2e question ?]</h3>
+          <p>[À remplacer : réponse courte.]</p>
+          <h2>En résumé</h2>
+          <p>[À remplacer : l'idée principale en 1-2 phrases.]</p>
+          <p>Vous préparez un événement à Montpellier ou dans l'Hérault ? [À remplacer : phrase adaptée au sujet.] Écrivez-moi, on en parle.</p>

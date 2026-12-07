@@ -7,6 +7,9 @@ layout: base
 {%- unless page.en_ligne %}
 <p style="margin:0 0 24px;padding:10px 14px;background:#fff4c2;border-radius:10px;font-size:14px">Brouillon : cette page n'est pas listée sur le blog ni proposée à Google. Coche « En ligne » dans Pages CMS pour la publier.</p>
 {%- endunless %}
+{%- if content contains "À remplacer" %}
+<p style="margin:0 0 24px;padding:10px 14px;background:#ffd9d9;border-radius:10px;font-size:14px">Il reste des passages « [À remplacer…] » du modèle dans cet article : à compléter avant de cocher « En ligne ».</p>
+{%- endif %}
 <a class="back" href="/blog/">← Tous les articles</a>
 <article>
 <h1>{{ page.title }}</h1>
