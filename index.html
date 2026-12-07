@@ -142,7 +142,7 @@ main{padding-top:clamp(40px,8vh,90px)}
 
 /* appel à l'action + footer */
 .foot{margin-top:clamp(90px,14vh,160px)}
-.foot-hero{position:relative;min-height:100vh;min-height:100lvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:26px;padding:0 16px}
+.foot-hero{position:relative;min-height:76vh;min-height:76lvh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;gap:26px;padding:0 16px 70px}
 /* panneau sombre qui grandit jusqu'à prendre tout l'écran pendant le défilement (inspiré du pricing de l'ancien site Framer) */
 .cta-bg{position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:#111;border-radius:32px 32px 0 0;transform-origin:50% 0;transform:scale(var(--cs,1));z-index:0;pointer-events:none}
 .foot-hero>:not(.cta-bg){position:relative;z-index:1}
@@ -197,6 +197,7 @@ body.nav-on .topnav{opacity:1;visibility:visible;transform:translate(-50%,0);tra
 .tn-logo{display:flex;align-items:center;padding:0 5px 0 4px}
 .tn-logo img{display:block;width:26px;height:26px}
 .fg-ico{display:block;width:64px;height:64px;margin:0}
+.fg-brand{display:flex;align-items:center;justify-content:center}  /* logo centré dans sa colonne */
 .tn-links{display:flex;gap:3px}
 .tn-links a{display:flex;align-items:center;gap:6px;height:30px;padding:0 7px 0 11px;border-radius:10px;background:rgba(0,0,0,.055);font-size:14px;white-space:nowrap;transition:background .25s,color .25s}
 .tn-links a.on{background:var(--ink);color:var(--bg)}

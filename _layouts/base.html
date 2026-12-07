@@ -59,9 +59,23 @@ h1{font:800 clamp(34px,6.5vw,54px)/1.06 "Bricolage Grotesque",system-ui,sans-ser
 .list p{margin:0;color:var(--body)}
 .list time{display:block;margin-bottom:6px;font:400 14px/1.4 "Gloria Hallelujah",cursive;color:var(--mute)}
 .list a:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-footer{max-width:700px;margin:0 auto;padding:32px max(5vw,16px) calc(env(safe-area-inset-bottom,0px) + 40px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
-footer a{text-decoration:none}
-footer a:hover{color:var(--ink)}
+/* footer noir, identique à celui de la landing */
+.sf{background:#111;color:#f4f4f4;margin-top:96px;font-size:15px;line-height:1.5}
+.sf-in{max-width:1320px;margin:0 auto;padding:0 max(2.4vw,16px)}
+.sf a{color:inherit;text-decoration:none}
+.sf .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;padding:84px 0 36px}
+.sf .fg h3{margin:0 0 12px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.sf .fg a,.sf .fg span{display:block;padding:3px 0;overflow-wrap:anywhere}
+.sf .fg a:hover{opacity:.6}
+.sf .fg-soon span{color:rgba(255,255,255,.5)}
+.sf .fg-brand{display:flex;align-items:center;justify-content:center}
+.sf .fg-ico{display:block;width:64px;height:64px}
+.sf .fg-word{margin:6px 0 0;padding-bottom:.06em;font:800 min(9.4vw,150px)/.95 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.05em;white-space:nowrap;text-align:center;overflow:hidden;color:transparent;background:linear-gradient(180deg,rgba(244,244,244,.85) 0%,rgba(244,244,244,.3) 50%,rgba(244,244,244,0) 88%);-webkit-background-clip:text;background-clip:text}
+.sf .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:22px;padding:18px 0 calc(env(safe-area-inset-bottom,0px) + 26px);font-size:13px;color:rgba(255,255,255,.5)}
+.sf .foot-row a:hover{color:#fff}
+.sf a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+body:has(.art-cta) .sf{margin-top:0}
+@media(max-width:760px){.sf .foot-grid{grid-template-columns:1fr 1fr;gap:30px 20px;text-align:center}.sf .fg-brand{grid-column:1/-1}.sf .foot-row{flex-direction:column;justify-content:center}}
 /* Article (inspiré du template Sol) */
 body:has(.art){overflow-x:hidden}
 .art-fond{position:absolute;top:0;left:0;right:0;height:640px;background:#ddd center/cover no-repeat;-webkit-mask-image:linear-gradient(#000 0,#000 30%,transparent 100%);mask-image:linear-gradient(#000 0,#000 30%,transparent 100%);z-index:0}
@@ -90,8 +104,8 @@ body:has(.art){overflow-x:hidden}
 .art-carte span:not(.art-punaise){color:var(--mute);font-size:13px}
 .art-couverture{display:block;width:100%;max-height:560px;object-fit:cover;border-radius:20px;margin:40px 0 0}
 .art-texte{max-width:700px;padding:24px 0 0;font-size:17px}
-.art-cta{margin:96px 0 0;padding:0 max(5vw,20px);background:#121212;color:#fff;text-align:center;display:flex;flex-direction:column;min-height:80vh}
-.art-cta-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:110px 0 80px}
+.art-cta{margin:96px 0 0;padding:0 max(5vw,20px);background:#111;color:#fff;text-align:center;display:flex;flex-direction:column}
+.art-cta-in{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:130px 0 0}
 .art-cta p{margin:0 auto 32px;max-width:720px;font:800 clamp(30px,5vw,48px)/1.1 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.02em}
 /* bouton au cadre irrégulier, comme « Écrire un mail » sur la landing */
 .art-btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;padding:13px 26px 14px;color:#111;text-decoration:none;font-size:15px;font-weight:500}
@@ -99,24 +113,19 @@ body:has(.art){overflow-x:hidden}
 .art-btn:hover::before{transform:rotate(-1deg) scale(1.03)}
 .art-btn svg{width:18px;height:18px;margin-right:-4px}
 .art-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.art-pied{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;max-width:1240px;width:100%;margin:0 auto;padding:18px 0 calc(env(safe-area-inset-bottom,0px) + 26px);border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:rgba(255,255,255,.6);text-align:left}
-.art-pied a{color:inherit;text-decoration:none}
-.art-pied a:hover{color:#fff}
 .art-galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:28px 0}
 .art-galerie img{width:100%;height:auto;border-radius:12px;display:block}
 .art-galerie figcaption{grid-column:1/-1;font-size:13px;color:var(--mute);text-align:center}
 .art-capture{margin:28px 0}
 .art-capture img{width:100%;height:auto;border-radius:12px;display:block}
 .art-capture figcaption{margin-top:10px;font-size:13px;color:var(--mute);text-align:center}
-body:has(.art) footer{display:none}
 @media (max-width:860px){
 .art-fond{height:420px}
 .art-intro{margin-top:170px;padding:24px}
 .art-intro.avec-carte{grid-template-columns:1fr}
 .art-carte{transform:none}
 .art-infos{gap:16px 32px}
-.art-cta-in{padding:80px 0 60px}
-.art-pied{flex-direction:column;justify-content:center;text-align:center}
+.art-cta-in{padding:90px 0 0}
 }
 /* menu en pastilles (même style que la landing), toujours visible sur le blog */
 .topnav{position:fixed;z-index:12;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.5}
@@ -159,8 +168,34 @@ body:has(.topnav) .art{padding-top:76px}
   </div>
 </nav>
 {{ content }}
-<footer>
-  <a href="/">Julien Vuattoux · Réalisateur vidéo à Montpellier</a> · <a href="/blog/">Blog</a> · <a href="/mentions-legales.html">Mentions légales</a>
+<footer class="sf">
+<div class="sf-in">
+  <div class="foot-grid">
+    <div class="fg fg-brand"><img class="fg-ico" src="/media/pelote-anim.svg?v=2" alt="" width="64" height="64"></div>
+    <nav class="fg" aria-label="Plan du site">
+      <h3>Menu</h3>
+      <a href="/">Accueil</a>
+      <a href="/#videos">Vidéos</a>
+      <a href="/#a-propos">À propos</a>
+      <a href="/blog/">Blog</a>
+      <a href="/#cta">Contact</a>
+    </nav>
+    <div class="fg">
+      <h3>Contact</h3>
+      <a href="mailto:julienvuat@gmail.com">julienvuat@gmail.com</a>
+      <span>Montpellier, France</span>
+    </div>
+    <div class="fg fg-soon">
+      <h3>Bientôt</h3>
+      <span>Instagram</span>
+    </div>
+  </div>
+  <p class="fg-word" aria-hidden="true">Julien Vuattoux</p>
+  <div class="foot-row">
+    <span>© {{ site.time | date: "%Y" }} · Montpellier · <a href="/mentions-legales.html">Mentions légales</a></span>
+    <a href="#">Haut de page ↑</a>
+  </div>
+</div>
 </footer>
 </body>
 </html>
