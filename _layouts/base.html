@@ -66,6 +66,7 @@ h1{font:800 clamp(34px,6.5vw,54px)/1.06 "Bricolage Grotesque",system-ui,sans-ser
 .sf .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;padding:84px 0 36px}
 .sf .fg h3{margin:0 0 12px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5)}
 .sf .fg a,.sf .fg span{display:block;padding:3px 0;overflow-wrap:anywhere}
+.sf .fg a{width:fit-content;max-width:100%}
 .sf .fg a:hover{opacity:.6}
 .sf .fg-soon span{color:rgba(255,255,255,.5)}
 .sf .fg-brand{display:flex;align-items:center;justify-content:center}
@@ -75,7 +76,7 @@ h1{font:800 clamp(34px,6.5vw,54px)/1.06 "Bricolage Grotesque",system-ui,sans-ser
 .sf .foot-row a:hover{color:#fff}
 .sf a:focus-visible{outline:2px solid #fff;outline-offset:3px}
 body:has(.art-cta) .sf{margin-top:0}
-@media(max-width:760px){.sf .foot-grid{grid-template-columns:1fr 1fr;gap:30px 20px;text-align:center}.sf .fg-brand{grid-column:1/-1}.sf .foot-row{flex-direction:column;justify-content:center}}
+@media(max-width:760px){.sf .foot-grid{grid-template-columns:1fr 1fr;gap:30px 20px;text-align:center}.sf .fg-brand{grid-column:1/-1}.sf .fg a{margin:0 auto}.sf .foot-row{flex-direction:column;justify-content:center}}
 /* Article (inspiré du template Sol) */
 body:has(.art){overflow-x:hidden}
 .art-fond{position:absolute;top:0;left:0;right:0;height:640px;background:#ddd center/cover no-repeat;-webkit-mask-image:linear-gradient(#000 0,#000 30%,transparent 100%);mask-image:linear-gradient(#000 0,#000 30%,transparent 100%);z-index:0}
