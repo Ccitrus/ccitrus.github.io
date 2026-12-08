@@ -173,6 +173,8 @@ main{padding-top:clamp(40px,8vh,90px)}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;padding:44px 0 36px}
 .fg h3{margin:0 0 12px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .fg a,.fg span{display:block;padding:3px 0;overflow-wrap:anywhere}
+/* seul le texte du lien est cliquable, pas toute la largeur de la colonne */
+.fg a{width:fit-content;max-width:100%}
 .fg a:hover{opacity:.6}
 .fg-name{margin:0 0 8px;font-size:28px;line-height:1.1;letter-spacing:-.025em}
 .fg-brand p{margin:0;color:var(--body)}
@@ -248,7 +250,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
 @media(max-width:760px){
   /* sur téléphone, tout est centré */
   .sec-head,.sec-head p,.cap,.about,.foot-grid{text-align:center}
-  .fg-ico{margin:0 auto}
+  .fg-ico,.fg a{margin:0 auto}
   .sec-head p{margin-left:auto;margin-right:auto;max-width:34ch}
   .about{justify-items:center}
   .about img{max-width:200px}
