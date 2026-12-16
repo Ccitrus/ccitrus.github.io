@@ -6,7 +6,7 @@ description: >-
 date: 2026-12-17
 fond: cameraman
 categorie: Événementiel
-en_ligne: false
+en_ligne: true
 layout: article
 ---
 C'est souvent la première question qu'on me pose. La réponse honnête : tout dépend de votre demande de départ. Une seule vidéo ? Plusieurs ? Un trailer ? Un aftermovie ? Voici ce qui fait varier le prix, avec des repères concrets pour préparer votre budget.
