@@ -1,10 +1,10 @@
 ---
-title: "Combien coûte une vidéo d'événement à Montpellier ?"
+title: Combien coûte une vidéo d'événement à Montpellier ?
 description: >-
   Une vidéo ou un pack, trailer ou aftermovie, corrections, brief : ce qui fait
   varier le prix d’une vidéo d’événement, avec des repères concrets.
 date: 2026-12-17
-fond: montage
+fond: cameraman
 categorie: Événementiel
 en_ligne: false
 layout: article
