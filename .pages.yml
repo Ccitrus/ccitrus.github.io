@@ -33,6 +33,9 @@ content:
       - name: image
         label: Image de couverture (optionnelle)
         type: image
+      - name: image_alt
+        label: Description de l'image de couverture (pour Google et les malvoyants)
+        type: string
       - name: fond
         label: Image de fond en haut de l'article
         type: select

@@ -29,14 +29,14 @@ layout: base
   </div>
   <figure class="art-carte">
     <span class="art-punaise" aria-hidden="true"></span>
-    <img src="/media/blog/julien-carre.jpg" alt="Julien Vuattoux" width="56" height="56">
+    <img src="/media/blog/julien-carre.jpg" alt="Julien Vuattoux, réalisateur vidéo à Montpellier" width="56" height="56">
     <blockquote>Je filme festivals, soirées et artistes à Montpellier. Ici, je partage ce que j’apprends sur le terrain.</blockquote>
     <figcaption><strong>Julien Vuattoux</strong><span>Réalisateur vidéo à Montpellier</span></figcaption>
   </figure>
 </header>
 
 {%- if page.image %}
-<img class="art-couverture" src="{{ page.image | relative_url }}" alt="">
+<img class="art-couverture" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title | escape }}">
 {%- endif %}
 
 <div class="art-corps">

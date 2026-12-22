@@ -294,7 +294,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
   </section>
 
   <section class="about" id="a-propos" aria-labelledby="h-about">
-    <img class="reveal" src="media/julien.jpg" alt="Julien Vuattoux" width="900" height="1350" loading="lazy">
+    <img class="reveal" src="media/julien.jpg" alt="Julien Vuattoux, réalisateur vidéo à Montpellier, souriant à une table avec un café" width="900" height="1350" loading="lazy">
     <div class="reveal d2">
       <h2 id="h-about" class="serif">Julien Vuattoux, réalisateur vidéo à Montpellier.</h2>
       <p>Je filme, monte et étalonne des aftermovies, teasers et reels pour des festivals et des événements depuis 2022. En parallèle, je suis chargé de production vidéo chez Groupe GRIM.</p>
@@ -306,10 +306,10 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
   <section class="temo" id="temoignages" aria-labelledby="h-temo">
     <div class="sec-head reveal"><h2 id="h-temo" class="serif"><span class="tag">Ils en parlent</span></h2></div>
     <ul class="temo-grid">
-      <li class="reveal"><figure><div><img class="av" src="media/temo/maxime-okoye.jpg" alt="" width="56" height="56" loading="lazy"><blockquote>Je travaille régulièrement avec Julien pour la création de snack content pour mes clients. Rapide et créatif.</blockquote></div><figcaption><b>Maxime Okoye</b>Fondateur, Web Hurleur</figcaption></figure></li>
-      <li class="reveal d2"><figure><div><img class="av" src="media/temo/cyrille-beaudry.jpg" alt="" width="56" height="56" loading="lazy"><blockquote>J'ai pu travailler avec Julien pendant 2 ans. Réactif et créatif, il a une bonne logique dans la création artistique et m'a aidé à gagner en efficacité.</blockquote></div><figcaption><b>Cyrille Beaudry</b>Fondateur, Moved By Design</figcaption></figure></li>
-      <li class="reveal d3"><figure><div><img class="av" src="media/temo/nacho-rodriguez.jpg" alt="" width="56" height="56" loading="lazy"><blockquote>Très pro, très efficace, parfaite maîtrise du monde de l’audiovisuel. Belle vision créative et très cool humainement. Un plaisir d’avoir taffé avec toi.</blockquote></div><figcaption><b>Nacho Rodriguez</b>Graphiste, spécialiste de l’univers sportif</figcaption></figure></li>
-      <li class="reveal d2"><figure><div><img class="av" src="media/temo/julien-zeh.jpg" alt="" width="56" height="56" loading="lazy"><blockquote>Julien a réalisé plusieurs vidéos pour Zeh Solution. Efficace, à l’écoute et toujours une bonne idée en plus. Je recommande.</blockquote></div><figcaption><b>Julien Zeh</b>Fondateur, Zeh Solution</figcaption></figure></li>
+      <li class="reveal"><figure><div><img class="av" src="media/temo/maxime-okoye.jpg" alt="Photo de Maxime Okoye" width="56" height="56" loading="lazy"><blockquote>Je travaille régulièrement avec Julien pour la création de snack content pour mes clients. Rapide et créatif.</blockquote></div><figcaption><b>Maxime Okoye</b>Fondateur, Web Hurleur</figcaption></figure></li>
+      <li class="reveal d2"><figure><div><img class="av" src="media/temo/cyrille-beaudry.jpg" alt="Photo de Cyrille Beaudry" width="56" height="56" loading="lazy"><blockquote>J'ai pu travailler avec Julien pendant 2 ans. Réactif et créatif, il a une bonne logique dans la création artistique et m'a aidé à gagner en efficacité.</blockquote></div><figcaption><b>Cyrille Beaudry</b>Fondateur, Moved By Design</figcaption></figure></li>
+      <li class="reveal d3"><figure><div><img class="av" src="media/temo/nacho-rodriguez.jpg" alt="Photo de Nacho Rodriguez" width="56" height="56" loading="lazy"><blockquote>Très pro, très efficace, parfaite maîtrise du monde de l’audiovisuel. Belle vision créative et très cool humainement. Un plaisir d’avoir taffé avec toi.</blockquote></div><figcaption><b>Nacho Rodriguez</b>Graphiste, spécialiste de l’univers sportif</figcaption></figure></li>
+      <li class="reveal d2"><figure><div><img class="av" src="media/temo/julien-zeh.jpg" alt="Photo de Julien Zeh" width="56" height="56" loading="lazy"><blockquote>Julien a réalisé plusieurs vidéos pour Zeh Solution. Efficace, à l’écoute et toujours une bonne idée en plus. Je recommande.</blockquote></div><figcaption><b>Julien Zeh</b>Fondateur, Zeh Solution</figcaption></figure></li>
     </ul>
   </section>
 </main>
@@ -417,7 +417,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     <div class="card${v.w > v.h ? " wide" : ""}" data-r="${v.h / v.w}">
       ${HALO ? `<canvas class="glow" width="${GW + 2 * GP}" height="${(GLOW[v.f] ? GLOW[v.f][1] : Math.round(GW * v.h / v.w)) + 2 * GP}" style="width:${(GW + 2 * GP) / GW * 100}%;left:${-GP / GW * 100}%;margin-top:${-GP / GW * 100}%" data-f="${esc(v.f)}" aria-hidden="true"></canvas>` : ""}
       <div class="frame" style="aspect-ratio:${v.w}/${v.h}">
-        <video muted loop playsinline preload="none" poster="media/${esc(v.f)}.jpg" data-src="media/${esc(v.f)}.mp4"></video>
+        <video muted loop playsinline preload="none" poster="media/${esc(v.f)}.jpg" data-src="media/${esc(v.f)}.mp4" aria-label="Extrait vidéo : ${esc(v.t)}"></video>
       </div>
       <div class="cap"><b>${esc(v.t)}</b></div>
     </div>`).join("");
