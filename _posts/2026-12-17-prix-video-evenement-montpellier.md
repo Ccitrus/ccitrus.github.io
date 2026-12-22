@@ -48,10 +48,16 @@ Pas sûr de quelle vidéo choisir ? Lisez mon article [Aftermovie, teaser ou ree
 
 ## FAQ
 
-**Combien coûte un aftermovie ?** Ça dépend de la durée de l'événement et du rendu voulu. Comptez au minimum une journée de tournage, plus le montage.
+### Combien coûte un aftermovie ?
 
-**Le montage seul coûte-t-il moins cher ?** Oui. Si vous avez déjà toutes les images, comptez autour de 80 € le reel.
+Ça dépend de la durée de l'événement et du rendu voulu. Comptez au minimum une journée de tournage, plus le montage.
 
-**Combien de corrections sont comprises ?** En général 2 à 3. Ensuite, 15 à 30 % du prix par correction.
+### Le montage seul coûte-t-il moins cher ?
+
+Oui. Si vous avez déjà toutes les images, comptez autour de 80 € le reel.
+
+### Combien de corrections sont comprises ?
+
+En général 2 à 3. Ensuite, 15 à 30 % du prix par correction.
 
 Vous préparez un événement à Montpellier ? Envoyez-moi votre brief, même en vrac, et on en parle. ✌🏽
