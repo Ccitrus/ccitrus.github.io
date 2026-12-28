@@ -120,15 +120,15 @@ main{padding-top:clamp(40px,8vh,90px)}
 
 /* bande de logos (structures avec qui Julien a travaillé) qui défile en continu, en pause au survol */
 .clients{margin-top:clamp(70px,11vh,120px)}
-.clients h2{margin:0 0 26px;font:500 13px/1.4 "Host Grotesk",system-ui,sans-serif;letter-spacing:0;text-align:center;color:var(--mute)}
+.clients h2{margin:0 0 24px;font-size:clamp(28px,3vw,40px);line-height:1.05;letter-spacing:-.03em;text-align:center}
 .cl-band{position:relative;left:50%;width:100vw;margin-left:-50vw;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.cl-track{display:flex;width:max-content;animation:clients 32s linear infinite}
+.cl-track{display:flex;width:max-content;animation:clients 45s linear infinite}
 .cl-track ul{display:flex;align-items:center;flex:none;margin:0;padding:0;list-style:none}
 .cl-track li{flex:none;padding:0 clamp(26px,3.4vw,48px)}
-.cl-track img{display:block;max-width:none}
+.cl-track img{display:block;max-width:none;opacity:.42}
 @keyframes clients{to{transform:translateX(-25%)}}   /* 4 listes identiques : on avance d'une liste puis on boucle */
 @media(hover:hover){.cl-band:hover .cl-track{animation-play-state:paused}}
-@media(max-width:760px){.cl-track{animation-duration:24s}.cl-track img{zoom:.82}}
+@media(max-width:760px){.cl-track{animation-duration:34s}.cl-track img{zoom:.86}}
 @media(prefers-reduced-motion:reduce){.cl-band{-webkit-mask-image:none;mask-image:none}.cl-track{width:auto;animation:none}.cl-track ul{flex:1;flex-wrap:wrap;justify-content:center;gap:26px 0}.cl-track ul[aria-hidden]{display:none}}
 
 /* témoignages (vrais retours, repris de l'ancien site) */
@@ -324,12 +324,12 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
 
   <!-- bande de logos : pour ajouter un nom, mettre son logo noir dans media/clients/ et ajouter un <li> dans les 4 listes -->
   <section class="clients" aria-labelledby="h-clients">
-    <h2 id="h-clients">J'ai travaillé avec eux</h2>
+    <h2 id="h-clients" class="serif">J'ai bossé avec eux</h2>
     <div class="cl-band"><div class="cl-track">
-      <ul><li><img src="media/clients/baccha.svg" alt="Baccha Festival" width="105" height="66" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="Ginger Party" width="122" height="56" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="Carnaval de Bordeaux" width="136" height="50" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="Bblack Cruise" width="140" height="34" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="Trace" width="146" height="32" loading="lazy"></li></ul>
-      <ul aria-hidden="true"><li><img src="media/clients/baccha.svg" alt="" width="105" height="66" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="" width="122" height="56" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="" width="136" height="50" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="" width="140" height="34" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="" width="146" height="32" loading="lazy"></li></ul>
-      <ul aria-hidden="true"><li><img src="media/clients/baccha.svg" alt="" width="105" height="66" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="" width="122" height="56" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="" width="136" height="50" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="" width="140" height="34" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="" width="146" height="32" loading="lazy"></li></ul>
-      <ul aria-hidden="true"><li><img src="media/clients/baccha.svg" alt="" width="105" height="66" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="" width="122" height="56" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="" width="136" height="50" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="" width="140" height="34" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="" width="146" height="32" loading="lazy"></li></ul>
+      <ul><li><img src="media/clients/baccha.svg" alt="Baccha Festival" width="83" height="52" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="Bblack TV" width="107" height="26" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="Ginger Party" width="96" height="44" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="Carnaval de Bordeaux" width="109" height="40" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="Trace" width="110" height="24" loading="lazy"></li><li><img src="media/clients/bblack-cruise.svg" alt="Bblack Cruise" width="64" height="64" loading="lazy"></li></ul>
+      <ul aria-hidden="true"><li><img src="media/clients/baccha.svg" alt="" width="83" height="52" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="" width="107" height="26" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="" width="96" height="44" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="" width="109" height="40" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="" width="110" height="24" loading="lazy"></li><li><img src="media/clients/bblack-cruise.svg" alt="" width="64" height="64" loading="lazy"></li></ul>
+      <ul aria-hidden="true"><li><img src="media/clients/baccha.svg" alt="" width="83" height="52" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="" width="107" height="26" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="" width="96" height="44" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="" width="109" height="40" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="" width="110" height="24" loading="lazy"></li><li><img src="media/clients/bblack-cruise.svg" alt="" width="64" height="64" loading="lazy"></li></ul>
+      <ul aria-hidden="true"><li><img src="media/clients/baccha.svg" alt="" width="83" height="52" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="" width="107" height="26" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="" width="96" height="44" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="" width="109" height="40" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="" width="110" height="24" loading="lazy"></li><li><img src="media/clients/bblack-cruise.svg" alt="" width="64" height="64" loading="lazy"></li></ul>
     </div></div>
   </section>
 
