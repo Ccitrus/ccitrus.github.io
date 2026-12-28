@@ -120,18 +120,16 @@ main{padding-top:clamp(40px,8vh,90px)}
 
 /* bande de logos (structures avec qui Julien a travaillé) qui défile en continu, en pause au survol */
 .clients{margin-top:clamp(80px,13vh,140px)}
-.cl-band{position:relative;left:50%;width:100vw;margin-left:-50vw;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-/* légère diagonale ; la marge en haut et en bas évite de couper les logos aux extrémités */
-.cl-band{padding:calc(2.7vw + 6px) 0}
-.cl-tilt{transform:rotate(-3deg)}
+/* un peu plus large que le bloc À propos (990 px) ; plein écran en dessous */
+.cl-band{--w:min(100vw,1140px);position:relative;left:50%;width:var(--w);margin-left:calc(var(--w)/-2);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .cl-track{display:flex;width:max-content;animation:clients 45s linear infinite}
 .cl-track ul{display:flex;align-items:center;flex:none;margin:0;padding:0;list-style:none}
 .cl-track li{flex:none;padding:0 clamp(26px,3.4vw,48px)}
-.cl-track img{display:block;max-width:none;opacity:.42}
+.cl-track img{display:block;max-width:none;opacity:.42;zoom:1.2}
 @keyframes clients{to{transform:translateX(-25%)}}   /* 4 listes identiques : on avance d'une liste puis on boucle */
 @media(hover:hover){.cl-band:hover .cl-track{animation-play-state:paused}}
-@media(max-width:760px){.cl-track{animation-duration:34s}.cl-track img{zoom:.86}}
-@media(prefers-reduced-motion:reduce){.cl-band{-webkit-mask-image:none;mask-image:none}.cl-band{padding:0}.cl-tilt{transform:none}.cl-track{width:auto;animation:none}.cl-track ul{flex:1;flex-wrap:wrap;justify-content:center;gap:26px 0}.cl-track ul[aria-hidden]{display:none}}
+@media(max-width:760px){.cl-track{animation-duration:34s}.cl-track img{zoom:1}}
+@media(prefers-reduced-motion:reduce){.cl-band{-webkit-mask-image:none;mask-image:none}.cl-track{width:auto;animation:none}.cl-track ul{flex:1;flex-wrap:wrap;justify-content:center;gap:26px 0}.cl-track ul[aria-hidden]{display:none}}
 
 /* témoignages (vrais retours, repris de l'ancien site) */
 .temo{max-width:1240px;margin:clamp(90px,14vh,160px) auto 0}
@@ -326,12 +324,12 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
 
   <!-- bande de logos : pour ajouter un nom, mettre son logo noir dans media/clients/ et ajouter un <li> dans les 4 listes -->
   <section class="clients" aria-label="J'ai travaillé avec eux">
-    <div class="cl-band"><div class="cl-tilt"><div class="cl-track">
+    <div class="cl-band"><div class="cl-track">
       <ul><li><img src="media/clients/baccha.svg" alt="Baccha Festival" width="83" height="52" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="Bblack TV" width="107" height="26" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="Ginger Party" width="96" height="44" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="Carnaval de Bordeaux" width="109" height="40" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="Trace" width="110" height="24" loading="lazy"></li><li><img src="media/clients/bblack-cruise.svg" alt="Bblack Cruise" width="64" height="64" loading="lazy"></li></ul>
       <ul aria-hidden="true"><li><img src="media/clients/baccha.svg" alt="" width="83" height="52" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="" width="107" height="26" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="" width="96" height="44" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="" width="109" height="40" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="" width="110" height="24" loading="lazy"></li><li><img src="media/clients/bblack-cruise.svg" alt="" width="64" height="64" loading="lazy"></li></ul>
       <ul aria-hidden="true"><li><img src="media/clients/baccha.svg" alt="" width="83" height="52" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="" width="107" height="26" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="" width="96" height="44" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="" width="109" height="40" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="" width="110" height="24" loading="lazy"></li><li><img src="media/clients/bblack-cruise.svg" alt="" width="64" height="64" loading="lazy"></li></ul>
       <ul aria-hidden="true"><li><img src="media/clients/baccha.svg" alt="" width="83" height="52" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="" width="107" height="26" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="" width="96" height="44" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="" width="109" height="40" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="" width="110" height="24" loading="lazy"></li><li><img src="media/clients/bblack-cruise.svg" alt="" width="64" height="64" loading="lazy"></li></ul>
-    </div></div></div>
+    </div></div>
   </section>
 
   <section class="temo" id="temoignages" aria-labelledby="h-temo">
