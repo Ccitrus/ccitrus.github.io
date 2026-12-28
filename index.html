@@ -111,7 +111,7 @@ main{padding-top:clamp(40px,8vh,90px)}
 
 /* à propos */
 .about{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:56px;align-items:center;max-width:1080px;margin-top:clamp(90px,14vh,160px)}
-.about img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;background:var(--tile)}
+.about img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 38%;border-radius:10px;display:block;background:var(--tile)}
 .about h2{margin:0 0 20px;font-size:clamp(32px,3.6vw,48px);line-height:1.05;letter-spacing:-.03em}
 .about p{margin:0 0 12px;font-size:16px;line-height:1.6;color:var(--body);max-width:60ch}
 .about h3{margin:30px 0 8px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
@@ -119,9 +119,11 @@ main{padding-top:clamp(40px,8vh,90px)}
 .about h3:first-of-type{margin-top:26px}
 
 /* bande de logos (structures avec qui Julien a travaillé) qui défile en continu, en pause au survol */
-.clients{margin-top:clamp(70px,11vh,120px)}
-.clients h2{margin:0 0 24px;font-size:clamp(28px,3vw,40px);line-height:1.05;letter-spacing:-.03em;text-align:center}
+.clients{margin-top:clamp(40px,7vh,80px)}
 .cl-band{position:relative;left:50%;width:100vw;margin-left:-50vw;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+/* légère diagonale ; la marge en haut et en bas évite de couper les logos aux extrémités */
+.cl-band{padding:calc(2.7vw + 6px) 0}
+.cl-tilt{transform:rotate(-3deg)}
 .cl-track{display:flex;width:max-content;animation:clients 45s linear infinite}
 .cl-track ul{display:flex;align-items:center;flex:none;margin:0;padding:0;list-style:none}
 .cl-track li{flex:none;padding:0 clamp(26px,3.4vw,48px)}
@@ -129,10 +131,11 @@ main{padding-top:clamp(40px,8vh,90px)}
 @keyframes clients{to{transform:translateX(-25%)}}   /* 4 listes identiques : on avance d'une liste puis on boucle */
 @media(hover:hover){.cl-band:hover .cl-track{animation-play-state:paused}}
 @media(max-width:760px){.cl-track{animation-duration:34s}.cl-track img{zoom:.86}}
-@media(prefers-reduced-motion:reduce){.cl-band{-webkit-mask-image:none;mask-image:none}.cl-track{width:auto;animation:none}.cl-track ul{flex:1;flex-wrap:wrap;justify-content:center;gap:26px 0}.cl-track ul[aria-hidden]{display:none}}
+@media(prefers-reduced-motion:reduce){.cl-band{-webkit-mask-image:none;mask-image:none}.cl-band{padding:0}.cl-tilt{transform:none}.cl-track{width:auto;animation:none}.cl-track ul{flex:1;flex-wrap:wrap;justify-content:center;gap:26px 0}.cl-track ul[aria-hidden]{display:none}}
 
 /* témoignages (vrais retours, repris de l'ancien site) */
 .temo{max-width:1240px;margin:clamp(90px,14vh,160px) auto 0}
+.clients+.temo{margin-top:clamp(50px,8vh,90px)}
 .temo .sec-head{justify-content:center;text-align:center}
 .temo-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(22px,3vw,40px);margin:34px 0 0;padding:0;list-style:none}
 /* cartes façon post-it : blanches, légèrement de travers, citation manuscrite, photo en vignette */
@@ -323,14 +326,13 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
   </section>
 
   <!-- bande de logos : pour ajouter un nom, mettre son logo noir dans media/clients/ et ajouter un <li> dans les 4 listes -->
-  <section class="clients" aria-labelledby="h-clients">
-    <h2 id="h-clients" class="serif">J'ai bossé avec eux</h2>
-    <div class="cl-band"><div class="cl-track">
+  <section class="clients" aria-label="J'ai travaillé avec eux">
+    <div class="cl-band"><div class="cl-tilt"><div class="cl-track">
       <ul><li><img src="media/clients/baccha.svg" alt="Baccha Festival" width="83" height="52" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="Bblack TV" width="107" height="26" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="Ginger Party" width="96" height="44" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="Carnaval de Bordeaux" width="109" height="40" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="Trace" width="110" height="24" loading="lazy"></li><li><img src="media/clients/bblack-cruise.svg" alt="Bblack Cruise" width="64" height="64" loading="lazy"></li></ul>
       <ul aria-hidden="true"><li><img src="media/clients/baccha.svg" alt="" width="83" height="52" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="" width="107" height="26" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="" width="96" height="44" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="" width="109" height="40" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="" width="110" height="24" loading="lazy"></li><li><img src="media/clients/bblack-cruise.svg" alt="" width="64" height="64" loading="lazy"></li></ul>
       <ul aria-hidden="true"><li><img src="media/clients/baccha.svg" alt="" width="83" height="52" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="" width="107" height="26" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="" width="96" height="44" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="" width="109" height="40" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="" width="110" height="24" loading="lazy"></li><li><img src="media/clients/bblack-cruise.svg" alt="" width="64" height="64" loading="lazy"></li></ul>
       <ul aria-hidden="true"><li><img src="media/clients/baccha.svg" alt="" width="83" height="52" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="" width="107" height="26" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="" width="96" height="44" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="" width="109" height="40" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="" width="110" height="24" loading="lazy"></li><li><img src="media/clients/bblack-cruise.svg" alt="" width="64" height="64" loading="lazy"></li></ul>
-    </div></div>
+    </div></div></div>
   </section>
 
   <section class="temo" id="temoignages" aria-labelledby="h-temo">
