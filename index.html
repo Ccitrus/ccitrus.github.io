@@ -119,7 +119,7 @@ main{padding-top:clamp(40px,8vh,90px)}
 .about h3:first-of-type{margin-top:26px}
 
 /* bande de logos (structures avec qui Julien a travaillé) qui défile en continu, en pause au survol */
-.clients{margin-top:clamp(40px,7vh,80px)}
+.clients{margin-top:clamp(80px,13vh,140px)}
 .cl-band{position:relative;left:50%;width:100vw;margin-left:-50vw;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 /* légère diagonale ; la marge en haut et en bas évite de couper les logos aux extrémités */
 .cl-band{padding:calc(2.7vw + 6px) 0}
@@ -135,9 +135,9 @@ main{padding-top:clamp(40px,8vh,90px)}
 
 /* témoignages (vrais retours, repris de l'ancien site) */
 .temo{max-width:1240px;margin:clamp(90px,14vh,160px) auto 0}
-.clients+.temo{margin-top:clamp(50px,8vh,90px)}
+.clients+.temo{margin-top:clamp(120px,21vh,220px)}
 .temo .sec-head{justify-content:center;text-align:center}
-.temo-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(22px,3vw,40px);margin:34px 0 0;padding:0;list-style:none}
+.temo-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(22px,3vw,40px);margin:clamp(40px,6vh,64px) 0 0;padding:0;list-style:none}
 /* cartes façon post-it : blanches, légèrement de travers, citation manuscrite, photo en vignette */
 .temo li{width:min(100%,330px)}
 @media(min-width:1000px){.temo-grid{flex-wrap:nowrap}.temo li{flex:1 1 0;min-width:0;width:auto}}
@@ -152,10 +152,9 @@ main{padding-top:clamp(40px,8vh,90px)}
 .temo li:nth-child(4) figure{transform:rotate(1.4deg) translateY(4px)}.temo li:nth-child(4) .av{transform:rotate(4deg)}
 @media(max-width:760px){.temo figure{min-height:0}
 /* mobile : cartes côte à côte, on glisse au doigt ; la suivante dépasse pour montrer qu'il y en a d'autres */
-.temo-grid{flex-wrap:nowrap;justify-content:flex-start;gap:16px;margin:22px -16px 0;padding:12px 16px 26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.temo-grid{flex-wrap:nowrap;justify-content:flex-start;gap:16px;margin:32px -16px 0;padding:12px 16px 26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .temo-grid::-webkit-scrollbar{display:none}
 .temo li{flex:0 0 78%;width:auto;scroll-snap-align:start}
-.temo li.reveal{opacity:1;transform:none;filter:none}   /* sinon les cartes hors écran (à droite) restaient invisibles */
 .temo li:nth-child(n) figure{transform:none}}
 
 /* appel à l'action + footer */
@@ -588,7 +587,14 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
 
   // apparitions, fondus verre masqués sur l'intro et sur l'appel final
   const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); }), {threshold: .25});
-  document.querySelectorAll(".reveal").forEach(el => rv.observe(el));
+  document.querySelectorAll(".reveal").forEach(el => { if (!el.closest(".temo")) rv.observe(el); });
+  /* témoignages : attendent d'être bien entrés dans l'écran ; les cartes partent ensemble (sinon celles hors écran à droite, sur téléphone, resteraient invisibles) */
+  const rvT = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    (e.target.matches(".reveal") ? [e.target] : e.target.querySelectorAll(".reveal")).forEach(x => x.classList.add("in"));
+    rvT.unobserve(e.target);
+  }), {rootMargin: "0px 0px -28% 0px"});
+  document.querySelectorAll(".temo .sec-head, .temo-grid").forEach(el => rvT.observe(el));
   // dès que le footer arrive (appel final + plan du site), les fondus disparaissent pour laisser le bas de page net
   new IntersectionObserver(es => es.forEach(e => document.body.classList.toggle("cta-on", e.isIntersecting)), {rootMargin: "0px 0px -35% 0px"}).observe(document.getElementById("contact"));
   // appel final : le panneau sombre part petit (40 %) et grandit jusqu'à remplir l'écran quand la section arrive
