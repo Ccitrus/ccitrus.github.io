@@ -3,26 +3,68 @@ layout: base
 title: Blog vidéo, tournage et événementiel à Montpellier
 description: Conseils et coulisses d'un réalisateur vidéo à Montpellier, sur les aftermovies, les teasers et les reels.
 ---
+{%- comment -%}
+Mise en page magazine : le dernier article en grand, les 3 suivants à droite, les autres en cartes dessous
+(la grille « Plus d’articles » apparaît toute seule à partir du 5e article).
+{%- endcomment -%}
 {%- assign posts = site.posts | where: "en_ligne", true -%}
-{%- assign mois = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," -%}
-<main>
-<a class="back" href="/">← Retour au site</a>
-<h1><span class="tag">Blog</span></h1>
-<p class="lead">Coulisses et conseils vidéo, depuis Montpellier : aftermovies, teasers et reels.</p>
+<main class="bl">
+<header class="bl-tete">
+  <h1><span class="tag">Blog</span></h1>
+  <p class="lead">Coulisses et conseils vidéo, depuis Montpellier : aftermovies, teasers et reels.</p>
+</header>
 {%- if posts.size > 0 %}
-<ul class="list">
-{%- for post in posts %}
-{%- assign m = post.date | date: "%-m" | minus: 1 %}
-  <li><a href="{{ post.url | relative_url }}">
-    <img src="/media/blog/fonds/{{ post.fond | default: 'foule' }}-mini.webp" alt="" width="560" height="373">
-    <div>
-    <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d" }} {{ mois[m] }} {{ post.date | date: "%Y" }}</time>
-    <h2>{{ post.title }}</h2>
-    <p>{{ post.description }}</p>
+{%- assign une = posts[0] %}
+{%- assign fond = une.fond | default: "foule" %}
+<div class="bl-haut">
+  <a class="bl-une" href="{{ une.url | relative_url }}">
+    <img src="/media/blog/fonds/{{ fond }}-tel.webp" srcset="/media/blog/fonds/{{ fond }}-tel.webp 1200w, /media/blog/fonds/{{ fond }}.webp 2000w" sizes="(max-width:900px) 92vw, 760px" alt="" width="1200" height="744" fetchpriority="high">
+    <div class="bl-verre">
+      <span class="bl-sujet">{{ une.categorie | default: "Événementiel" }}</span>
+      <h2>{{ une.title }}</h2>
+      {% include post-infos.html post=une %}
     </div>
-  </a></li>
-{%- endfor %}
-</ul>
+  </a>
+  <aside class="bl-cote">
+    {%- if posts.size > 1 %}
+    <h2 class="bl-titre">À lire aussi</h2>
+    <ul class="bl-liste">
+    {%- for post in posts offset:1 limit:3 %}
+      <li><a href="{{ post.url | relative_url }}">
+        <img src="/media/blog/fonds/{{ post.fond | default: 'foule' }}-mini.webp" alt="" width="560" height="373">
+        <div>
+          <h3>{{ post.title }}</h3>
+          {% include post-infos.html post=post %}
+        </div>
+      </a>
+      {%- if posts.size == 2 %}<p class="bl-resume">{{ post.description | strip_html }}</p>{% endif %}</li>
+    {%- endfor %}
+    </ul>
+    {%- endif %}
+    <div class="bl-carte">
+      <span class="art-punaise" aria-hidden="true"></span>
+      <div class="bl-qui"><img src="/media/blog/julien-carre.jpg" alt="" width="52" height="52"><p><strong>Julien Vuattoux</strong>Réalisateur vidéo à Montpellier</p></div>
+      <p class="bl-mot">Un événement à filmer ? <span style="white-space:nowrap">Parlons-en.</span></p>
+      <a class="art-btn bl-btn" href="mailto:julienvuat@gmail.com">Écrire un mail</a>
+    </div>
+  </aside>
+</div>
+{%- if posts.size > 4 %}
+<section class="bl-tous" aria-labelledby="h-tous">
+  <h2 class="bl-titre" id="h-tous">Plus d’articles</h2>
+  <ul class="bl-grille">
+  {%- for post in posts offset:4 %}
+    <li><a href="{{ post.url | relative_url }}">
+      <img src="/media/blog/fonds/{{ post.fond | default: 'foule' }}-mini.webp" alt="" width="560" height="373" loading="lazy">
+      <span class="bl-sujet">{{ post.categorie | default: "Événementiel" }}</span>
+      <h3>{{ post.title }}</h3>
+      <p>{{ post.description | strip_html | truncate: 130 }}</p>
+      {% include post-infos.html post=post %}
+    </a></li>
+  {%- endfor %}
+  </ul>
+</section>
+{%- endif %}
 {%- else %}
 <p class="meta">Premiers articles très bientôt.</p>
 {%- endif %}

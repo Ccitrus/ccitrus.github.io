@@ -1,0 +1,4 @@
+{%- assign mois = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," -%}
+{%- assign m = include.post.date | date: "%-m" | minus: 1 -%}
+{%- assign minutes = include.post.content | strip_html | number_of_words | plus: 199 | divided_by: 200 | at_least: 1 -%}
+<p class="bl-infos"><time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: "%-d" }} {{ mois[m] }} {{ include.post.date | date: "%Y" }}</time> · {{ minutes }} min de lecture</p>
