@@ -14,9 +14,12 @@ description: Conseils et coulisses d'un réalisateur vidéo à Montpellier, sur 
 {%- for post in posts %}
 {%- assign m = post.date | date: "%-m" | minus: 1 %}
   <li><a href="{{ post.url | relative_url }}">
+    <img src="/media/blog/fonds/{{ post.fond | default: 'foule' }}-mini.webp" alt="" width="560" height="373">
+    <div>
     <time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d" }} {{ mois[m] }} {{ post.date | date: "%Y" }}</time>
     <h2>{{ post.title }}</h2>
     <p>{{ post.description }}</p>
+    </div>
   </a></li>
 {%- endfor %}
 </ul>
