@@ -107,18 +107,35 @@ main{padding-top:clamp(40px,8vh,90px)}
 .frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .cap{padding:8px 2px 0;font-size:12px}
 .cap b{font:400 13px/1.35 "Gloria Hallelujah","Segoe Print","Bradley Hand",cursive;color:var(--mute)}
+.cap span{display:block;margin-top:1px;font-size:13px;line-height:1.35;color:var(--ink)}
 
 /* à propos */
 .about{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:56px;align-items:center;max-width:1080px;margin-top:clamp(90px,14vh,160px)}
-.about img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;background:var(--tile)}
+.about img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 38%;border-radius:10px;display:block;background:var(--tile)}
 .about h2{margin:0 0 20px;font-size:clamp(32px,3.6vw,48px);line-height:1.05;letter-spacing:-.03em}
 .about p{margin:0 0 12px;font-size:16px;line-height:1.6;color:var(--body);max-width:60ch}
 .about h3{margin:30px 0 8px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .about ul{list-style:none;margin:0;padding:0;font-size:16px;line-height:1.75;color:var(--body)}
 .about h3:first-of-type{margin-top:26px}
 
+/* bande de logos (structures avec qui Julien a travaillé) qui défile en continu, en pause au survol */
+.clients{margin-top:clamp(40px,7vh,80px)}
+.cl-band{position:relative;left:50%;width:100vw;margin-left:-50vw;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+/* légère diagonale ; la marge en haut et en bas évite de couper les logos aux extrémités */
+.cl-band{padding:calc(2.7vw + 6px) 0}
+.cl-tilt{transform:rotate(-3deg)}
+.cl-track{display:flex;width:max-content;animation:clients 45s linear infinite}
+.cl-track ul{display:flex;align-items:center;flex:none;margin:0;padding:0;list-style:none}
+.cl-track li{flex:none;padding:0 clamp(26px,3.4vw,48px)}
+.cl-track img{display:block;max-width:none;opacity:.42}
+@keyframes clients{to{transform:translateX(-25%)}}   /* 4 listes identiques : on avance d'une liste puis on boucle */
+@media(hover:hover){.cl-band:hover .cl-track{animation-play-state:paused}}
+@media(max-width:760px){.cl-track{animation-duration:34s}.cl-track img{zoom:.86}}
+@media(prefers-reduced-motion:reduce){.cl-band{-webkit-mask-image:none;mask-image:none}.cl-band{padding:0}.cl-tilt{transform:none}.cl-track{width:auto;animation:none}.cl-track ul{flex:1;flex-wrap:wrap;justify-content:center;gap:26px 0}.cl-track ul[aria-hidden]{display:none}}
+
 /* témoignages (vrais retours, repris de l'ancien site) */
 .temo{max-width:1240px;margin:clamp(90px,14vh,160px) auto 0}
+.clients+.temo{margin-top:clamp(50px,8vh,90px)}
 .temo .sec-head{justify-content:center;text-align:center}
 .temo-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(22px,3vw,40px);margin:34px 0 0;padding:0;list-style:none}
 /* cartes façon post-it : blanches, légèrement de travers, citation manuscrite, photo en vignette */
@@ -144,6 +161,7 @@ main{padding-top:clamp(40px,8vh,90px)}
 /* appel à l'action + footer */
 .foot{margin-top:clamp(90px,14vh,160px)}
 .foot-hero{position:relative;min-height:76vh;min-height:76lvh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;gap:26px;padding:0 16px 70px}
+@media(max-width:760px){.foot-hero{min-height:0;padding-top:120px}}
 /* panneau sombre qui grandit jusqu'à prendre tout l'écran pendant le défilement (inspiré du pricing de l'ancien site Framer) */
 .cta-bg{position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:#111;border-radius:32px 32px 0 0;transform-origin:50% 0;transform:scale(var(--cs,1));z-index:0;pointer-events:none}
 .foot-hero>:not(.cta-bg){position:relative;z-index:1}
@@ -171,7 +189,7 @@ main{padding-top:clamp(40px,8vh,90px)}
 .foot-grid{margin-top:40px}
 .foot-cta{margin:0;font-size:clamp(38px,5.8vw,84px);line-height:1.02;letter-spacing:-.035em}
 .foot-cta .cta-sub{display:block;margin-top:clamp(30px,3.4vw,46px);font:400 16px/1.5 "Host Grotesk",system-ui,sans-serif;letter-spacing:0;color:var(--body)}
-.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;padding:44px 0 36px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px;padding:44px 0 36px}
 .fg h3{margin:0 0 12px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .fg a,.fg span{display:block;padding:3px 0;overflow-wrap:anywhere}
 /* seul le texte du lien est cliquable, pas toute la largeur de la colonne */
@@ -179,11 +197,10 @@ main{padding-top:clamp(40px,8vh,90px)}
 .fg a:hover{opacity:.6}
 .fg-name{margin:0 0 8px;font-size:28px;line-height:1.1;letter-spacing:-.025em}
 .fg-brand p{margin:0;color:var(--body)}
-.fg-soon span{color:var(--mute)}
 .fg-word{margin:6px 0 0;padding-bottom:.06em;font-size:min(9.4vw,150px);line-height:.95;letter-spacing:-.05em;white-space:nowrap;text-align:center;overflow:hidden;color:transparent;background:linear-gradient(180deg,rgba(244,244,244,.85) 0%,rgba(244,244,244,.3) 50%,rgba(244,244,244,0) 88%);-webkit-background-clip:text;background-clip:text}
 /* footer en noir, dans la continuité du panneau de contact (déborde de 4 px vers le haut pour cacher le raccord) */
 .foot-dark{position:relative;display:flow-root;background:#111;color:#f4f4f4;box-shadow:0 0 0 100vmax #111;clip-path:inset(-4px -100vmax 0)}
-.foot-dark .fg h3,.foot-dark .fg-soon span,.foot-dark .foot-row{color:rgba(255,255,255,.5)}
+.foot-dark .fg h3,.foot-dark .foot-row{color:rgba(255,255,255,.5)}
 .foot-dark .foot-row a:hover{color:#fff}
 .foot-dark a:focus-visible{outline-color:#fff}
 .foot-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:22px;padding:18px 0 calc(env(safe-area-inset-bottom,0px) + 26px);font-size:13px;color:var(--mute)}
@@ -266,7 +283,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
   .sec-head{display:block;margin-bottom:16px}
   .sec-head p{margin-top:8px}
   .grid{column-gap:10px}
-  .cap{padding-top:6px;font-size:11px;line-height:1.25}
+  .cap{padding-top:6px;line-height:1.25}
   .frame{border-radius:8px}
   .foot-grid{grid-template-columns:1fr 1fr;gap:30px 20px}
   .fg-brand{grid-column:1/-1}
@@ -305,9 +322,17 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
     <div class="reveal d2">
       <h2 id="h-about" class="serif">Julien Vuattoux, réalisateur vidéo à Montpellier.</h2>
       <p>Je filme, monte et étalonne des aftermovies, teasers et reels pour des festivals et des événements depuis 2022. En parallèle, je suis chargé de production vidéo chez Groupe GRIM.</p>
-      <h3>Ils m'ont fait confiance</h3>
-      <ul><li>Baccha Festival</li><li>Carnaval de Bordeaux</li><li>Groupe GRIM</li></ul>
     </div>
+  </section>
+
+  <!-- bande de logos : pour ajouter un nom, mettre son logo noir dans media/clients/ et ajouter un <li> dans les 4 listes -->
+  <section class="clients" aria-label="J'ai travaillé avec eux">
+    <div class="cl-band"><div class="cl-tilt"><div class="cl-track">
+      <ul><li><img src="media/clients/baccha.svg" alt="Baccha Festival" width="83" height="52" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="Bblack TV" width="107" height="26" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="Ginger Party" width="96" height="44" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="Carnaval de Bordeaux" width="109" height="40" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="Trace" width="110" height="24" loading="lazy"></li><li><img src="media/clients/bblack-cruise.svg" alt="Bblack Cruise" width="64" height="64" loading="lazy"></li></ul>
+      <ul aria-hidden="true"><li><img src="media/clients/baccha.svg" alt="" width="83" height="52" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="" width="107" height="26" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="" width="96" height="44" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="" width="109" height="40" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="" width="110" height="24" loading="lazy"></li><li><img src="media/clients/bblack-cruise.svg" alt="" width="64" height="64" loading="lazy"></li></ul>
+      <ul aria-hidden="true"><li><img src="media/clients/baccha.svg" alt="" width="83" height="52" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="" width="107" height="26" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="" width="96" height="44" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="" width="109" height="40" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="" width="110" height="24" loading="lazy"></li><li><img src="media/clients/bblack-cruise.svg" alt="" width="64" height="64" loading="lazy"></li></ul>
+      <ul aria-hidden="true"><li><img src="media/clients/baccha.svg" alt="" width="83" height="52" loading="lazy"></li><li><img src="media/clients/bblack.svg" alt="" width="107" height="26" loading="lazy"></li><li><img src="media/clients/ginger.svg" alt="" width="96" height="44" loading="lazy"></li><li><img src="media/clients/carnaval.svg" alt="" width="109" height="40" loading="lazy"></li><li><img src="media/clients/trace.svg" alt="" width="110" height="24" loading="lazy"></li><li><img src="media/clients/bblack-cruise.svg" alt="" width="64" height="64" loading="lazy"></li></ul>
+    </div></div></div>
   </section>
 
   <section class="temo" id="temoignages" aria-labelledby="h-temo">
@@ -349,10 +374,6 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       <a href="mailto:julienvuat@gmail.com">julienvuat@gmail.com</a>
       <span>Montpellier, France</span>
     </div>
-    <div class="fg fg-soon">
-      <h3>Bientôt</h3>
-      <span>Instagram</span>
-    </div>
   </div>
   <p class="fg-word serif" aria-hidden="true">Julien Vuattoux</p>
   <div class="foot-row">
@@ -388,25 +409,26 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
   // ▼ La seule partie à modifier pour ajouter / retirer une vidéo
   // images attendues : media/<nom>.webp et <nom>-b.webp (début et fin), plus leurs versions légères dans media/mini/
   // c : "Événementiel" (affiché sur cette page)
+  // type : genre de vidéo, affiché sous le nom
   const VIDEOS = [
-    {f:"shenseea-baccha23-reel", t:"Shenseea, Baccha Festival", c:"Événementiel", w:720, h:1280},
-    {f:"ginger-popart", t:"Ginger Party x Pop Art", c:"Événementiel", w:720, h:1280},
-    {f:"offset-baccha24", t:"Offset, Baccha Festival", c:"Événementiel", w:720, h:1280},
-    {f:"sapace-invaderz-reel", t:"Space Invaderz", c:"Événementiel", w:720, h:1280},
-    {f:"ginger-celibataire", t:"Ginger Party, Célibataire", c:"Événementiel", w:720, h:900},
-    {f:"werenoi-baccha24", t:"Werenoi, Baccha Festival", c:"Événementiel", w:720, h:1280},
-    {f:"uncle-dee-ginger", t:"Uncle Dee, Ginger Party", c:"Événementiel", w:1280, h:720},
-    {f:"cdb23-ampil-ampoule", t:"Ampil, ampoule", c:"Événementiel", w:720, h:1106},
-    {f:"ginger-love-story", t:"Ginger Party, Love Story", c:"Événementiel", w:720, h:1280},
-    {f:"spice-baccha24", t:"Spice, Baccha Festival", c:"Événementiel", w:720, h:1280},
-    {f:"ginger-couple", t:"Ginger Party, En couple", c:"Événementiel", w:720, h:900},
-    {f:"cdb-official", t:"Carnaval de Bordeaux, annonce", c:"Événementiel", w:720, h:1278},
-    {f:"intro-live-baccha24", t:"Baccha Festival, intro live", c:"Événementiel", w:1280, h:720},
-    {f:"ginger-goumin", t:"Ginger Party, Goumin", c:"Événementiel", w:720, h:900},
-    {f:"exkalidur-reels", t:"Exkalidur", c:"Événementiel", w:720, h:1280},
-    {f:"ginger-2ans", t:"Ginger Party, 2 ans", c:"Événementiel", w:1280, h:720},
-    {f:"sdm-baccha23", t:"SDM, Baccha Festival", c:"Événementiel", w:720, h:1280},
-    {f:"ginger-situationship", t:"Ginger Party, Situationship", c:"Événementiel", w:720, h:900},
+    {f:"shenseea-baccha23-reel", t:"Shenseea, Baccha Festival", c:"Événementiel", type:"Annonce d'artiste", w:720, h:1280},
+    {f:"ginger-popart", t:"Ginger Party x Pop Art", c:"Événementiel", type:"Aftermovie", w:720, h:1280},
+    {f:"offset-baccha24", t:"Offset, Baccha Festival", c:"Événementiel", type:"Annonce d'artiste", w:720, h:1280},
+    {f:"sapace-invaderz-reel", t:"Space Invaderz", c:"Événementiel", type:"Teaser, Carnaval de Bordeaux", w:720, h:1280},
+    {f:"ginger-celibataire", t:"Ginger Party, Célibataire", c:"Événementiel", type:"Teaser", w:720, h:900},
+    {f:"werenoi-baccha24", t:"Werenoi, Baccha Festival", c:"Événementiel", type:"Annonce d'artiste", w:720, h:1280},
+    {f:"uncle-dee-ginger", t:"Uncle Dee, Ginger Party", c:"Événementiel", type:"Habillage écran", w:1280, h:720},
+    {f:"cdb23-ampil-ampoule", t:"Ampil, ampoule", c:"Événementiel", type:"Teaser, Carnaval de Bordeaux", w:720, h:1106},
+    {f:"ginger-love-story", t:"Ginger Party, Love Story", c:"Événementiel", type:"Aftermovie", w:720, h:1280},
+    {f:"spice-baccha24", t:"Spice, Baccha Festival", c:"Événementiel", type:"Annonce d'artiste", w:720, h:1280},
+    {f:"ginger-couple", t:"Ginger Party, En couple", c:"Événementiel", type:"Teaser", w:720, h:900},
+    {f:"cdb-official", t:"Carnaval de Bordeaux", c:"Événementiel", type:"Teaser", w:720, h:1278},
+    {f:"intro-live-baccha24", t:"Baccha Festival, intro live", c:"Événementiel", type:"Habillage écran", w:1280, h:720},
+    {f:"ginger-goumin", t:"Ginger Party, Goumin", c:"Événementiel", type:"Teaser", w:720, h:900},
+    {f:"exkalidur-reels", t:"Exkalidur", c:"Événementiel", type:"Teaser, Carnaval de Bordeaux", w:720, h:1280},
+    {f:"ginger-2ans", t:"Ginger Party, 2 ans", c:"Événementiel", type:"Habillage écran", w:1280, h:720},
+    {f:"sdm-baccha23", t:"SDM, Baccha Festival", c:"Événementiel", type:"Annonce d'artiste", w:720, h:1280},
+    {f:"ginger-situationship", t:"Ginger Party, Situationship", c:"Événementiel", type:"Teaser", w:720, h:900},
   ];
   const EVENT = VIDEOS.filter(v => v.c === "Événementiel");
   // halo lumineux : pour chaque vidéo, une planche de mini-images (20 px de large, 6 par seconde) dans media/glow/
@@ -427,7 +449,7 @@ html.lifting .hero-pin::after{content:"";position:absolute;left:0;right:0;top:10
       <div class="frame" style="aspect-ratio:${v.w}/${v.h}">
         <video muted loop playsinline preload="none" poster="media/${esc(v.f)}.webp" data-src="media/${esc(v.f)}.mp4" aria-label="Extrait vidéo : ${esc(v.t)}"></video>
       </div>
-      <div class="cap"><b>${esc(v.t)}</b></div>
+      <div class="cap"><b>${esc(v.t)}</b><span>${esc(v.type)}</span></div>
     </div>`).join("");
   // lecture seulement quand la vidéo est à l'écran (économise batterie et data)
   const vids = [...grid.querySelectorAll("video")];

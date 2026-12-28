@@ -59,7 +59,9 @@ h1{font:800 clamp(34px,6.5vw,54px)/1.06 "Bricolage Grotesque",system-ui,sans-ser
 .cta a{display:inline-block;padding:12px 24px;background:#fff;color:#111;text-decoration:none;font-weight:500;clip-path:polygon(0 4%,97.5% 11%,100% 100%,1.5% 90%)}
 .list{list-style:none;padding:0;margin:8px 0 0}
 .list li{border-top:1px solid var(--line)}
-.list a{display:block;padding:24px 0;text-decoration:none}
+.list a{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center;padding:24px 0;text-decoration:none}
+.list img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:#ddd}
+@media(max-width:600px){.list a{grid-template-columns:1fr;gap:16px}.list img{aspect-ratio:16/9}}
 .list h2{font:800 clamp(22px,4vw,28px)/1.15 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 6px}
 .list p{margin:0;color:var(--body)}
 .list time{display:block;margin-bottom:6px;font:400 14px/1.4 "Gloria Hallelujah",cursive;color:var(--mute)}
@@ -68,12 +70,11 @@ h1{font:800 clamp(34px,6.5vw,54px)/1.06 "Bricolage Grotesque",system-ui,sans-ser
 .sf{background:#111;color:#f4f4f4;margin-top:96px;font-size:15px;line-height:1.5}
 .sf-in{max-width:1320px;margin:0 auto;padding:0 max(2.4vw,16px)}
 .sf a{color:inherit;text-decoration:none}
-.sf .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px;padding:84px 0 36px}
+.sf .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:32px;padding:84px 0 36px}
 .sf .fg h3{margin:0 0 12px;font-size:12px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5)}
 .sf .fg a,.sf .fg span{display:block;padding:3px 0;overflow-wrap:anywhere}
 .sf .fg a{width:fit-content;max-width:100%}
 .sf .fg a:hover{opacity:.6}
-.sf .fg-soon span{color:rgba(255,255,255,.5)}
 .sf .fg-brand{display:flex;align-items:center;justify-content:center}
 .sf .fg-ico{display:block;width:64px;height:64px}
 .sf .fg-word{margin:6px 0 0;padding-bottom:.06em;font:800 min(9.4vw,150px)/.95 "Bricolage Grotesque",system-ui,sans-serif;letter-spacing:-.05em;white-space:nowrap;text-align:center;overflow:hidden;color:transparent;background:linear-gradient(180deg,rgba(244,244,244,.85) 0%,rgba(244,244,244,.3) 50%,rgba(244,244,244,0) 88%);-webkit-background-clip:text;background-clip:text}
@@ -207,10 +208,6 @@ body:has(.topnav) .art{padding-top:76px}
       <h3>Contact</h3>
       <a href="mailto:julienvuat@gmail.com">julienvuat@gmail.com</a>
       <span>Montpellier, France</span>
-    </div>
-    <div class="fg fg-soon">
-      <h3>Bientôt</h3>
-      <span>Instagram</span>
     </div>
   </div>
   <p class="fg-word" aria-hidden="true">Julien Vuattoux</p>
