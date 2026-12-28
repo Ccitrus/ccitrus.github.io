@@ -121,7 +121,7 @@ main{padding-top:clamp(40px,8vh,90px)}
 /* bande de logos (structures avec qui Julien a travaillé) qui défile en continu, en pause au survol */
 .clients{margin-top:clamp(80px,13vh,140px)}
 /* un peu plus large que le bloc À propos (990 px) ; plein écran en dessous */
-.cl-band{--w:min(100vw,1140px);position:relative;left:50%;width:var(--w);margin-left:calc(var(--w)/-2);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.cl-band{--w:min(98vw,1140px);transform:rotate(-2deg);position:relative;left:50%;width:var(--w);margin-left:calc(var(--w)/-2);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .cl-track{display:flex;width:max-content;animation:clients 45s linear infinite}
 .cl-track ul{display:flex;align-items:center;flex:none;margin:0;padding:0;list-style:none}
 .cl-track li{flex:none;padding:0 clamp(26px,3.4vw,48px)}
@@ -129,7 +129,7 @@ main{padding-top:clamp(40px,8vh,90px)}
 @keyframes clients{to{transform:translateX(-25%)}}   /* 4 listes identiques : on avance d'une liste puis on boucle */
 @media(hover:hover){.cl-band:hover .cl-track{animation-play-state:paused}}
 @media(max-width:760px){.cl-track{animation-duration:34s}.cl-track img{zoom:1}}
-@media(prefers-reduced-motion:reduce){.cl-band{-webkit-mask-image:none;mask-image:none}.cl-track{width:auto;animation:none}.cl-track ul{flex:1;flex-wrap:wrap;justify-content:center;gap:26px 0}.cl-track ul[aria-hidden]{display:none}}
+@media(prefers-reduced-motion:reduce){.cl-band{transform:none;-webkit-mask-image:none;mask-image:none}.cl-track{width:auto;animation:none}.cl-track ul{flex:1;flex-wrap:wrap;justify-content:center;gap:26px 0}.cl-track ul[aria-hidden]{display:none}}
 
 /* témoignages (vrais retours, repris de l'ancien site) */
 .temo{max-width:1240px;margin:clamp(90px,14vh,160px) auto 0}
