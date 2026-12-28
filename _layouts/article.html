@@ -6,7 +6,7 @@ layout: base
 {%- assign fond = page.fond | default: "foule" -%}
 {%- assign mots = content | strip_html | number_of_words -%}
 {%- assign minutes = mots | plus: 199 | divided_by: 200 | at_least: 1 -%}
-<div class="art-fond" style="background-image:url('/media/blog/fonds/{{ fond }}.jpg')" aria-hidden="true"></div>
+<div class="art-fond" style="--fond:url('/media/blog/fonds/{{ fond }}.webp');--fond-tel:url('/media/blog/fonds/{{ fond }}-tel.webp')" aria-hidden="true"></div>
 <div class="art">
 {%- unless page.en_ligne %}
 <p class="art-alerte">Brouillon : cette page n'est pas listée sur le blog ni proposée à Google. Coche « En ligne » dans Pages CMS pour la publier.</p>

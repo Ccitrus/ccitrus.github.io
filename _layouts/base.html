@@ -22,7 +22,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+{%- if page.layout == 'article' %}{% assign fond = page.fond | default: "foule" %}
+<link rel="preload" as="image" href="/media/blog/fonds/{{ fond }}-tel.webp" media="(max-width:860px)" fetchpriority="high">
+<link rel="preload" as="image" href="/media/blog/fonds/{{ fond }}.webp" media="(min-width:861px)" fetchpriority="high">
+{%- endif %}
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Gloria+Hallelujah&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#111;--mute:#6e6e6e;--body:#333;--line:#e6e6e6;--say:#1d2f6f}
@@ -79,7 +84,7 @@ body:has(.art-cta) .sf{margin-top:0}
 @media(max-width:760px){.sf .foot-grid{grid-template-columns:1fr 1fr;gap:30px 20px;text-align:center}.sf .fg-brand{grid-column:1/-1}.sf .fg a{margin:0 auto}.sf .foot-row{flex-direction:column;justify-content:center}}
 /* Article (inspiré du template Sol) */
 body:has(.art){overflow-x:hidden}
-.art-fond{position:absolute;top:0;left:0;right:0;height:640px;background:#ddd center/cover no-repeat;-webkit-mask-image:linear-gradient(#000 0,#000 30%,transparent 100%);mask-image:linear-gradient(#000 0,#000 30%,transparent 100%);z-index:0}
+.art-fond{position:absolute;top:0;left:0;right:0;height:640px;background:#ddd var(--fond) center/cover no-repeat;-webkit-mask-image:linear-gradient(#000 0,#000 30%,transparent 100%);mask-image:linear-gradient(#000 0,#000 30%,transparent 100%);z-index:0}
 .art{position:relative;z-index:1;max-width:1166px;margin:0 auto;padding:32px max(5vw,20px) 0}
 .art-alerte{max-width:700px;margin:0 0 12px;padding:10px 14px;background:#fff4c2;border-radius:10px;font-size:14px}
 .art-alerte-rouge{background:#ffd9d9}
@@ -132,7 +137,7 @@ body:has(.art){overflow-x:hidden}
 .art-capture img{width:100%;height:auto;border-radius:12px;display:block}
 .art-capture figcaption{margin-top:10px;font-size:13px;color:var(--mute);text-align:center}
 @media (max-width:860px){
-.art-fond{height:420px}
+.art-fond{height:420px;background-image:var(--fond-tel)}
 .art-intro{margin-top:170px;padding:24px}
 .art-intro.avec-carte{grid-template-columns:1fr}
 .art-carte{transform:none}
@@ -152,6 +157,12 @@ body:has(.art){overflow-x:hidden}
 .tn-links a.on .v{opacity:0}
 .tn-links a:focus-visible,.tn-logo:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @media(hover:hover){.tn-links a:not(.on):hover{background:rgba(0,0,0,.1)}}
+/* menu en verre au-dessus d'un fond noir (contact, footer) : texte clair, sinon illisible */
+body.nav-dark .tn-pill{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.1));border-color:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 28px -12px rgba(0,0,0,.5)}
+body.nav-dark .tn-links a{color:#f4f4f4;background:rgba(255,255,255,.1)}
+body.nav-dark .tn-links a.on{background:#fff;color:#111}
+@media(hover:hover){body.nav-dark .tn-links a:not(.on):hover{background:rgba(255,255,255,.2)}}
+@media(prefers-reduced-transparency:reduce){body.nav-dark .tn-pill{background:#222}}
 @media(max-width:430px){.tn-links svg{display:none}.tn-links a{padding:0 10px}.tn-logo{padding:0 3px 0 2px}}
 @media(prefers-reduced-transparency:reduce){.tn-pill{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}}
 body:has(.topnav) main{padding-top:84px}
@@ -209,5 +220,12 @@ body:has(.topnav) .art{padding-top:76px}
   </div>
 </div>
 </footer>
+<script>
+  // le menu passe en clair dès qu'un fond noir arrive derrière lui
+  { const noirs = [...document.querySelectorAll(".art-cta, .sf")];
+    const navDark = () => document.body.classList.toggle("nav-dark", noirs.some(e => { const r = e.getBoundingClientRect(); return r.top < 26 && r.bottom > 22; }));
+    const nd = () => requestAnimationFrame(navDark);   // après l'animation du panneau noir, sinon la mesure est en retard
+    addEventListener("scroll", nd, {passive: true}); addEventListener("resize", nd); nd(); }
+</script>
 </body>
 </html>
